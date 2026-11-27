@@ -145,7 +145,7 @@ Pendiente: Fase 3, PIN opcional de adulto. Una materia nueva con colección prop
 - **Validador**: `node _contenido/_valida.mjs`, correrlo antes de subir contenido de mate. Revisa
   la calificación real de cada opción, que las rutas de mapa lleguen a la respuesta, el formato de
   cripto, las caras de los cubos, las explicaciones y que cada tipo sea imprimible.
-- **QA en pantalla**: `C:\Proyectos JJCG\qa-navegador\chuymath-*.mjs` (cuenta contacto@carrillocm.mx,
+- **QA en pantalla**: skill `qa-pantalla` y `scripts/qa-pantalla/` (cuenta contacto@carrillocm.mx,
   perfil «Otoniel»).
 - **Pendiente**:
   - cronómetro;
@@ -363,8 +363,8 @@ como tema global (un tema oscuro cuesta ~48 overrides, ver §2).
   5 "Euro", antípodas y rutas con más de una respuesta válida, ~50 datos falsos o
   regalos (India más poblada, Yucatán ≠ Caribe, Taj Mahal, oxígeno del Amazonas…),
   y pasada de tildes y ¡¿ en todo.
-- QA: `C:\Proyectos JJCG\qa-navegador\chuymath-geo-recorrido.mjs` (juega todo) y
-  `chuymath-geo-dump.mjs` (Firestore vs disco).
+- QA: `scripts/qa-pantalla/jugar.mjs geografia` (juega todo); disco vs Firestore:
+  `scripts/publicar-contenido/contenido.mjs estado geografia`.
 - ✅ Nombres del mapa en español en modo explorar (Fase 0 de Banderas, 2026-10-24).
 
 ### 🚩 Banderas — Fases 0 a 3 CONSTRUIDAS (2026-10-25)
@@ -512,3 +512,11 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 - Netlify: no usar comando `ignore` (canceló todos los deploys dos veces).
 - Sospechar del traductor de Chrome ante bugs visuales raros (rompió Letras).
 - three.js: solo geometría procedural + lazy import, nunca .glb ni texturas externas.
+- Subir contenido o reglas desde el repo: skill `publicar-contenido` (ensayo primero).
+- **Pendiente de publicar** (hallado 2026-11-27 con `contenido.mjs estado`):
+  - `C3-24` ciencias: el impacto en el mar (misión nueva y cambios) no está en Firestore.
+  - Cubos: falta subir `2026-08-04` y borrar el viejo `2026-08-25`.
+  - 3 Numberblocks de 2025-12-07 nunca subidos (escalera-cuadrados, factores-mixtos,
+    rectangulos-veloces).
+  - Menores: 9 aventuras sin `nivel` y 18 de dibujo sin `tipo` en Firestore; el simulacro
+    `2025-09-30` trae allá `tipo` y `misiones` viejos (por eso sale en Criptoaritmética).

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../services/firebase';
+import { prepararDocumento } from '../utils/prepararContenido';
 import PageWrapper from '../components/layout/PageWrapper';
 import Header from '../components/layout/Header';
 import './AdminMigracion.css';
@@ -13,189 +14,15 @@ const AdminMigracion = () => {
   const [jsonInput, setJsonInput] = useState('');
   const [coleccionDestino, setColeccionDestino] = useState('aventuras'); // 'aventuras', 'simulacros', o 'ingles'
 
-  // Función para migrar una aventura individual (mantiene estructura original)
-  const migrarAventura = async (aventuraData) => {
+  // Sube un elemento. La forma de cada colección está en utils/prepararContenido.js,
+  // que también usa scripts/publicar-contenido.
+  const migrarUno = async (item) => {
     try {
-      const aventuraRef = doc(db, 'aventuras', aventuraData.id);
-      await setDoc(aventuraRef, {
-        titulo: aventuraData.titulo,
-        misiones: aventuraData.misiones || [],
-        ...aventuraData
-      });
-      return { exito: true, id: aventuraData.id, titulo: aventuraData.titulo };
+      await setDoc(doc(db, coleccionDestino, item.id), prepararDocumento(coleccionDestino, item));
+      return { exito: true, id: item.id, titulo: item.titulo };
     } catch (error) {
-      console.error(`Error al migrar aventura ${aventuraData.id}:`, error);
-      return { exito: false, id: aventuraData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar contenido de inglés (misma estructura que aventura, colección separada)
-  const migrarIngles = async (inglesData) => {
-    try {
-      const inglesRef = doc(db, 'ingles', inglesData.id);
-      await setDoc(inglesRef, {
-        titulo: inglesData.titulo,
-        misiones: inglesData.misiones || [],
-        ...inglesData,
-        materia: 'ingles' // Asegurar que siempre tenga materia
-      });
-      return { exito: true, id: inglesData.id, titulo: inglesData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar inglés ${inglesData.id}:`, error);
-      return { exito: false, id: inglesData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar contenido de dibujo (misma estructura que aventura, colección separada)
-  const migrarDibujo = async (dibujoData) => {
-    try {
-      const dibujoRef = doc(db, 'dibujo', dibujoData.id);
-      await setDoc(dibujoRef, {
-        titulo: dibujoData.titulo,
-        misiones: dibujoData.misiones || [],
-        ...dibujoData,
-        materia: 'dibujo'
-      });
-      return { exito: true, id: dibujoData.id, titulo: dibujoData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar dibujo ${dibujoData.id}:`, error);
-      return { exito: false, id: dibujoData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar contenido de ciencias (misma estructura que aventura, colección separada)
-  const migrarCiencias = async (cienciasData) => {
-    try {
-      const cienciasRef = doc(db, 'ciencias', cienciasData.id);
-      await setDoc(cienciasRef, {
-        titulo: cienciasData.titulo,
-        misiones: cienciasData.misiones || [],
-        ...cienciasData,
-        materia: 'ciencias'
-      });
-      return { exito: true, id: cienciasData.id, titulo: cienciasData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar ciencias ${cienciasData.id}:`, error);
-      return { exito: false, id: cienciasData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar contenido de piano (misma estructura que aventura, colección separada)
-  const migrarPiano = async (pianoData) => {
-    try {
-      const pianoRef = doc(db, 'piano', pianoData.id);
-      await setDoc(pianoRef, {
-        titulo: pianoData.titulo,
-        misiones: pianoData.misiones || [],
-        ...pianoData,
-        materia: 'piano'
-      });
-      return { exito: true, id: pianoData.id, titulo: pianoData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar piano ${pianoData.id}:`, error);
-      return { exito: false, id: pianoData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar contenido de geografia (misma estructura que aventura, colección separada)
-  const migrarGeografia = async (geografiaData) => {
-    try {
-      const geografiaRef = doc(db, 'geografia', geografiaData.id);
-      await setDoc(geografiaRef, {
-        titulo: geografiaData.titulo,
-        misiones: geografiaData.misiones || [],
-        ...geografiaData,
-        materia: 'geografia'
-      });
-      return { exito: true, id: geografiaData.id, titulo: geografiaData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar geografia ${geografiaData.id}:`, error);
-      return { exito: false, id: geografiaData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar contenido de letras (misma estructura que aventura, colección separada)
-  const migrarLetras = async (letrasData) => {
-    try {
-      const letrasRef = doc(db, 'letras', letrasData.id);
-      await setDoc(letrasRef, {
-        titulo: letrasData.titulo,
-        misiones: letrasData.misiones || [],
-        ...letrasData,
-        materia: 'letras'
-      });
-      return { exito: true, id: letrasData.id, titulo: letrasData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar letras ${letrasData.id}:`, error);
-      return { exito: false, id: letrasData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar una tarjeta de Modo Peques (estructura plana de tarjeta, no misiones)
-  const migrarPeques = async (pequeData) => {
-    try {
-      const pequeRef = doc(db, 'peques', pequeData.id);
-      await setDoc(pequeRef, {
-        ...pequeData,
-        materia: 'peques',
-      });
-      return { exito: true, id: pequeData.id, titulo: pequeData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar peques ${pequeData.id}:`, error);
-      return { exito: false, id: pequeData.id, error: error.message };
-    }
-  };
-
-  // Función para migrar un simulacro (aplana estructura para lista de problemas)
-  const migrarSimulacro = async (simulacroData) => {
-    try {
-      const simulacroRef = doc(db, 'simulacros', simulacroData.id);
-      
-      // Aplanar la estructura: si hay misiones con ejercicios dentro, convertir a problemas planos
-      let problemas = simulacroData.problemas || [];
-      
-      if (simulacroData.misiones && simulacroData.misiones.length > 0) {
-        // Convertir misiones con ejercicios a problemas planos
-        problemas = simulacroData.misiones.flatMap((mision) => {
-          if (mision.ejercicios && mision.ejercicios.length > 0) {
-            // Cada ejercicio se convierte en un problema independiente
-            return mision.ejercicios.map((ejercicio, idx) => ({
-              id: `${mision.id}-ejercicio-${idx}`,
-              tipo: mision.tipo,
-              titulo: mision.titulo,
-              ...ejercicio
-            }));
-          } else {
-            // Si la misión no tiene ejercicios, tomarla como problema
-            return [{
-              id: mision.id,
-              tipo: mision.tipo,
-              ...mision
-            }];
-          }
-        });
-      } else if (simulacroData.ejercicios) {
-        // Si solo hay ejercicios sin misiones
-        problemas = simulacroData.ejercicios.map((ej, idx) => ({
-          id: `problema-${idx}`,
-          tipo: 'ejercicio',
-          ...ej
-        }));
-      }
-      
-      // Preparar datos a migrar (sin spread que sobreescriba problemas)
-      const datosAMigrar = {
-        id: simulacroData.id,
-        titulo: simulacroData.titulo,
-        descripcion: simulacroData.descripcion || '',
-        problemas: problemas
-      };
-
-      await setDoc(simulacroRef, datosAMigrar);
-      return { exito: true, id: simulacroData.id, titulo: simulacroData.titulo };
-    } catch (error) {
-      console.error(`Error al migrar a simulacros:`, error);
-      return { exito: false, id: simulacroData.id, error: error.message };
+      console.error(`Error al migrar ${coleccionDestino} ${item.id}:`, error);
+      return { exito: false, id: item.id, error: error.message };
     }
   };
 
@@ -217,19 +44,6 @@ const AdminMigracion = () => {
       if (items.some((it) => !it || !it.id)) {
         throw new Error('Cada elemento del JSON debe tener un campo "id"');
       }
-
-      // Elige la función de migración según la colección destino.
-      const migrarUno = (item) => {
-        if (coleccionDestino === 'aventuras') return migrarAventura(item);
-        if (coleccionDestino === 'ingles') return migrarIngles(item);
-        if (coleccionDestino === 'piano') return migrarPiano(item);
-        if (coleccionDestino === 'ciencias') return migrarCiencias(item);
-        if (coleccionDestino === 'dibujo') return migrarDibujo(item);
-        if (coleccionDestino === 'geografia') return migrarGeografia(item);
-        if (coleccionDestino === 'letras') return migrarLetras(item);
-        if (coleccionDestino === 'peques') return migrarPeques(item);
-        return migrarSimulacro(item);
-      };
 
       const resultados = [];
       for (const item of items) {

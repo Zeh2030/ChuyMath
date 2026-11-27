@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//c/Proyectos JJCG/chuymath-firebase-admin*.json)",
+      "Read(//c/Users/jesus/Downloads/*firebase-adminsdk*.json)",
+      "Read(./**/*firebase-adminsdk*.json)"
+    ]
+  }
+}

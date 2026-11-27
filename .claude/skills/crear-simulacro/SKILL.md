@@ -90,8 +90,7 @@ Guarda el JSON en: `_contenido/simulacros/[id-del-simulacro].json`
 
 ### Después de crear
 
-Indica al usuario:
-1. El archivo fue guardado en `_contenido/simulacros/`
-2. Para usarlo: ir a `http://localhost:5173/admin/migracion` (o el puerto que esté usando Vite)
-3. Seleccionar "Simulacro", pegar el contenido del JSON, y hacer clic en "Migrar Simulacro"
-4. Acceder en: `/simulacro/[id-del-simulacro]`
+1. Correr `node _contenido/_valida.mjs` y corregir hasta que pase.
+2. Publicar con la skill `publicar-contenido` (ensayo, el sí del usuario y `--aplicar`).
+   Sin llave de servicio, el usuario lo sube en `/admin/migracion` → "Simulacro".
+3. Decirle que queda en `_contenido/simulacros/` y se abre en `/simulacro/[id-del-simulacro]`.

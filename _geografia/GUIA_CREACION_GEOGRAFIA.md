@@ -653,9 +653,10 @@ Cada tema debe incluir 1-2 datos sorprendentes. Ejemplos:
 4. Guardar en `_geografia/{tipo}/{id}.json`
 5. Validar: `node _geografia/_valida.mjs` (con `--red` prueba también que carguen las imágenes)
 6. Migrar a Firebase via `/admin/migracion` (Geografía; acepta un arreglo `[...]` para subir varios)
-7. Probar en la app antes de pasar al siguiente tema. QA en pantalla:
-   `C:\Proyectos JJCG\qa-navegador\chuymath-geo-recorrido.mjs` juega cada aventura
-   completa y `chuymath-geo-dump.mjs` compara Firestore con el disco.
+7. Probar en la app antes de pasar al siguiente tema (skill `qa-pantalla`):
+   `scripts/qa-pantalla/ver-mision.mjs` pinta el JSON del disco antes de migrarlo y
+   `jugar.mjs geografia` juega cada aventura completa. Para comparar el disco con
+   Firestore o subir sin la página: skill `publicar-contenido`.
 
 ---
 

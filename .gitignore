@@ -1,4 +1,11 @@
 .claude/settings.local.json
 
+# El repo es público: la llave de servicio de Firebase NUNCA entra (vive fuera del repo)
+*firebase-adminsdk*.json
+chuymath-firebase-admin*.json
+
+# Dependencias de las herramientas de scripts/
+scripts/*/node_modules/
+
 # Material imprimible comprado (copyright) — no subir al repo
 GIMNASIA CEREBRAL BUNDLE*/

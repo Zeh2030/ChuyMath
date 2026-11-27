@@ -1,0 +1,12 @@
+{
+  "name": "chuymath-publicar-contenido",
+  "private": true,
+  "type": "module",
+  "description": "Subir contenido y reglas de ChuyMath a Firebase desde el repo. Ver .claude/skills/publicar-contenido.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  }
+}
