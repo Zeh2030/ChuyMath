@@ -27,12 +27,31 @@ Además: **Modo Peques** (lanzador kid-safe con flag `esPeque`, colección `pequ
 motores tap-and-celebrate / cual-es-diferente / memoria / formas / etc.).
 
 Alta de materia nueva: MateriaToggle + colección Firebase + reglas Firestore +
-Dashboard accesos rápidos + Bóveda (loader, `detectMateria`, tiles) + AdminMigracion +
+`MATERIA_COLECCIONES` (`utils/materiaContent.js`) + `COLECCIONES` (ExplorarTab.jsx:
+sin esta entrada el inicio truena) + `detectMateria` + tiles + AdminMigracion +
 fallback en Aventura.jsx.
 
 Alta de sub-sección dentro de una materia (ej. teoría de piano, astronomía en ciencias):
 solo tiles con id prefijado en Bóveda/Dashboard (`piano-mini-story`, `ciencias-*`) —
 misma colección, cero cambios de infraestructura.
+
+### Inicio sin pestaña "Hoy" (2026-11-27)
+
+Se quitó el nivel Hoy / Explorar: "Hoy" proponía lo más antiguo sin completar y casi
+nunca era relevante. `/dashboard` abre directo en **Accesos Rápidos / Mi Bóveda**.
+
+- **Banner** (`BannerPerfil.jsx`): racha vigente (`utils/racha.js`, 0 si no hubo
+  visita hoy ni ayer) y chip 🏆 que abre la ventana de trofeos.
+- **Franja "Continuar"** (`utils/continuar.js`): lo último a medias de la materia
+  abierta. Aventuras con `aventurasProgreso[id].status` `iniciado`/`casi` y `fecha`
+  (los avances anteriores no tienen fecha y no salen) y simulacros con borrador sin
+  calificar (solo en ese dispositivo). La aventura reabre desde la primera misión.
+- Se **recuerda la última materia** por perfil (localStorage); `?filtro=` manda.
+- Solo se descarga la **materia abierta + `simulacros`**: un contenido debe vivir en
+  la colección de su materia para verse.
+- El Observatorio se abre desde la tarjeta "¿Qué vemos hoy?" de Ciencias (única entrada).
+- `Dashboard.css` y `Dashboard.enhanced.css` traen estilos **globales** y los importa
+  `Dashboard.jsx`: no quitar esos imports.
 
 ---
 
@@ -188,12 +207,12 @@ Pendiente: Fase 3, PIN opcional de adulto. Una materia nueva con colección prop
   ya NO la completa. El alumno marca 🔄 Practicando (automático al abrir) ·
   🟡 Casi la tengo · ✅ Ya la domino, en la pantalla de manos, debajo del prompter y
   al final. Todos los perfiles. "Ya la domino" = la completada de siempre
-  (bitácora, racha). `aventurasProgreso[id].status` admite `'casi'`; la aventura del
-  día usa ese estado, así una pieza que se baja de "dominada" vuelve a proponerse.
+  (bitácora, racha). `aventurasProgreso[id].status` admite `'casi'`; la franja
+  "Continuar" usa ese estado, así una pieza que se baja de "dominada" vuelve a salir.
 - **Pistas Niños / Adultos (2026-09-16)**: casilla "Es un adulto" en el perfil
   (`esAdulto`) + selector `🧒 Niños | 🎼 Adultos` en Piano. Nada se bloquea. PA →
   adultos; lectura de notas → ambas; compositores y teoría → niños; Clair de Lune
-  pasa a PA3-01. La aventura del día respeta la pista. Paso 1 del "modo papás":
+  pasa a PA3-01. La franja "Continuar" respeta la pista. Paso 1 del "modo papás":
   hoy solo afecta Piano. Detalle en `_piano/PROGRAMA_PIANO.md` §Track ADULTO.
 
 ### Track ADULTO (`PA1`..`PA4`) — decidido 2026-08-28
@@ -306,7 +325,7 @@ Son dos piezas distintas:
    `accounts/{uid}`), no de un solo perfil.
 
 **Hecho 2026-10-20**: Lote A de misiones (OB-01..07, validadas) y el planificador
-en `/observatorio` (acceso desde Hoy → Ciencias). Primera luz de la familia: la Luna
+en `/observatorio` (tarjeta en Accesos Rápidos de Ciencias). Primera luz de la familia: la Luna
 en cuarto creciente el 18 de octubre, ya con mesa propia.
 **Decidido**: bitácora familiar; Mercurio y Venus fuera (pegados al Sol); horario
 entre semana 19:30-22:00 y viernes/sábado la noche entera solo si hay algo
@@ -377,7 +396,6 @@ Sub-sección de Geografía: tarjeta "Banderas" (`tipo: banderas`, carpeta
   `banderasPropias`. Los juegos avisan cada bandera con `useRegistrarBandera()` (solo
   dentro de Aventura y del repaso). Detalle en `_geografia/PROGRAMA_BANDERAS.md` §3.
 - **Pendiente opcional**: plantilla `canton`; galería de diseños en otros módulos.
-- Nota: la "aventura del día" ordena por nivel como texto: GB* sale después de G3.
 
 ---
 

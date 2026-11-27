@@ -1,15 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSearchParams, Navigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth.jsx';
 import { useProfile } from '../hooks/useProfile.jsx';
 import PageWrapper from '../components/layout/PageWrapper';
 import Header from '../components/layout/Header';
 import MateriaToggle from '../components/layout/MateriaToggle';
-import TabBar from '../components/layout/TabBar';
-import HoyTab from '../components/dashboard/HoyTab';
+import BannerPerfil from '../components/dashboard/BannerPerfil';
+// Estos dos traen estilos globales (botones, inputs, tamaños táctiles, .widget)
+// que usa toda la app, no solo el inicio.
+import './Dashboard.css';
+import './Dashboard.enhanced.css';
 import ExplorarTab from '../components/dashboard/ExplorarTab';
-import { resolveActiveTab } from '../utils/dashboardTabs';
-import { pistaInicialPiano, PISTA_NINOS, PISTA_ADULTOS } from '../utils/materiaContent';
+import {
+  pistaInicialPiano, PISTA_NINOS, PISTA_ADULTOS, leerMateria, guardarMateria,
+} from '../utils/materiaContent';
 import './Dashboard.shell.css';
 
 // Detecta la materia a partir de un filtro de tipo de juego (ej. "identifica-nota" → piano),
@@ -42,22 +46,19 @@ const Dashboard = () => {
   const { profile, loading: profileLoading } = useProfile(activeProfileId);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const activeTab = resolveActiveTab(searchParams);
   const filtroParam = searchParams.get('filtro');
 
-  const [materia, setMateria] = useState(() => detectMateria(filtroParam));
+  // Un ?filtro= en la URL manda; sin él se abre la última materia de este perfil.
+  const [materia, setMateria] = useState(
+    () => (filtroParam ? detectMateria(filtroParam) : leerMateria(activeProfileId)),
+  );
+  useEffect(() => {
+    guardarMateria(activeProfileId, materia);
+  }, [activeProfileId, materia]);
   // Piano tiene dos pistas (niños / adultos). Abre con la del perfil (`esAdulto`);
   // el selector la cambia para esta visita. Nada se bloquea: es solo qué se ve.
   const [pistaElegida, setPistaElegida] = useState(null);
   const pistaPiano = pistaElegida || pistaInicialPiano(profile);
-  // Explorar se monta perezosamente la primera vez que se activa, y ya no se
-  // desmonta: evita repetir el fetch de las 7 colecciones en cada visita.
-  // Ajustado durante el render (no en un efecto): la condición se apaga sola
-  // en cuanto explorarVisitado pasa a true, así que no puede hacer loop.
-  const [explorarVisitado, setExplorarVisitado] = useState(activeTab === 'explorar');
-  if (activeTab === 'explorar' && !explorarVisitado) {
-    setExplorarVisitado(true);
-  }
 
   // Los perfiles de niño pequeño arrancan directo en Modo Peques.
   if (activeProfile?.esPeque) {
@@ -110,39 +111,20 @@ const Dashboard = () => {
     );
   }
 
-  const handleTabChange = (tab) => {
-    const next = new URLSearchParams(searchParams);
-    next.set('tab', tab);
-    setSearchParams(next, { replace: true });
-  };
-
-  // Cambia a la pestaña Explorar desde dentro de Hoy (CTAs), sin navegación completa.
-  const goToExplorar = (filtro) => {
-    const next = new URLSearchParams(searchParams);
-    next.set('tab', 'explorar');
-    if (filtro) {
-      next.set('filtro', filtro);
-    } else {
-      next.delete('filtro');
-    }
-    setSearchParams(next, { replace: true });
+  const cambiarMateria = (nueva) => {
+    setMateria(nueva);
+    // El ?filtro= es de la materia anterior: si se queda en la URL, al volver de
+    // un juego se regresaría a ella.
+    if (filtroParam) setSearchParams({}, { replace: true });
   };
 
   return (
     <PageWrapper>
       <Header title={profile?.nombre ? `Centro de Mando de ${profile.nombre}` : 'Centro de Mando'} subtitle={`¡Bienvenido de nuevo, ${profile?.nombre || 'súper explorador'}!`} />
 
-      {profile && (
-        <div className="boveda-header-personalizado">
-          <div className="boveda-avatar">{profile.avatar || '😁'}</div>
-          <div className="boveda-info">
-            <h1>{profile.nombre}</h1>
-            <p>Explora y domina todos los tipos de desafíos</p>
-          </div>
-        </div>
-      )}
+      {profile && <BannerPerfil profile={profile} />}
 
-      <MateriaToggle materia={materia} onChange={setMateria} />
+      <MateriaToggle materia={materia} onChange={cambiarMateria} />
 
       {materia === 'piano' && (
         <div className="pista-piano" role="group" aria-label="Contenido de piano">
@@ -160,35 +142,13 @@ const Dashboard = () => {
         </div>
       )}
 
-      <TabBar
-        tabs={[
-          { id: 'hoy', label: '🏠 Hoy' },
-          { id: 'explorar', label: '🔍 Explorar' },
-        ]}
-        active={activeTab}
-        onChange={handleTabChange}
+      <ExplorarTab
+        profile={profile}
+        perfilId={activeProfileId}
+        materia={materia}
+        initialFiltro={filtroParam}
+        pistaPiano={materia === 'piano' ? pistaPiano : null}
       />
-
-      <div style={{ display: activeTab === 'hoy' ? 'block' : 'none' }}>
-        <HoyTab
-          profile={profile}
-          materia={materia}
-          activeProfileId={activeProfileId}
-          onGoToExplorar={goToExplorar}
-          pistaPiano={pistaPiano}
-        />
-      </div>
-
-      {explorarVisitado && (
-        <div style={{ display: activeTab === 'explorar' ? 'block' : 'none' }}>
-          <ExplorarTab
-            profile={profile}
-            materia={materia}
-            initialFiltro={filtroParam}
-            pistaPiano={materia === 'piano' ? pistaPiano : null}
-          />
-        </div>
-      )}
     </PageWrapper>
   );
 };

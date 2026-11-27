@@ -8,19 +8,8 @@ import Header from '../components/layout/Header';
 import MisionRenderer from '../components/aventura/MisionRenderer';
 import LienzoDibujo from '../components/aventura/tipos/LienzoDibujo';
 import { esRespuestaCorrecta } from '../utils/calificar';
+import { leerBorrador, guardarBorrador, borrarBorrador } from '../utils/borradorSimulacro';
 import './Simulacro.css';
-
-// Respuestas a medio examen, por perfil y simulacro (localStorage puede fallar: modo
-// privado, almacenamiento bloqueado; entonces simplemente no hay borrador).
-const leerBorrador = (clave) => {
-  try { return JSON.parse(localStorage.getItem(clave)); } catch { return null; }
-};
-const guardarBorrador = (clave, respuestas) => {
-  try { localStorage.setItem(clave, JSON.stringify(respuestas)); } catch { /* sin borrador */ }
-};
-const borrarBorrador = (clave) => {
-  try { localStorage.removeItem(clave); } catch { /* sin borrador */ }
-};
 
 const Simulacro = () => {
   const { id } = useParams(); // Obtener el ID del simulacro
@@ -37,7 +26,6 @@ const Simulacro = () => {
   const [calificado, setCalificado] = useState(false);
   const [puntaje, setPuntaje] = useState(0);
   const [canvasAbiertos, setCanvasAbiertos] = useState({}); // { problemaId: boolean }
-  const claveBorrador = `chuymath_simulacro_${activeProfileId}_${id}`;
 
   // Cargar el simulacro desde Firestore - SIMPLIFICADO: solo 'simulacros'
   useEffect(() => {
@@ -63,7 +51,7 @@ const Simulacro = () => {
           // las que quedaron guardadas si la página se recargó a medio examen
           const respuestasIniciales = {};
           const items = data.problemas || data.misiones || [];
-          const guardadas = leerBorrador(claveBorrador) || {};
+          const guardadas = leerBorrador(activeProfileId, id) || {};
           items.forEach(item => {
             respuestasIniciales[item.id] = guardadas[item.id] ?? null;
           });
@@ -82,7 +70,7 @@ const Simulacro = () => {
     if (id) {
       cargarSimulacro();
     }
-  }, [id, claveBorrador]);
+  }, [id, activeProfileId]);
 
   // Borrador de respuestas mientras no se califica. Solo cuando `respuestas` ya es de
   // este simulacro: al cambiar de :id hay un render con las del anterior, y los ids de
@@ -90,8 +78,8 @@ const Simulacro = () => {
   useEffect(() => {
     if (simulacro?.id !== id || calificado) return;
     if (!Object.values(respuestas).some(r => r !== null)) return;
-    guardarBorrador(claveBorrador, respuestas);
-  }, [respuestas, calificado, claveBorrador, simulacro, id]);
+    guardarBorrador(activeProfileId, id, respuestas);
+  }, [respuestas, calificado, activeProfileId, simulacro, id]);
 
   // Guardar la respuesta de un problema
   const handleRespuesta = (problemaId, respuesta) => {
@@ -152,7 +140,7 @@ const Simulacro = () => {
     
     setPuntaje(aciertos);
     setCalificado(true);
-    borrarBorrador(claveBorrador);
+    borrarBorrador(activeProfileId, id);
 
     // Guardar resultado en Firestore
     if (activeProfileId) {
@@ -202,7 +190,7 @@ const Simulacro = () => {
     setRespuestas(respuestasIniciales);
     setCalificado(false);
     setPuntaje(0);
-    borrarBorrador(claveBorrador);
+    borrarBorrador(activeProfileId, id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -211,7 +199,7 @@ const Simulacro = () => {
   // último recurso va al Dashboard.
   const volverAlDashboard = () => {
     if (from) {
-      navigate(`/dashboard?tab=explorar&filtro=${encodeURIComponent(from)}`);
+      navigate(`/dashboard?filtro=${encodeURIComponent(from)}`);
     } else if (window.history.length > 1) {
       navigate(-1);
     } else {

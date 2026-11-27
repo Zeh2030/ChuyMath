@@ -15,14 +15,60 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.section-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #2c3e50;
-  margin-bottom: 25px;
+/* Franja "Continuar": lo último que quedó a medias */
+.franja-continuar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 12px 18px;
+  background: white;
+  border: 2px solid var(--theme-primary);
+  border-radius: 16px;
+  color: #2c3e50;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.franja-continuar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(var(--theme-primary-rgb), 0.2);
+}
+
+.franja-icono {
+  font-size: 1.8rem;
+}
+
+.franja-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.franja-etiqueta {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.franja-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.franja-estado {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.franja-boton {
+  padding: 12px 22px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, var(--theme-grad-1), var(--theme-grad-2));
+  color: white;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 /* Grid de Tipos de Juegos */
@@ -62,6 +108,22 @@
   opacity: 0.6;
   cursor: not-allowed;
   background: #f8f9fa;
+}
+
+/* Herramienta (no es contenido): ej. el planificador del telescopio */
+a.tipo-juego-card {
+  text-decoration: none;
+}
+
+.tarjeta-herramienta {
+  border-color: var(--theme-primary);
+  border-style: dashed;
+}
+
+.tipo-nota {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  text-align: center;
 }
 
 .tipo-emoji {

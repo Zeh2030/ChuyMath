@@ -1,5 +1,6 @@
-// Mapeo materia -> colección de Firestore, compartido por ExplorarTab (Mi Bóveda)
-// y useAventuraDelDia (aventura del día), para no duplicar esta tabla en cada uno.
+// Mapeo materia -> colección de Firestore. El inicio solo descarga la colección
+// de la materia abierta (más `simulacros`), así que un contenido tiene que vivir
+// en la colección de su materia para verse.
 export const MATERIA_COLECCIONES = {
   matematicas: 'aventuras',
   ingles: 'ingles',
@@ -8,6 +9,22 @@ export const MATERIA_COLECCIONES = {
   dibujo: 'dibujo',
   geografia: 'geografia',
   letras: 'letras',
+};
+
+// Última materia abierta por cada perfil en este dispositivo.
+const claveMateria = (perfilId) => `chuymath_materia_${perfilId}`;
+
+export const leerMateria = (perfilId) => {
+  try {
+    const materia = localStorage.getItem(claveMateria(perfilId));
+    return MATERIA_COLECCIONES[materia] ? materia : 'matematicas';
+  } catch {
+    return 'matematicas';
+  }
+};
+
+export const guardarMateria = (perfilId, materia) => {
+  try { localStorage.setItem(claveMateria(perfilId), materia); } catch { /* sin memoria */ }
 };
 
 // Matemáticas es la única materia "implícita": sus docs no traen campo materia,
@@ -25,8 +42,8 @@ export const matchesMateria = (item, materia) => {
 // Quién va dónde lo decide el NIVEL (convención de PROGRAMA_PIANO.md):
 //  - `PA…`             → adultos (PA1-01 Für Elise, PA3-01 Clair de Lune…)
 //  - `identifica-nota` → las dos: leer notas es igual a cualquier edad
-//  - niveles de prueba (`TEST`, `P9-TEST`) → solo adultos, y nunca como
-//    "aventura del día": son para quien prueba el motor, no para practicar
+//  - niveles de prueba (`TEST`, `P9-TEST`) → solo adultos: son para quien prueba
+//    el motor, no para practicar
 //  - el resto (`P1-01`, `P4-T05`…) → niños: Curso Yamaha, teoría, compositores
 export const PISTA_NINOS = 'ninos';
 export const PISTA_ADULTOS = 'adultos';
@@ -34,7 +51,7 @@ export const PISTA_ADULTOS = 'adultos';
 // Las canciones viejas del prompter traían el nivel solo dentro de la misión.
 const nivelDe = (item) => item?.nivel || item?.misiones?.[0]?.nivel || '';
 
-export const esPruebaPiano = (item) => /TEST/i.test(nivelDe(item));
+const esPruebaPiano = (item) => /TEST/i.test(nivelDe(item));
 
 /** 'ninos' | 'adultos' | 'ambas' */
 export const pistaPiano = (item) => {

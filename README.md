@@ -9,7 +9,8 @@ Plataforma educativa de matemáticas construida para un niño de 2do grado de pr
 - **Aventuras diarias**: Misiones de matemáticas con múltiples tipos de ejercicios (opción múltiple, balanza lógica, cubos, mapas, Numberblocks, etc.)
 - **Simulacros**: Exámenes de práctica sin feedback inmediato, con calificación y explicaciones al final — simulando condiciones reales de olimpiada
 - **Bóveda**: Biblioteca de contenido y recursos
-- **Perfil y trofeos**: Racha de días, logros y progreso por habilidad
+- **Inicio**: Accesos rápidos por materia, franja "Continuar" con lo que quedó a medias, racha de días y trofeos
+- **Perfil**: Nombre, avatar y tema visual
 - **Panel de administración**: Carga de contenido (aventuras y simulacros) desde JSON a Firestore
 
 ---
@@ -48,7 +49,7 @@ Ver instrucciones detalladas en [INSTRUCCIONES_SIMULACRO.md](INSTRUCCIONES_SIMUL
 ## Estado actual
 
 - [x] Autenticación con Google
-- [x] Dashboard con racha y trofeos
+- [x] Inicio con accesos rápidos, "Continuar", racha y trofeos
 - [x] Aventuras con 7+ tipos de misiones
 - [x] Simulacros con 17+ exámenes de práctica
 - [x] Gestión de múltiples usuarios

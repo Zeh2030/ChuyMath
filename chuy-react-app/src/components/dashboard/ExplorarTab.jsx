@@ -4,16 +4,49 @@ import { collection, getDocs } from 'firebase/firestore';
 import { db } from '../../services/firebase';
 import TabBar from '../layout/TabBar';
 import { tiposJuegos } from '../../data/tiposJuegos';
-import { matchesContenido, PISTA_ADULTOS } from '../../utils/materiaContent';
+import { matchesContenido, MATERIA_COLECCIONES, PISTA_ADULTOS } from '../../utils/materiaContent';
+import { buscarPendiente } from '../../utils/continuar';
 import { ALBUM } from '../../data/albumBanderas';
 import { estaPegada } from '../../utils/coleccionBanderas';
 import './ExplorarTab.css';
 
-const ExplorarTab = ({ profile, materia, initialFiltro, pistaPiano = null }) => {
-  const [aventuras, setAventuras] = useState([]);
-  const [simulacros, setSimulacros] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+const ascendente = (a, b) => a.id.localeCompare(b.id);
+const descendente = (a, b) => b.id.localeCompare(a.id);
+
+// Qué trae cada colección: tipo por defecto, materia implícita y orden.
+const COLECCIONES = {
+  aventuras: { tipo: 'aventura', orden: descendente },
+  simulacros: { tipo: 'simulacro' },
+  ingles: { tipo: 'word-bank', materia: 'ingles', orden: descendente },
+  piano: { tipo: 'piano-prompter', materia: 'piano', orden: ascendente },
+  ciencias: { tipo: 'experimento-guia', materia: 'ciencias', orden: ascendente },
+  dibujo: { tipo: 'dibujo-libre', materia: 'dibujo', orden: ascendente },
+  geografia: { tipo: 'explorador-mapa', materia: 'geografia', orden: ascendente },
+  letras: { tipo: 'abecedario', materia: 'letras', orden: ascendente },
+};
+
+const cargarColeccion = async (nombre) => {
+  const { tipo, materia, orden } = COLECCIONES[nombre];
+  const snapshot = await getDocs(collection(db, nombre));
+  const lista = snapshot.docs.map(doc => {
+    const data = doc.data();
+    return {
+      id: doc.id,
+      ...data,
+      tipo: data.tipo || tipo,
+      ...(materia && { materia }),
+      coleccion: nombre, // Para saber la ruta correcta
+    };
+  });
+  return orden ? lista.sort(orden) : lista;
+};
+
+const SIN_CONTENIDO = [];
+
+const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = null }) => {
+  const [cargadas, setCargadas] = useState({}); // { coleccion: lista }
+  const [fallidas, setFallidas] = useState({}); // { coleccion: true }
+  const pedidas = useRef(new Set());
   const [filtro, setFiltro] = useState(initialFiltro || 'todos');
   const [tabActivo, setTabActivo] = useState(initialFiltro ? 'boveda' : 'accesos');
   const [filtroGrado, setFiltroGrado] = useState('todos');
@@ -45,135 +78,32 @@ const ExplorarTab = ({ profile, materia, initialFiltro, pistaPiano = null }) => 
 
   const tiposJuegosFiltrados = tiposJuegos.filter(t => t.materia === materia);
 
-  // SIMPLIFICADO: Solo cargar de 'aventuras' y 'simulacros'
+  // Solo se descarga lo de la materia abierta (más `simulacros`), y cada
+  // colección una vez mientras la pantalla siga montada.
+  const coleccionMateria = MATERIA_COLECCIONES[materia] || 'aventuras';
+
   useEffect(() => {
-    const cargarContenido = async () => {
+    [coleccionMateria, 'simulacros'].forEach(async (nombre) => {
+      if (pedidas.current.has(nombre)) return;
+      pedidas.current.add(nombre);
       try {
-        setLoading(true);
-
-        // Cargar Aventuras
-        const aventurasRef = collection(db, 'aventuras');
-        const aventurasSnapshot = await getDocs(aventurasRef);
-        const listaAventuras = aventurasSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            // Usar el tipo del documento si existe, sino 'aventura' como fallback
-            tipo: data.tipo || 'aventura',
-            coleccion: 'aventuras' // Para saber la ruta correcta
-          };
-        }).sort((a, b) => b.id.localeCompare(a.id));
-
-        // Cargar Simulacros (TODO el contenido está aquí, diferenciado por campo 'tipo')
-        const simulacrosRef = collection(db, 'simulacros');
-        const simulacrosSnapshot = await getDocs(simulacrosRef);
-        const listaSimulacros = simulacrosSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            tipo: data.tipo || 'simulacro',
-            ...data,
-            coleccion: 'simulacros' // Para saber la ruta correcta
-          };
-        });
-
-        // Cargar Inglés (misma estructura que aventuras, colección separada)
-        const inglesRef = collection(db, 'ingles');
-        const inglesSnapshot = await getDocs(inglesRef);
-        const listaIngles = inglesSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            tipo: data.tipo || 'word-bank',
-            materia: 'ingles',
-            coleccion: 'ingles'
-          };
-        }).sort((a, b) => b.id.localeCompare(a.id));
-
-        // Cargar Piano (colección separada)
-        const pianoRef = collection(db, 'piano');
-        const pianoSnapshot = await getDocs(pianoRef);
-        const listaPiano = pianoSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            tipo: data.tipo || 'piano-prompter',
-            materia: 'piano',
-            coleccion: 'piano'
-          };
-        }).sort((a, b) => a.id.localeCompare(b.id));
-
-        // Cargar Ciencias (colección separada)
-        const cienciasRef = collection(db, 'ciencias');
-        const cienciasSnapshot = await getDocs(cienciasRef);
-        const listaCiencias = cienciasSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            tipo: data.tipo || 'experimento-guia',
-            materia: 'ciencias',
-            coleccion: 'ciencias'
-          };
-        }).sort((a, b) => a.id.localeCompare(b.id));
-
-        // Cargar Dibujo (coleccion separada)
-        const dibujoRef = collection(db, 'dibujo');
-        const dibujoSnapshot = await getDocs(dibujoRef);
-        const listaDibujo = dibujoSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            tipo: data.tipo || 'dibujo-libre',
-            materia: 'dibujo',
-            coleccion: 'dibujo'
-          };
-        }).sort((a, b) => a.id.localeCompare(b.id));
-
-        // Cargar Geografia (coleccion separada)
-        const geografiaRef = collection(db, 'geografia');
-        const geografiaSnapshot = await getDocs(geografiaRef);
-        const listaGeografia = geografiaSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            tipo: data.tipo || 'explorador-mapa',
-            materia: 'geografia',
-            coleccion: 'geografia'
-          };
-        }).sort((a, b) => a.id.localeCompare(b.id));
-
-        // Cargar Letras (coleccion separada)
-        const letrasRef = collection(db, 'letras');
-        const letrasSnapshot = await getDocs(letrasRef);
-        const listaLetras = letrasSnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            ...data,
-            tipo: data.tipo || 'abecedario',
-            materia: 'letras',
-            coleccion: 'letras'
-          };
-        }).sort((a, b) => a.id.localeCompare(b.id));
-
-        setAventuras([...listaAventuras, ...listaIngles, ...listaPiano, ...listaCiencias, ...listaDibujo, ...listaGeografia, ...listaLetras]);
-        setSimulacros(listaSimulacros);
+        const lista = await cargarColeccion(nombre);
+        setCargadas(prev => ({ ...prev, [nombre]: lista }));
+        setFallidas(prev => ({ ...prev, [nombre]: false }));
       } catch (err) {
-        console.error("Error cargando la bóveda:", err);
-        setError("No se pudo cargar el contenido de la bóveda.");
-      } finally {
-        setLoading(false);
+        console.error('Error cargando la bóveda:', err);
+        pedidas.current.delete(nombre); // se reintenta al volver a la materia
+        setFallidas(prev => ({ ...prev, [nombre]: true }));
       }
-    };
+    });
+  }, [coleccionMateria]);
 
-    cargarContenido();
-  }, []);
+  const aventuras = cargadas[coleccionMateria] || SIN_CONTENIDO;
+  const simulacros = cargadas.simulacros || SIN_CONTENIDO;
+  const loading = !cargadas[coleccionMateria] || !cargadas.simulacros;
+  const error = (fallidas[coleccionMateria] || fallidas.simulacros)
+    ? 'No se pudo cargar el contenido de la bóveda.'
+    : null;
 
   // Formatear fecha para que sea legible
   const formatearFecha = (id) => {
@@ -227,9 +157,9 @@ const ExplorarTab = ({ profile, materia, initialFiltro, pistaPiano = null }) => 
     return Array.from(grados).sort((a, b) => a - b);
   }, [simulacros]);
 
-  // Filtrar por materia —y en piano, por pista niños/adultos— (compartido con
-  // useAventuraDelDia vía utils/materiaContent). Todo lo de abajo (conteos,
-  // chips de nivel, listas) pasa por aquí, así que respeta la pista solo.
+  // Filtrar por materia —y en piano, por pista niños/adultos— (regla en
+  // utils/materiaContent). Todo lo de abajo (conteos, chips de nivel, listas y
+  // la franja "Continuar") pasa por aquí, así que respeta la pista solo.
   const filterMateria = (item) => matchesContenido(item, materia, pistaPiano);
 
   const nivelesDisponibles = React.useMemo(() => {
@@ -356,6 +286,11 @@ const ExplorarTab = ({ profile, materia, initialFiltro, pistaPiano = null }) => 
     return enAventuras + enSimulacros;
   };
 
+  // Franja "Continuar": solo existe si hay algo a medias en lo que se está viendo.
+  const pendiente = buscarPendiente(
+    [...aventuras, ...simulacros].filter(filterMateria), profile, perfilId,
+  );
+
   return (
     <div className="boveda-container">
       <TabBar
@@ -367,22 +302,40 @@ const ExplorarTab = ({ profile, materia, initialFiltro, pistaPiano = null }) => 
         onChange={setTabActivo}
       />
 
-      {loading ? (
+      {error ? (
+        <div className="error-container">
+          <p>❌ {error}</p>
+        </div>
+      ) : loading ? (
         <div className="loading-container">
           <div className="spinner"></div>
           <p className="loading-text">Abriendo el centro de exploración...</p>
-        </div>
-      ) : error ? (
-        <div className="error-container">
-          <p>❌ {error}</p>
         </div>
       ) : (
         <>
           {/* SECCIÓN 1: ACCESOS RÁPIDOS */}
           {tabActivo === 'accesos' && (
             <section className="accesos-rapidos-section">
-              <h2 className="section-title">⚡ Accesos Rápidos</h2>
+              {pendiente && (
+                <Link to={pendiente.ruta} className="franja-continuar">
+                  <div className="franja-icono">▶️</div>
+                  <div className="franja-texto">
+                    <div className="franja-etiqueta">Continuar</div>
+                    <div className="franja-titulo">{pendiente.item.titulo}</div>
+                    <div className="franja-estado">{pendiente.estado}</div>
+                  </div>
+                  <div className="franja-boton">Seguir</div>
+                </Link>
+              )}
               <div className="tipos-juegos-grid">
+                {/* Ciencias: el planificador del telescopio (herramienta, no aventura) */}
+                {materia === 'ciencias' && (
+                  <Link to="/observatorio" className="tipo-juego-card tarjeta-herramienta">
+                    <div className="tipo-emoji">🌙</div>
+                    <div className="tipo-nombre">¿Qué vemos hoy?</div>
+                    <div className="tipo-nota">El cielo de esta noche</div>
+                  </Link>
+                )}
                 {tiposJuegosFiltrados
                   // En la pista de adultos, un tipo sin contenido no está "bloqueado":
                   // es de la pista de niños (compositores, teoría). No se muestra.

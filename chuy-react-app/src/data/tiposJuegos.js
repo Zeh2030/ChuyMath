@@ -1,6 +1,5 @@
 // Catálogo de tipos de juego por materia: id de acceso rápido, emoji, nombre,
-// tipo de misión y descripción. Compartido por ExplorarTab (Mi Bóveda / Accesos
-// Rápidos) y HoyTab (ícono de cada misión del reto del día).
+// tipo de misión y descripción. Lo usa ExplorarTab (Accesos Rápidos y Mi Bóveda).
 export const tiposJuegos = [
   // Matemáticas
   { id: 'aventuras', emoji: '🎯', nombre: 'Aventuras Diarias', tipo: 'aventura', descripcion: 'Aventuras diarias', materia: 'matematicas' },

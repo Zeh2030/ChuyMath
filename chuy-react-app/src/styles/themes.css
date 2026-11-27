@@ -635,6 +635,7 @@
 [data-theme="pizarron"] .problema-card,
 [data-theme="pizarron"] .tarjeta-contenido,
 [data-theme="pizarron"] .tipo-juego-card,
+[data-theme="pizarron"] .franja-continuar,
 [data-theme="pizarron"] .bn-panel,
 [data-theme="pizarron"] .bn-modal-caja {
   background: rgba(26, 53, 40, 0.85);
@@ -669,7 +670,6 @@
 
 [data-theme="pizarron"] .aventura-titulo,
 [data-theme="pizarron"] .widget-title,
-[data-theme="pizarron"] .section-title,
 [data-theme="pizarron"] .acceso-nombre,
 [data-theme="pizarron"] .tarjeta-titulo {
   color: #fff;
@@ -679,14 +679,6 @@
   background: rgba(30, 58, 42, 0.8);
   color: #e0e0e0;
   border-color: rgba(76, 175, 80, 0.3);
-}
-
-[data-theme="pizarron"] .contador-racha {
-  background: rgba(30, 58, 42, 0.8);
-}
-
-[data-theme="pizarron"] .numero-racha {
-  color: #FFD54F;
 }
 
 [data-theme="pizarron"] form > div,
@@ -788,7 +780,8 @@
 
 [data-theme="pizarron"] .tarjeta-desc,
 [data-theme="pizarron"] .tarjeta-fecha,
-[data-theme="pizarron"] .tarjeta-tipo {
+[data-theme="pizarron"] .tarjeta-tipo,
+[data-theme="pizarron"] .tipo-nota {
   color: #aaa;
 }
 
@@ -845,6 +838,7 @@
 :is([data-theme="espacial"], [data-theme="guerreras"]) .problema-card,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .tarjeta-contenido,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .tipo-juego-card,
+:is([data-theme="espacial"], [data-theme="guerreras"]) .franja-continuar,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .bn-panel,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .bn-modal-caja {
   background: rgba(var(--oscuro-panel-rgb), 0.9);
@@ -885,7 +879,6 @@
 
 :is([data-theme="espacial"], [data-theme="guerreras"]) .aventura-titulo,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .widget-title,
-:is([data-theme="espacial"], [data-theme="guerreras"]) .section-title,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .acceso-nombre,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .tarjeta-titulo {
   color: #fff;
@@ -903,14 +896,6 @@
   background: rgba(var(--oscuro-panel-rgb), 0.8);
   color: var(--oscuro-texto);
   border-color: rgba(var(--oscuro-borde-rgb), 0.3);
-}
-
-:is([data-theme="espacial"], [data-theme="guerreras"]) .contador-racha {
-  background: rgba(var(--oscuro-panel-rgb), 0.8);
-}
-
-:is([data-theme="espacial"], [data-theme="guerreras"]) .numero-racha {
-  color: var(--theme-trophy-1);
 }
 
 /* Perfil page */
@@ -960,7 +945,8 @@
 /* Tarjeta desc and fecha */
 :is([data-theme="espacial"], [data-theme="guerreras"]) .tarjeta-desc,
 :is([data-theme="espacial"], [data-theme="guerreras"]) .tarjeta-fecha,
-:is([data-theme="espacial"], [data-theme="guerreras"]) .tarjeta-tipo {
+:is([data-theme="espacial"], [data-theme="guerreras"]) .tarjeta-tipo,
+:is([data-theme="espacial"], [data-theme="guerreras"]) .tipo-nota {
   color: var(--oscuro-texto-tenue);
 }
 
@@ -1148,13 +1134,13 @@
 /* ============================================
    GUERRERAS K-POP - detalles propios
    La raya bajo .widget-title sale de --c-primary (global, azul), que en este
-   tema desentona; va violeta. Los widgets de degradado (aventura,
-   calificaciones) ya la traen blanca translucida y se quedan asi.
+   tema desentona; va violeta. El widget de degradado (calificaciones)
+   ya la trae blanca translucida y se queda asi.
    ============================================ */
 [data-theme="guerreras"] .widget-title {
   border-bottom-color: var(--oscuro-borde);
 }
 
-[data-theme="guerreras"] :is(.aventura-widget, .calificaciones-widget) .widget-title {
+[data-theme="guerreras"] .calificaciones-widget .widget-title {
   border-bottom-color: rgba(255, 255, 255, 0.3);
 }

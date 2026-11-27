@@ -1,19 +1,14 @@
 import React from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.jsx';
 import LogoutButton from '../ui/LogoutButton';
 import MusicaBoton from '../audio/MusicaBoton';
-import { resolveActiveTab } from '../../utils/dashboardTabs';
 import './Header.css';
 
 const Header = ({ title, subtitle }) => {
   const { currentUser, activeProfile } = useAuth();
   const location = useLocation();
-  const [searchParams] = useSearchParams();
   const enDashboard = location.pathname === '/dashboard';
-  const activeTab = resolveActiveTab(searchParams);
-  const esHoy = enDashboard && activeTab === 'hoy';
-  const esExplorar = enDashboard && activeTab === 'explorar';
   const esPerfil = location.pathname === '/perfil';
 
   return (
@@ -40,15 +35,9 @@ const Header = ({ title, subtitle }) => {
             </Link>
           )}
 
-          {!esHoy && (
-            <Link to="/dashboard?tab=hoy" className="nav-btn dashboard-btn">
-              🏠 Hoy
-            </Link>
-          )}
-
-          {!esExplorar && (
-            <Link to="/dashboard?tab=explorar" className="nav-btn boveda-btn">
-              🔍 Explorar
+          {!enDashboard && (
+            <Link to="/dashboard" className="nav-btn dashboard-btn">
+              🏠 Inicio
             </Link>
           )}
 

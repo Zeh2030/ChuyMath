@@ -149,7 +149,7 @@ const Aventura = () => {
     }
   };
 
-  // Marcar aventura iniciada (sin fecha)
+  // Marcar aventura iniciada. La fecha ordena la franja "Continuar" del inicio.
   const marcarAventuraIniciada = async () => {
     if (!activeProfileId || !aventura) return;
 
@@ -160,14 +160,19 @@ const Aventura = () => {
       const actual = progreso[aventura.id];
       setEstadoPieza(actual?.status || 'iniciado');
 
-      if (actual?.status) return; // ya iniciada, casi o completada: no se retrocede
+      // Reabrir algo terminado no lo deja otra vez "a medias"
+      if (actual?.status === 'completado') return;
 
-      await updateDoc(userRef, {
-        [`aventurasProgreso.${aventura.id}`]: {
-          status: 'iniciado',
-          vecesCompletado: actual?.vecesCompletado || 0
-        }
-      });
+      // Si ya estaba iniciada o casi, el estado no se retrocede: solo la fecha
+      await updateDoc(userRef, actual?.status
+        ? { [`aventurasProgreso.${aventura.id}.fecha`]: Timestamp.now() }
+        : {
+          [`aventurasProgreso.${aventura.id}`]: {
+            status: 'iniciado',
+            vecesCompletado: actual?.vecesCompletado || 0,
+            fecha: Timestamp.now(),
+          },
+        });
     } catch (error) {
       console.error('Error al marcar aventura iniciada:', error);
     }
@@ -215,7 +220,7 @@ const Aventura = () => {
 
   // Piano: el alumno marca su avance a mano. "Dominada" es la completada de
   // siempre (bitácora, racha, veces); "practicando" y "casi" solo cambian el
-  // estado, y la pieza sigue apareciendo en la aventura del día.
+  // estado, y la pieza sigue saliendo en la franja "Continuar" del inicio.
   const cambiarEstadoPieza = async (nuevo) => {
     if (!activeProfileId || !aventura || nuevo === estadoPieza) return;
     const previo = estadoPieza;
@@ -231,6 +236,7 @@ const Aventura = () => {
         [`aventurasProgreso.${aventura.id}`]: {
           status: nuevo,
           vecesCompletado: actual?.vecesCompletado || 0,
+          fecha: Timestamp.now(),
         },
       });
     } catch (error) {
@@ -267,7 +273,7 @@ const Aventura = () => {
   // navegador, y como último recurso va al Dashboard.
   const volverAtras = () => {
     if (from) {
-      navigate(`/dashboard?tab=explorar&filtro=${encodeURIComponent(from)}`);
+      navigate(`/dashboard?filtro=${encodeURIComponent(from)}`);
     } else if (window.history.length > 1) {
       navigate(-1);
     } else {

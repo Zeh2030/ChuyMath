@@ -7,7 +7,7 @@
 // Datos por bandera en el perfil: banderasColeccion[clave] =
 //   { aciertos, fallos, dias: ['2026-10-25', …], ultimoBien, ultima }
 
-export const VOLVER_BANDERAS = '/dashboard?tab=explorar&filtro=geografia-banderas';
+export const VOLVER_BANDERAS = '/dashboard?filtro=geografia-banderas';
 
 // Imagen de una estampa: las históricas traen su url; las actuales, flagcdn.
 // (Sin importar data/paises.js: este archivo entra al paquete principal.)

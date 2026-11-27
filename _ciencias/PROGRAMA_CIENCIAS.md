@@ -736,7 +736,7 @@ Piezas:
   "Antes de salir" en el motor 3D (planetas / tierra-luna / estrellas) y OB-05
   cierra con la escena dia-noche. `_valida.js` ya acepta el prefijo `OB`.
 - Planificador: ruta `/observatorio` (lazy, chunk propio de ~34 KB gzip con
-  astronomy-engine), acceso desde Hoy en la materia Ciencias.
+  astronomy-engine), se abre con la tarjeta "¿Qué vemos hoy?" de Ciencias.
   - `src/data/observatorio/` — `equipo.js`, `sitio.js` (con la ventana familiar),
     `catalogo.js` (32 objetos + 7 lluvias de estrellas).
   - `src/utils/cielo.js` — noche, Luna, puntaje de objetos, eventos (cuartos,
@@ -776,7 +776,7 @@ Piezas:
   primera foto, primera noche de invierno, 5 crateres, 10 noches. Premian VER
   y APRENDER, no usar un accesorio. Solo perfiles de niño (los adultos no
   llevan gamificacion); se otorgan a quienes estuvieron esa noche. Ver si caben
-  en el widget "🏆 Mis Logros" de `HoyTab.jsx` antes de hacer pantalla nueva.
+  en la ventana de trofeos (`BannerPerfil.jsx`) antes de hacer pantalla nueva.
 - **3b, fotos del celular**: requiere el SDK de Firebase Storage (hoy la app
   no lo usa) y reglas de Storage. Es la misma plomeria que la galeria "Mis
   Dibujos" de Arte: construir una vez, usar en las dos. Comprimir en el

@@ -69,16 +69,16 @@ que se ve.
   entre si) en Perfil y en el alta de perfil. Hoy **solo** decide con que pista
   abre Piano; el resto de la app se ve igual. Es el paso 1 del "modo papas".
 - **Selector** `🧒 Niños | 🎼 Adultos` en el Dashboard, bajo la barra de materias,
-  solo en Piano. Cambia la pista de esa visita en Hoy y en Explorar. El nino
-  puede ver lo de adultos y el adulto lo de ninos.
+  solo en Piano. Cambia la pista de esa visita (tarjetas, Boveda y "Continuar").
+  El nino puede ver lo de adultos y el adulto lo de ninos.
 - **Regla** (`utils/materiaContent.js` → `pistaPiano`, compartida por la Boveda
-  y la aventura del dia):
+  y la franja "Continuar"):
 
   | Contenido | Pista |
   |---|---|
   | nivel `PA…` | Adultos |
   | `identifica-nota` (lectura de notas) | **Ambas** — decision del usuario |
-  | niveles de prueba (`TEST`, `P9-TEST`) | Adultos, y **nunca** aventura del dia |
+  | niveles de prueba (`TEST`, `P9-TEST`) | Adultos |
   | todo lo demas (`P1-01`, teoria `P?-T??`, **compositores**) | Ninos |
 
 - **Aventura del dia**: filtra por la pista del perfil (a un nino no se le propone

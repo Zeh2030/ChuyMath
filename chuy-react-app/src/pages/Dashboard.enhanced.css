@@ -40,82 +40,6 @@ button {
 }
 
 /* ============================================
-   MEJORA 2: HERO SECTION FULL-WIDTH (CRÍTICO)
-   ============================================ */
-
-/* En tablets/móvil: aventura al 100% ancho */
-@media (max-width: 900px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .main-column {
-    order: 1;
-  }
-
-  .sidebar-column {
-    order: 2;
-  }
-
-  .aventura-widget {
-    padding: 28px;
-  }
-}
-
-/* Estilos mejorados del aventura widget */
-.aventura-widget {
-  background: linear-gradient(135deg, var(--theme-grad-1) 0%, var(--theme-grad-2) 100%);
-  color: white;
-  padding: 40px;
-  border-radius: 25px;
-  box-shadow: 0 8px 32px rgba(var(--theme-primary-rgb), 0.15);
-  border: none;
-}
-
-.aventura-widget .widget-title {
-  color: white;
-  border-bottom-color: rgba(255, 255, 255, 0.3);
-  font-size: 1.8rem;
-  margin-bottom: 25px;
-}
-
-.aventura-widget .lista-retos li {
-  border-bottom-color: rgba(255, 255, 255, 0.2);
-}
-
-.aventura-widget .titulo-reto {
-  color: white;
-}
-
-.aventura-widget .boton-principal {
-  background: linear-gradient(45deg, #ffd700, #ffed4e);
-  color: #333;
-  font-weight: 800;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
-}
-
-.aventura-widget .boton-principal:hover:not(:disabled) {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
-}
-
-/* Color dinámico por día */
-:root {
-  --color-tema-lunes: #3498db;
-  --color-tema-martes: #2ecc71;
-  --color-tema-miercoles: #f39c12;
-  --color-tema-jueves: #9b59b6;
-  --color-tema-viernes: #e74c3c;
-  --color-tema-sabado: #1abc9c;
-  --color-tema-domingo: #f1c40f;
-}
-
-.aventura-widget {
-  border-top: 5px solid var(--color-tema-domingo);
-}
-
-/* ============================================
    MEJORA 3: DESHABILITADOS + CONTEXTO (CRÍTICO)
    ============================================ */
 
@@ -189,25 +113,6 @@ button {
     width: 300px;
     height: 300px;
     opacity: 0;
-  }
-}
-
-/* ANIMACIÓN mejorada en racha */
-.icono-racha {
-  animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-@keyframes bounce-in {
-  0% {
-    transform: scale(0) rotate(-45deg);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.15);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1) rotate(0);
   }
 }
 
@@ -338,10 +243,6 @@ button {
    ============================================ */
 
 @media (max-width: 500px) {
-  .aventura-widget {
-    padding: 25px 20px;
-  }
-
   .categoria-card {
     min-height: 50px;
     padding: 15px 10px;
