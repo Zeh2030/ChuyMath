@@ -517,6 +517,13 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 - Sospechar del traductor de Chrome ante bugs visuales raros (rompió Letras).
 - three.js: solo geometría procedural + lazy import, nunca .glb ni texturas externas.
 - Subir contenido o reglas desde el repo: skill `publicar-contenido` (ensayo primero).
+- Antes de decir «listo»: skill `cerrar-funcion` (2026-11-28).
+- Reglas de trabajo para Claude en `CLAUDE.md`; `.claude/settings.json` bloquea
+  `git add -A`/`.` y el push forzado, y pregunta en cada push (2026-11-28).
+- `arquitectura.md` (Vercel, colección `users`) y `README.md` (`.env.example`, subir
+  solo por `/admin/migracion`) están atrasados.
+- `npm run lint` cuenta también la caché vieja `chuy-react-app/.vite/` (616 de 665 el
+  2026-11-28; el código tenía 49 en 25 archivos): revisar los archivos tocados.
 - Publicado el 2026-11-27: `C3-24`, cubos `2026-08-04` (borrado el id viejo
   `2026-08-25`) y 3 Numberblocks (jugados); y el `nivel` que faltaba en 9 aventuras.
 - **Pendiente de publicar** (19 documentos, menores): 18 de dibujo sin `tipo` en
