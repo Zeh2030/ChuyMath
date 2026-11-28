@@ -8,6 +8,7 @@ import { matchesContenido, MATERIA_COLECCIONES, PISTA_ADULTOS } from '../../util
 import { buscarPendiente } from '../../utils/continuar';
 import { ALBUM } from '../../data/albumBanderas';
 import { estaPegada } from '../../utils/coleccionBanderas';
+import { deFacilADificil, fechaDeId } from '../../utils/temario';
 import './ExplorarTab.css';
 
 const ascendente = (a, b) => a.id.localeCompare(b.id);
@@ -105,24 +106,17 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
     ? 'No se pudo cargar el contenido de la bóveda.'
     : null;
 
-  // Formatear fecha para que sea legible
+  // Fecha legible de un id; null si el id no trae fecha (no se muestra nada).
   const formatearFecha = (id) => {
-    // Intentar parsear si es fecha ISO
-    const fecha = new Date(id);
+    const fecha = fechaDeId(id);
+    if (!fecha) return null;
 
-    if (isNaN(fecha.getTime())) {
-      // Si no es fecha válida (ej: "simulador-matematicas-1"), retornar el ID limpio
-      return id.replace(/-/g, ' ').replace('simulador', '').trim();
-    }
-
-    const dias = Math.floor((Date.now() - fecha.getTime()) / (1000*60*60*24));
     // La fecha del ID marca el ORDEN del temario, no cuando se publico, asi que
-    // el contenido preparado por delante tiene fecha futura. Sin este caso
-    // salia "Hace -19 dias".
-    if (dias < 0) return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+    // el contenido preparado por delante tiene fecha futura (dias negativos).
+    const dias = Math.round((new Date().setHours(0, 0, 0, 0) - fecha) / (1000*60*60*24));
     if (dias === 0) return 'Hoy';
     if (dias === 1) return 'Ayer';
-    if (dias < 7) return `Hace ${dias} días`;
+    if (dias > 1 && dias < 7) return `Hace ${dias} días`;
 
     return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
   };
@@ -242,12 +236,16 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
   const contenidoMostrar = () => {
     let items = [];
 
+    // Dentro de un tipo de juego, matemáticas va en orden de temario (lo fácil
+    // arriba). «Todo» deja lo más nuevo arriba.
+    const enTemario = (lista) => (coleccionMateria === 'aventuras' ? lista.sort(deFacilADificil) : lista);
+
     const tipoEspecifico = tiposJuegos.find(t => t.id === filtro);
     if (tipoEspecifico) {
       if (tipoEspecifico.tipo === 'aventura') {
-        items = aventuras
+        items = enTemario(aventuras
           .filter(filterMateria)
-          .filter(a => a.tipo === 'aventura');
+          .filter(a => a.tipo === 'aventura'));
       } else {
         // filterMateria already restricts by current materia,
         // so generic types like 'true-or-false' won't mix english/piano
@@ -258,7 +256,7 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
           .filter(filterMateria)
           .filter(s => s.tipo === tipoEspecifico.tipo)
           .filter(s => filtroGrado === 'todos' ? true : String(s.grado) === String(filtroGrado));
-        items = [...enAventuras, ...enSimulacros];
+        items = [...enTemario(enAventuras), ...enSimulacros];
       }
     } else if (filtro === 'todos') {
       items = [
@@ -495,7 +493,7 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                           </span>
                           <h3 className="tarjeta-titulo">{item.titulo}</h3>
                           {item.descripcion && <p className="tarjeta-desc">{item.descripcion}</p>}
-                          <span className="tarjeta-fecha">{formatearFecha(item.id)}</span>
+                          {formatearFecha(item.id) && <span className="tarjeta-fecha">{formatearFecha(item.id)}</span>}
 
                           {/* Badges de clasificación */}
                           <div className="tarjeta-badges-clasificacion">

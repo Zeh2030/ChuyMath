@@ -513,10 +513,15 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 - Sospechar del traductor de Chrome ante bugs visuales raros (rompió Letras).
 - three.js: solo geometría procedural + lazy import, nunca .glb ni texturas externas.
 - Subir contenido o reglas desde el repo: skill `publicar-contenido` (ensayo primero).
-- **Pendiente de publicar** (hallado 2026-11-27 con `contenido.mjs estado`):
-  - `C3-24` ciencias: el impacto en el mar (misión nueva y cambios) no está en Firestore.
-  - Cubos: falta subir `2026-08-04` y borrar el viejo `2026-08-25`.
-  - 3 Numberblocks de 2025-12-07 nunca subidos (escalera-cuadrados, factores-mixtos,
-    rectangulos-veloces).
-  - Menores: 9 aventuras sin `nivel` y 18 de dibujo sin `tipo` en Firestore; el simulacro
-    `2025-09-30` trae allá `tipo` y `misiones` viejos (por eso sale en Criptoaritmética).
+- Publicado el 2026-11-27: `C3-24`, cubos `2026-08-04` (borrado el id viejo
+  `2026-08-25`) y 3 Numberblocks (jugados); y el `nivel` que faltaba en 9 aventuras.
+- **Pendiente de publicar** (19 documentos, menores): 18 de dibujo sin `tipo` en
+  Firestore; el simulacro `2025-09-30` trae allá `tipo` y `misiones` viejos (por eso sale
+  en Criptoaritmética).
+- **Orden y fechas de Mi Bóveda** (`utils/temario.js`, 2026-11-27): al abrir un tipo de
+  juego en matemáticas va en orden de temario (fecha del id y, si empatan, `nivel`); en
+  «Todo» sigue lo más nuevo arriba. La tarjeta saca la fecha del inicio del id (hora
+  local); sin fecha no muestra nada. Una aventura nueva sin `nivel` cuenta como
+  «avanzado».
+- **Detalle visto al publicar, sin arreglar:** motor 3D, la espuma del impacto en el mar
+  sale dorada (la tiñe `crearTexturaGlow`).
