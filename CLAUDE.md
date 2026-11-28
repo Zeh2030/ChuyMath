@@ -11,8 +11,8 @@ materia de inglés).
 
 - El estado real de cada módulo y los pendientes están en `PLAN_MAESTRO.md`. Cada
   materia tiene su `PROGRAMA_*.md` junto a su contenido.
-- `arquitectura.md` es el diseño original y quedó atrasado (habla de Vercel y de una
-  colección `users`): manda el código.
+- `arquitectura.md` describe cómo está armada la app (rutas, Firestore, tipos de juego);
+  si no coincide con el código, manda el código y se corrige el documento.
 - Hay **un solo proyecto de Firebase y es producción**, con el progreso de los niños. No
   hay entorno de pruebas.
 
