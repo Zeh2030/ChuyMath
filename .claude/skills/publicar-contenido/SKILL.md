@@ -108,8 +108,9 @@ nombre en `prepararContenido.js`, su carpeta en `lib.mjs` y lo de `PLAN_MAESTRO.
 - **En matemáticas el id no es el nombre del archivo** (suele ser la fecha). Manda el `id`.
 - **Un `tipo` en el documento de un simulacro lo manda a otra tarjeta** de Accesos Rápidos
   (la app usa `data.tipo` antes que «simulacro»).
-- **Al subir un simulacro solo viajan `id`, `titulo`, `descripcion` y `problemas`**: lo
-  demás del archivo (p. ej. `grado`) se queda en disco.
+- **Al subir un simulacro solo viajan `id`, `titulo`, `descripcion`, `problemas` y los
+  datos de examen `grado`, `tiempo_minutos` y `puntos_por_acierto`** (`CAMPOS_SIMULACRO`
+  en `prepararContenido.js`); lo demás del archivo se queda en disco.
 - **Firestore no admite un arreglo dentro de otro**; el ensayo lo avisa.
 - **`_letras/_lote-*.json` repite los archivos sueltos**: tras editar uno,
   `node _letras/_lotes.js`, o `estado` avisa que hay dos versiones.

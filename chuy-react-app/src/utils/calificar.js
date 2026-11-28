@@ -59,8 +59,15 @@ export const solucionCripto = (problema) => {
     : s;
 };
 
-const textoIgual = (a, b) =>
-  String(a ?? '').trim().toUpperCase() === String(b ?? '').trim().toUpperCase();
+// Respuesta escrita por el niño: sin espacios, sin signo de pesos y sin comas de miles
+// («$1,100 » = «1100»). El concurso pide solo el número; que el formato no le quite el punto.
+export const normalizarAbierta = (v) => {
+  let s = String(v ?? '').trim().toUpperCase().replace(/\s+/g, '').replace(/^\$/, '');
+  if (/^\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, '');
+  return s;
+};
+
+const textoIgual = (a, b) => normalizarAbierta(a) === normalizarAbierta(b);
 
 export const esRespuestaCorrecta = (problema, respuestaUsuario) => {
   switch (problema.tipo) {

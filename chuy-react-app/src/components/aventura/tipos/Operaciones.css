@@ -15,6 +15,56 @@
   margin-bottom: 2rem;
   text-align: center;
   font-family: 'Fredoka One', cursive, sans-serif; /* Fuente divertida si está disponible */
+  white-space: pre-line; /* "¿Cuál es el resultado…?\n6 × 4 − 5 + 2" en dos renglones */
+}
+
+/* Enunciado de concurso: varias líneas, letra de lectura */
+.operacion-pregunta-larga {
+  align-self: stretch;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+  font-family: inherit;
+  white-space: pre-line;
+  margin-bottom: 1rem;
+}
+
+/* Tablas dentro del enunciado (precios, datos) */
+.operacion-pregunta table {
+  margin: 0.6rem auto;
+  border-collapse: collapse;
+  font-size: 1.1rem;
+  white-space: normal;
+}
+
+/* Colores neutros: en los temas oscuros el texto pasa a blanco (un fondo claro fijo lo borraba) */
+.operacion-pregunta th,
+.operacion-pregunta td {
+  border: 2px solid rgba(127, 127, 127, 0.7);
+  padding: 4px 14px;
+  text-align: center;
+}
+
+.operacion-pregunta th {
+  background: rgba(127, 127, 127, 0.18);
+}
+
+.operacion-imagen {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+/* Fondo de papel: las medidas del dibujo van en negro y en un tema oscuro se perdían */
+.operacion-imagen svg {
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 6px;
+  box-sizing: border-box;
 }
 
 .operacion-input-area {
@@ -22,6 +72,14 @@
   width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.operacion-unidad {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2c3e50;
 }
 
 .operaciones-lienzo-notas {

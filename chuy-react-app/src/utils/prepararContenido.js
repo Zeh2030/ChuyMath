@@ -5,6 +5,9 @@ export const COLECCIONES_CONTENIDO = [
   'aventuras', 'simulacros', 'ingles', 'piano', 'ciencias', 'dibujo', 'geografia', 'letras', 'peques',
 ];
 
+// Campos opcionales del simulacro que se conservan al subirlo.
+const CAMPOS_SIMULACRO = ['grado', 'tiempo_minutos', 'puntos_por_acierto'];
+
 // Los simulacros se aplanan a una lista de problemas.
 const prepararSimulacro = (datos) => {
   let problemas = datos.problemas || [];
@@ -30,8 +33,12 @@ const prepararSimulacro = (datos) => {
     }));
   }
 
-  // Sin spread de `datos`: no debe sobreescribir `problemas`.
-  return { id: datos.id, titulo: datos.titulo, descripcion: datos.descripcion || '', problemas };
+  // Sin spread de `datos`: no debe sobreescribir `problemas`. Los datos del examen
+  // (grado, tiempo, puntos) sí viajan: los usan Mi Bóveda, Simulacro y la impresión.
+  const extras = Object.fromEntries(
+    CAMPOS_SIMULACRO.filter((k) => datos[k] !== undefined).map((k) => [k, datos[k]]),
+  );
+  return { id: datos.id, titulo: datos.titulo, descripcion: datos.descripcion || '', ...extras, problemas };
 };
 
 export const prepararDocumento = (coleccion, datos) => {

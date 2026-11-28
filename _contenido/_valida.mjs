@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  TIPOS_CALIFICABLES, esRespuestaCorrecta, respuestaCorrectaOM, respuestaEsIndice,
+  TIPOS_CALIFICABLES, esRespuestaCorrecta, normalizarAbierta, respuestaCorrectaOM, respuestaEsIndice,
   seleccionOM, valorDeOpcion,
 } from '../chuy-react-app/src/utils/calificar.js';
 import { TIPOS_IMPRIMIBLES } from '../chuy-react-app/src/utils/imprimir.js';
@@ -128,6 +128,15 @@ function validarProblema(f, p, esSimulacro) {
     case 'tabla-doble-entrada':
       if (esSimulacro && p.respuesta_final === undefined) err(f, p.id, 'sin respuesta_final');
       return;
+    case 'operaciones':
+      if (esSimulacro && (p.respuesta === undefined || p.respuesta === '')) return err(f, p.id, 'sin respuesta');
+      // Respuesta abierta: el niño teclea solo el número (inputMode numérico). Una clave con
+      // unidades o texto ("182 cm²") no la podría escribir nunca: la unidad va en `unidad`.
+      if (esSimulacro && !/^-?\d+$/.test(normalizarAbierta(p.respuesta))) {
+        aviso(f, p.id, `respuesta «${p.respuesta}» no es un número entero (¿la unidad va en «unidad»?)`);
+      }
+      if (p.imagen && !/^\s*<svg[\s>]/i.test(p.imagen)) err(f, p.id, 'imagen debe ser un <svg> en línea');
+      return;
     default:
       if (esSimulacro && (p.respuesta === undefined || p.respuesta === '')) err(f, p.id, 'sin respuesta');
   }
@@ -145,6 +154,12 @@ for (const ruta of buscarJsons(dirSim)) {
   if (idsDoc.has(d.id)) err(f, '-', `id repetido con ${idsDoc.get(d.id)}`);
   idsDoc.set(d.id, f);
   if (!d.titulo) err(f, '-', 'sin título');
+  // Datos de examen (utils/prepararContenido los conserva al subir)
+  const entero = (k, min, max) => d[k] === undefined || (Number.isInteger(d[k]) && d[k] >= min && d[k] <= max)
+    || err(f, '-', `«${k}» debe ser un entero entre ${min} y ${max}`);
+  entero('grado', 1, 6);
+  entero('tiempo_minutos', 5, 300);
+  entero('puntos_por_acierto', 1, 20);
   const items = d.problemas || d.misiones || [];
   if (items.length === 0) err(f, '-', 'sin problemas');
   const ids = new Set();

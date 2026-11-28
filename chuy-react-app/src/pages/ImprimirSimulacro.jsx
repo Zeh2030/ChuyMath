@@ -4,6 +4,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import PreguntaImpresa from '../components/imprimir/PreguntaImpresa';
 import { burbujasDe, claveDe, letra } from '../utils/imprimir';
+import { formatoDuracion } from '../utils/tiempo';
 import './ImprimirSimulacro.css';
 
 /**
@@ -80,6 +81,8 @@ const ImprimirSimulacro = () => {
               {items.length} preguntas. Lee con calma cada una
               {incluirHoja ? ' y marca tu respuesta en la hoja de respuestas.' : ' y escribe tu respuesta.'}
               {' '}Puedes hacer tus operaciones en esta hoja.
+              {simulacro.tiempo_minutos && <> Tienes <strong>{formatoDuracion(simulacro.tiempo_minutos * 60)}</strong>.</>}
+              {simulacro.puntos_por_acierto && <> Cada respuesta correcta vale {simulacro.puntos_por_acierto} puntos; una incorrecta no te quita puntos, así que no dejes ninguna en blanco.</>}
             </p>
           </header>
           {items.map((p, i) => <PreguntaImpresa key={p.id || i} problema={p} numero={i + 1} />)}
@@ -93,6 +96,9 @@ const ImprimirSimulacro = () => {
               <div className="impreso-datos">
                 <span>Nombre: <span className="pi-linea pi-linea-larga" /></span>
                 <span>Aciertos: <span className="pi-linea pi-linea-corta" /> de {items.length}</span>
+                {simulacro.puntos_por_acierto && (
+                  <span>Puntos: <span className="pi-linea pi-linea-corta" /> de {items.length * simulacro.puntos_por_acierto}</span>
+                )}
               </div>
             </header>
             <ol className="hoja-filas">

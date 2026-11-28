@@ -38,6 +38,39 @@
   color: white;
 }
 
+/* Cronómetro de simulacros con tiempo (estilo concurso): fijo arriba al hacer scroll */
+.cronometro {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: #2c3e50;
+  color: white;
+  font-size: 1.05rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.cronometro strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.cronometro.poco {
+  background: #e67e22;
+}
+
+.cronometro.agotado {
+  background: #c0392b;
+}
+
+.resultado-puntos,
+.resultado-tiempo {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
 /* Lista de Problemas */
 .problemas-lista {
   display: flex;

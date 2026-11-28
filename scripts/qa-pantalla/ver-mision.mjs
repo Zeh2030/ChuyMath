@@ -20,7 +20,7 @@ if (!archivo) {
 }
 const out = carpeta(salida, uso)
 const doc = JSON.parse(fs.readFileSync(path.resolve(REPO, archivo), 'utf8'))
-const todas = doc.misiones || []
+const todas = doc.misiones || doc.problemas || [] // un simulacro trae `problemas`
 const misiones = ids.length ? todas.filter(x => ids.includes(x.id)) : todas
 if (!misiones.length || (ids.length && misiones.length !== ids.length)) {
   throw new Error(`En ${archivo} no están esas misiones. Hay: ${todas.map(x => x.id).join(', ') || '(ninguna)'}`)

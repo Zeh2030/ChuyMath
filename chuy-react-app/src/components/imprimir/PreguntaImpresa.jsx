@@ -19,14 +19,20 @@ const Renglon = ({ etiqueta }) => (
   <p className="pi-renglon">{etiqueta} <span className="pi-linea" /></p>
 );
 
+// Dibujo de la pregunta: SVG/HTML en línea o ruta de imagen.
+const Imagen = ({ src }) => {
+  if (!src) return null;
+  return esSvg(src) || /^\s*</.test(src)
+    ? <Html className="pi-imagen" html={src} />
+    : <div className="pi-imagen"><img src={src} alt="" /></div>;
+};
+
 const OpcionMultiple = ({ p }) => {
   const sonImagenes = p.opciones_son_imagenes || (p.opciones || []).every(o => esSvg(o));
   return (
     <>
       <Enunciado texto={p.pregunta || p.pregunta_final} />
-      {p.imagen && (esSvg(p.imagen) || /^\s*</.test(p.imagen)
-        ? <Html className="pi-imagen" html={p.imagen} />
-        : <div className="pi-imagen"><img src={p.imagen} alt="" /></div>)}
+      <Imagen src={p.imagen} />
       <ol className={`pi-opciones ${sonImagenes ? 'pi-opciones-imagenes' : ''}`}>
         {(p.opciones || p.opciones_finales || []).map((o, i) => {
           const texto = typeof o === 'object' && o !== null ? (o.texto ?? valorDeOpcion(o)) : o;
@@ -47,8 +53,9 @@ const OpcionMultiple = ({ p }) => {
 const Operaciones = ({ p }) => (
   <>
     <Enunciado texto={p.pregunta || p.operacion_texto} />
+    <Imagen src={p.imagen} />
     <div className="pi-caja-operaciones" />
-    <Renglon etiqueta="Respuesta:" />
+    <p className="pi-renglon">Respuesta: <span className="pi-linea" /> {p.unidad || ''}</p>
   </>
 );
 

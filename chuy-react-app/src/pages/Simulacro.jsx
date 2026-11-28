@@ -8,7 +8,9 @@ import Header from '../components/layout/Header';
 import MisionRenderer from '../components/aventura/MisionRenderer';
 import LienzoDibujo from '../components/aventura/tipos/LienzoDibujo';
 import { esRespuestaCorrecta } from '../utils/calificar';
-import { leerBorrador, guardarBorrador, borrarBorrador } from '../utils/borradorSimulacro';
+import { leerBorrador, guardarBorrador, borrarBorrador, leerInicio, guardarInicio } from '../utils/borradorSimulacro';
+import Cronometro from '../components/simulacro/Cronometro';
+import { formatoDuracion } from '../utils/tiempo';
 import './Simulacro.css';
 
 const Simulacro = () => {
@@ -26,6 +28,9 @@ const Simulacro = () => {
   const [calificado, setCalificado] = useState(false);
   const [puntaje, setPuntaje] = useState(0);
   const [canvasAbiertos, setCanvasAbiertos] = useState({}); // { problemaId: boolean }
+  // Simulacros con `tiempo_minutos`: hora de inicio y segundos usados al calificar
+  const [inicio, setInicio] = useState(null);
+  const [segundosUsados, setSegundosUsados] = useState(null);
 
   // Cargar el simulacro desde Firestore - SIMPLIFICADO: solo 'simulacros'
   useEffect(() => {
@@ -56,6 +61,17 @@ const Simulacro = () => {
             respuestasIniciales[item.id] = guardadas[item.id] ?? null;
           });
           setRespuestas(respuestasIniciales);
+
+          // Cronómetro: sigue donde iba si hay examen a medias; si no, empieza ahora
+          if (data.tiempo_minutos) {
+            const aMedias = Object.values(guardadas).some(r => r !== null && r !== '');
+            const empezo = (aMedias && leerInicio(activeProfileId, id)) || Date.now();
+            guardarInicio(activeProfileId, id, empezo);
+            setInicio(empezo);
+          } else {
+            setInicio(null);
+          }
+          setSegundosUsados(null);
         } else {
           setError(`No se encontró el simulacro con ID ${id}`);
         }
@@ -138,6 +154,8 @@ const Simulacro = () => {
       }
     });
     
+    const segundos = inicio ? Math.round((Date.now() - inicio) / 1000) : null;
+    setSegundosUsados(segundos);
     setPuntaje(aciertos);
     setCalificado(true);
     borrarBorrador(activeProfileId, id);
@@ -162,7 +180,10 @@ const Simulacro = () => {
           aciertos: aciertos,
           total: items.length,
           porcentaje: porcentaje,
-          fecha: Timestamp.now()
+          fecha: Timestamp.now(),
+          // Firestore no acepta undefined: solo si el simulacro los define
+          ...(simulacro.puntos_por_acierto ? { puntos: aciertos * simulacro.puntos_por_acierto } : {}),
+          ...(segundos !== null ? { segundos } : {}),
         };
 
         await updateDoc(userRef, {
@@ -191,6 +212,12 @@ const Simulacro = () => {
     setCalificado(false);
     setPuntaje(0);
     borrarBorrador(activeProfileId, id);
+    setSegundosUsados(null);
+    if (simulacro.tiempo_minutos) {
+      const ahora = Date.now();
+      guardarInicio(activeProfileId, id, ahora);
+      setInicio(ahora);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -258,7 +285,10 @@ const Simulacro = () => {
               🖨️ Imprimir en papel
             </button>
           )}
-          
+          {!isExpedicion && !calificado && simulacro.tiempo_minutos && inicio && (
+            <Cronometro inicio={inicio} limiteMinutos={simulacro.tiempo_minutos} />
+          )}
+
           {/* Mostrar resultado si está calificado (NO en expedición) */}
           {calificado && !isExpedicion && (
             <div className={`resultado-final ${porcentaje >= 70 ? 'aprobado' : 'reprobado'}`}>
@@ -268,6 +298,17 @@ const Simulacro = () => {
               <div className="resultado-info">
                 <h2>Resultado: {puntaje} de {totalProblemas}</h2>
                 <p className="resultado-porcentaje">{porcentaje}%</p>
+                {simulacro.puntos_por_acierto && (
+                  <p className="resultado-puntos">
+                    🏅 {puntaje * simulacro.puntos_por_acierto} de {totalProblemas * simulacro.puntos_por_acierto} puntos
+                  </p>
+                )}
+                {segundosUsados !== null && (
+                  <p className="resultado-tiempo">
+                    ⏱️ Tiempo usado: {formatoDuracion(segundosUsados)}
+                    {simulacro.tiempo_minutos && ` de ${formatoDuracion(simulacro.tiempo_minutos * 60)}`}
+                  </p>
+                )}
                 <p className="resultado-mensaje">
                   {porcentaje >= 90 ? '¡Excelente trabajo!' :
                    porcentaje >= 70 ? '¡Buen trabajo!' :

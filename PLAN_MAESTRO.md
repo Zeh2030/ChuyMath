@@ -1,4 +1,4 @@
-# Plan Maestro ChuyMath - Actualizado 2026-10-20
+# Plan Maestro ChuyMath - Actualizado 2026-11-28
 
 Estado real de cada módulo y pendientes vivos. Los programas detallados viven en el
 doc de cada materia (`_ciencias/PROGRAMA_CIENCIAS.md`, `_piano/PROGRAMA_PIANO.md`, etc.).
@@ -15,7 +15,7 @@ MateriaToggle (`src/components/layout/MateriaToggle.jsx`):
 
 | Materia | Colección Firebase | Contenido en disco | Estado |
 |---------|-------------------|--------------------|--------|
-| Matemáticas 🔢 | aventuras + simulacros + expediciones | `_contenido/` (75 JSONs, 22 simulacros) | ✅ |
+| Matemáticas 🔢 | aventuras + simulacros + expediciones | `_contenido/` (79 JSONs, 26 simulacros) | ✅ |
 | English 🇬🇧 | ingles | `_content/` (118 JSONs, A0 completo + A1-12) | ✅ |
 | Piano 🎹 | piano | `_piano/` (44 JSONs) | ✅ |
 | Ciencias 🔬 | ciencias | `_ciencias/` (59 JSONs: C0 y C1 completos + 27 de astronomía) | ✅ |
@@ -147,15 +147,37 @@ Pendiente: Fase 3, PIN opcional de adulto. Una materia nueva con colección prop
   cripto, las caras de los cubos, las explicaciones y que cada tipo sea imprimible.
 - **QA en pantalla**: skill `qa-pantalla` y `scripts/qa-pantalla/` (cuenta contacto@carrillocm.mx,
   perfil «Otoniel»).
+- **Claves revisadas a ciegas el 2026-11-28** (skill `revisar-contenido`; los 332
+  problemas). Lo que salió se corrigió y se subió el mismo día (15 documentos: 10
+  simulacros, 3 de inglés y 2 de ciencias).
+
+### Formato concurso: respuesta numérica, tiempo y puntos (2026-11-28) ✅
+El hijo va en **3.º** (ciclo 2026-2027) y concursa en la Olimpiada Estatal de Zacatecas
+(ACOM). El **Filtro 3** (28-nov-2026) fue: 12 problemas, 3 horas, **respuesta numérica
+abierta** (sin opciones) y +4 por acierto, sin penalización. Nuestro 78 % de opción
+múltiple no lo entrenaba. Se hizo:
+- `operaciones` muestra `imagen` (SVG con fondo de papel), `unidad` junto al recuadro y HTML
+  en la pregunta (tablas de precios). Califica con `calificar.js`, que ahora normaliza la
+  respuesta abierta («$1,100 » = «1100»).
+- Simulacro con `tiempo_minutos` → **cronómetro** (cuenta regresiva que sobrevive a una
+  recarga, avisa al acabar y no bloquea) y `puntos_por_acierto` → "44 de 48 puntos". Se
+  guardan `puntos` y `segundos` en el resultado. `prepararContenido` ahora conserva
+  `grado`, `tiempo_minutos` y `puntos_por_acierto` al subir.
+- **Simulacros**: `simulador-filtro3-g3-1`, `-2` y `-3` (los mismos 12 temas del Filtro 3
+  con otros números; el 3 es más difícil) y `oem-zac-2026-filtro3-g3` (el examen del día,
+  redactado por nosotros, para repasar). Se generan con `_contenido/generadores/filtro3.mjs`
+  (**editar ahí, no los JSON**): recalcula cada clave y cuenta los triángulos por fuerza
+  bruta (`contar-triangulos.mjs`). Revisión a ciegas: 48 de 48.
+- QA: `scripts/qa-pantalla/simulacros-tiempo.mjs` (dibujos, tabla, cronómetro tras recargar,
+  formato de respuesta, puntos y lo guardado en Firestore).
 - **Pendiente**:
-  - cronómetro;
+  - saber qué problemas del Filtro 3 tuvo mal el niño, para cargar práctica de esos temas;
   - guardar la respuesta de cada pregunta, para ver en qué temas falla;
-  - claves revisadas a ciegas el 2026-11-28 (skill `revisar-contenido`; los 332
-    problemas). Lo que salió se **corrigió y se subió el mismo día** (15 documentos: 10
-    simulacros, 3 de inglés y 2 de ciencias);
+  - aventuras cortas de los temas que no había: cabezas y patas, combinaciones, perímetro,
+    área de triángulo, conteo de triángulos y divisores;
+  - más simulacros estilo concurso (el generador ya da el molde);
   - falta la revisión a ciegas de aventuras, geografía, piano, letras y del resto de
     inglés y ciencias (solo se revisó lo corregido), y verificar sus datos;
-  - más simulacros estilo concurso;
   - detalles de contenido: explicaciones de OEM p13 y p19, y la estrella poco visible en cubos #4.
 
 ---
@@ -503,7 +525,7 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 | Piano | Lista de §5 (chat vivo) | §5 + `_piano/PROGRAMA_PIANO.md` |
 | Letras | Resultado de la prueba de LF y L2 | §9 + `_letras/PROGRAMA_LETRAS.md` |
 | Dibujo | Galería, D3 o lienzo (ninguno urgente) | §9 + `_dibujo/PROGRAMA_DIBUJO.md` |
-| Matemáticas | Concurso: cronómetro, respuesta por pregunta, revisar claves, más simulacros | §4 + `_contenido/_valida.mjs` |
+| Matemáticas | Concurso (Filtro 3, 3.º): errores del niño → práctica de esos temas; respuesta por pregunta; aventuras de temas nuevos | §4 + `_contenido/generadores/filtro3.mjs` |
 | Plataforma | PIN de adulto, modo papás, temas | §2, §3 |
 | Geografía | G3 cuando aplique | §8 + `_geografia/PROGRAMA_GEOGRAFIA.md` + `_valida.mjs` |
 | Banderas | Más contenido (GB3, Asia/África); plantilla `canton` opcional | §8 + `_geografia/PROGRAMA_BANDERAS.md` |

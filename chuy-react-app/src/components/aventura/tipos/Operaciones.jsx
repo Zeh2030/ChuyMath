@@ -2,6 +2,10 @@ import React, { useState, useEffect } from 'react';
 import './Operaciones.css';
 import LienzoDibujo from './LienzoDibujo';
 import useViewport from '../../../hooks/useViewport';
+import { esRespuestaCorrecta } from '../../../utils/calificar';
+
+// Un enunciado de concurso (varias líneas) no cabe con la letra gigante de "5 + 3".
+const LARGO_ENUNCIADO = 60;
 
 /**
  * Componente para misiones de operaciones matemáticas (suma, resta, multiplicación, división).
@@ -44,23 +48,25 @@ const Operaciones = ({
   const respuestaEsperada = ejercicioActual.respuesta;
   const explicacionCorrecta = ejercicioActual.explicacion_correcta || mision.explicacion_correcta || '¡Correcto!';
   const explicacionIncorrecta = ejercicioActual.explicacion_incorrecta || mision.explicacion_incorrecta || 'Intenta de nuevo.';
+  // El bloc repite la cuenta corta ("5 + 3") para tenerla a la vista; un enunciado
+  // largo o con tabla ya está arriba, y aquí saldría como texto con etiquetas HTML.
+  const enunciadoLargo = pregunta.length > LARGO_ENUNCIADO || /</.test(pregunta);
   const canvasMision = {
     instruccion: 'Usa este bloc para anotar o hacer tu “casita”.',
-    operacion_texto: pregunta
+    operacion_texto: enunciadoLargo ? '' : pregunta
   };
 
   // Determinar si mostrar resultado (interno o externo)
   const debeMostrarResultado = mostrarFeedback || (modoSimulacro && mostrarResultadoExterno);
 
-  // Función auxiliar para verificar si la respuesta es correcta
+  // Imagen (SVG) y unidad opcionales: problemas de concurso con figura ("área de...")
+  const imagen = ejercicioActual.imagen || mision.imagen || null;
+  const unidad = ejercicioActual.unidad || mision.unidad || null;
+
+  // Misma regla que el puntaje del simulacro (utils/calificar): tarjeta y total no se contradicen
   const verificarRespuesta = (valor) => {
     if (!valor && valor !== 0) return false;
-    
-    // Normalizar a string y eliminar espacios para comparar
-    const valorStr = String(valor).trim();
-    const esperadaStr = String(respuestaEsperada).trim();
-    
-    return valorStr === esperadaStr;
+    return esRespuestaCorrecta({ ...ejercicioActual, tipo: 'operaciones' }, valor);
   };
 
   // Manejar cambios en el input
@@ -117,8 +123,15 @@ const Operaciones = ({
 
   return (
     <div className="operaciones-container">
-      <h3 className="operacion-pregunta">{pregunta}</h3>
-      
+      {/* HTML: enunciados con tabla de precios o marcado; contenido del admin, como en OpcionMultiple */}
+      <h3
+        className={`operacion-pregunta ${pregunta.length > LARGO_ENUNCIADO ? 'operacion-pregunta-larga' : ''}`}
+        dangerouslySetInnerHTML={{ __html: pregunta }}
+      />
+      {imagen && (
+        <div className="operacion-imagen" dangerouslySetInnerHTML={{ __html: imagen }} />
+      )}
+
              <div className="operacion-input-area">
                <input
                  type="text"
@@ -136,6 +149,7 @@ const Operaciones = ({
                    }
                  }}
                />
+               {unidad && <span className="operacion-unidad">{unidad}</span>}
              </div>
 
       {isTabletOrDesktop && (

@@ -1,0 +1,115 @@
+{
+  "id": "oem-zac-2026-filtro3-g3",
+  "titulo": "OEM Zacatecas 2026 · Filtro 3 (3.º) — repaso",
+  "descripcion": "Los 12 problemas del Filtro 3 del 28 de noviembre, para repasar. Respuesta numérica, 3 horas, 4 puntos por acierto.",
+  "grado": 3,
+  "tiempo_minutos": 180,
+  "puntos_por_acierto": 4,
+  "problemas": [
+    {
+      "id": "p1",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuál es el resultado de esta operación?\n5 × 3 + 4 − 3",
+      "respuesta": "16",
+      "explicacion_correcta": "¡Muy bien! Primero la multiplicación: 5 × 3 = 15. Después, de izquierda a derecha: 15 + 4 = 19 y 19 − 3 = 16.",
+      "explicacion_incorrecta": "La multiplicación va antes que la suma y la resta: 5 × 3 = 15; luego 15 + 4 = 19 y 19 − 3 = 16."
+    },
+    {
+      "id": "p2",
+      "tipo": "operaciones",
+      "pregunta": "En el corral de Sabino hay gallinas (con 2 patas) y borregos (con 4 patas). En total se cuentan 5 cabezas y 14 patas. ¿Cuántas gallinas hay?",
+      "respuesta": "3",
+      "explicacion_correcta": "¡Exacto! 3 gallinas y 2 borregos: 3 × 2 + 2 × 4 = 6 + 8 = 14 patas, y 3 + 2 = 5 cabezas.",
+      "explicacion_incorrecta": "Imagina que los 5 fueran gallinas: serían 10 patas. Faltan 4 patas, y cada borrego aporta 2 patas más que una gallina, así que hay 2 borregos. Entonces hay 5 − 2 = 3 gallinas."
+    },
+    {
+      "id": "p3",
+      "tipo": "operaciones",
+      "pregunta": "Nayar compró tres cajas de crayones y además tenía 2 crayones sueltos del año pasado. Alan compró una sola caja y tenía 12 crayones sueltos. Todas las cajas traen lo mismo y los dos tienen la misma cantidad de crayones. ¿Cuántos crayones trae cada caja?",
+      "imagen": "<svg viewBox='0 0 380 84' width='380' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='10' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='29' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='56' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='75' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='102' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='121' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='148' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='157' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><text x='186' y='50' font-size='22' text-anchor='middle'>=</text><rect x='216' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='235' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='262' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='271' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='280' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='289' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='298' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='307' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='316' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='325' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='334' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='343' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='352' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='361' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/></svg>",
+      "respuesta": "5",
+      "explicacion_correcta": "¡Muy bien! Quitando una caja de cada lado: 2 cajas + 2 = 12, así que 2 cajas = 10 y cada caja trae 5. Comprueba: 3 × 5 + 2 = 17 y 5 + 12 = 17.",
+      "explicacion_incorrecta": "Quita una caja de cada lado del dibujo: quedan 2 cajas + 2 crayones = 12 crayones. Entonces 2 cajas = 10 crayones y cada caja trae 5."
+    },
+    {
+      "id": "p4",
+      "tipo": "operaciones",
+      "pregunta": "Emiliano va a la frutería y compra 6 peras, 10 manzanas, 2 melones y 8 mangos. Paga con un billete de $500. ¿Cuánto dinero le sobra?\n<table><tr><th>Fruta</th><th>Precio por pieza</th></tr><tr><td>Mango</td><td>$17</td></tr><tr><td>Manzana</td><td>$11</td></tr><tr><td>Melón</td><td>$45</td></tr><tr><td>Pera</td><td>$21</td></tr></table>",
+      "unidad": "pesos",
+      "respuesta": "38",
+      "explicacion_correcta": "¡Excelente! Peras 6 × 21 = 126, manzanas 10 × 11 = 110, melones 2 × 45 = 90 y mangos 8 × 17 = 136. Total: 462. Cambio: 500 − 462 = 38.",
+      "explicacion_incorrecta": "Calcula cada fruta: 6 × 21 = 126, 10 × 11 = 110, 2 × 45 = 90, 8 × 17 = 136. Suma 126 + 110 + 90 + 136 = 462, y resta 500 − 462 = 38."
+    },
+    {
+      "id": "p5",
+      "tipo": "operaciones",
+      "pregunta": "El cuerpo de un gusano está formado por 4 círculos. Cada círculo se puede pintar de gris o de blanco. ¿De cuántas formas diferentes se puede pintar el gusano? El dibujo muestra una de ellas.",
+      "imagen": "<svg viewBox='0 0 300 130' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='245' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='195' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='145' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='95' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/><path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/><line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/></svg>",
+      "respuesta": "16",
+      "explicacion_correcta": "¡Muy bien! Cada círculo tiene 2 opciones: 2 × 2 × 2 × 2 = 16 formas.",
+      "explicacion_incorrecta": "El primer círculo tiene 2 opciones (gris o blanco); por cada una, el segundo tiene 2, y así: 2 × 2 × 2 × 2 = 16. Puedes comprobarlo haciendo la lista ordenada."
+    },
+    {
+      "id": "p6",
+      "tipo": "operaciones",
+      "pregunta": "Cada fila y cada columna suma lo que dice al final. ¿Qué número va en el círculo azul?",
+      "imagen": "<svg viewBox='0 0 250 222' width='250' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='40' cy='30' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='40' y='36' font-size='18' text-anchor='middle' font-weight='bold'>2</text><text x='70' y='36' font-size='18' text-anchor='middle'>+</text><text x='40' y='66' font-size='18' text-anchor='middle'>+</text><circle cx='100' cy='30' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='130' y='36' font-size='18' text-anchor='middle'>+</text><text x='100' y='66' font-size='18' text-anchor='middle'>+</text><circle cx='160' cy='30' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='160' y='36' font-size='18' text-anchor='middle' font-weight='bold'>8</text><text x='160' y='66' font-size='18' text-anchor='middle'>+</text><text x='192' y='36' font-size='18'>= 14</text><circle cx='40' cy='90' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='70' y='96' font-size='18' text-anchor='middle'>+</text><text x='40' y='126' font-size='18' text-anchor='middle'>+</text><circle cx='100' cy='90' r='18' fill='#1f5f8b' stroke='#333' stroke-width='2'/><text x='130' y='96' font-size='18' text-anchor='middle'>+</text><text x='100' y='126' font-size='18' text-anchor='middle'>+</text><circle cx='160' cy='90' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='160' y='126' font-size='18' text-anchor='middle'>+</text><text x='192' y='96' font-size='18'>= 14</text><circle cx='40' cy='150' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='40' y='156' font-size='18' text-anchor='middle' font-weight='bold'>7</text><text x='70' y='156' font-size='18' text-anchor='middle'>+</text><circle cx='100' cy='150' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='130' y='156' font-size='18' text-anchor='middle'>+</text><circle cx='160' cy='150' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='160' y='156' font-size='18' text-anchor='middle' font-weight='bold'>9</text><text x='192' y='156' font-size='18'>= 17</text><text x='40' y='190' font-size='18' text-anchor='middle'>=</text><text x='40' y='212' font-size='18' text-anchor='middle' font-weight='bold'>14</text><text x='100' y='190' font-size='18' text-anchor='middle'>=</text><text x='100' y='212' font-size='18' text-anchor='middle' font-weight='bold'>8</text><text x='160' y='190' font-size='18' text-anchor='middle'>=</text><text x='160' y='212' font-size='18' text-anchor='middle' font-weight='bold'>23</text></svg>",
+      "respuesta": "3",
+      "explicacion_correcta": "¡Bien resuelto! Fila 1: 2 + 4 + 8 = 14. Fila 3: 7 + 1 + 9 = 17. Columna 1: 2 + 5 + 7 = 14. Columna 3: 8 + 6 + 9 = 23. Fila 2: 5 + ● + 6 = 14, así que ● = 3. Comprueba la columna de en medio: 4 + 3 + 1 = 8.",
+      "explicacion_incorrecta": "Empieza por las filas y columnas a las que solo les falta un número: arriba falta el 4, abajo el 1, en la columna izquierda el 5 y en la derecha el 6. Con eso, en la fila de en medio 5 + ● + 6 = 14, y ● = 3."
+    },
+    {
+      "id": "p7",
+      "tipo": "operaciones",
+      "pregunta": "En una papelería, cada lápiz negro cuesta $50 y cada lápiz de color cuesta $70. Mario compró 18 lápices y pagó $1100 en total. ¿Cuántos lápices negros compró?",
+      "respuesta": "8",
+      "explicacion_correcta": "¡Exacto! 8 negros y 10 de color: 8 × 50 + 10 × 70 = 400 + 700 = 1100.",
+      "explicacion_incorrecta": "Si los 18 fueran negros, pagaría 18 × 50 = 900. Pagó 200 más, y cada lápiz de color cuesta 20 más que uno negro: 200 ÷ 20 = 10 de color. Negros: 18 − 10 = 8."
+    },
+    {
+      "id": "p8",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuál es el área del triángulo? (escribe solo el número)",
+      "imagen": "<svg viewBox='0 0 240 165' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='20,135 220,135 120,20' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='120' y1='20' x2='120' y2='135' stroke='#333' stroke-width='1.5' stroke-dasharray='6 4'/><rect x='120' y='123' width='12' height='12' fill='none' stroke='#333' stroke-width='1'/><text x='125' y='117' font-size='12.5'>h = 14 cm</text><text x='120' y='158' font-size='15' text-anchor='middle'>26 cm</text></svg>",
+      "unidad": "cm²",
+      "respuesta": "182",
+      "explicacion_correcta": "¡Muy bien! Área del triángulo = base × altura ÷ 2 = 26 × 14 ÷ 2 = 182 cm².",
+      "explicacion_incorrecta": "El triángulo es la mitad de un rectángulo de 26 × 14 = 364. La mitad es 182 cm²."
+    },
+    {
+      "id": "p9",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuántos números dividen exactamente al 6?",
+      "respuesta": "4",
+      "explicacion_correcta": "¡Correcto! Los divisores de 6 son 1, 2, 3 y 6: son 4.",
+      "explicacion_incorrecta": "Prueba uno por uno: 6 ÷ 1, 6 ÷ 2, 6 ÷ 3 y 6 ÷ 6 son exactas; 6 ÷ 4 y 6 ÷ 5 no. Son 4 números (no olvides el 1 ni el 6)."
+    },
+    {
+      "id": "p10",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuál es el perímetro de este rectángulo?",
+      "imagen": "<svg viewBox='0 0 240 130' width='240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='170' height='70' fill='#e3dc4a' stroke='#333' stroke-width='2.5'/><text x='198' y='55' font-size='15'>3 cm</text><text x='105' y='108' font-size='15' text-anchor='middle'>8 cm</text></svg>",
+      "unidad": "cm",
+      "respuesta": "22",
+      "explicacion_correcta": "¡Muy bien! Perímetro = 8 + 3 + 8 + 3 = 22 cm.",
+      "explicacion_incorrecta": "El perímetro es lo que mide toda la orilla: un rectángulo tiene dos lados de 8 y dos de 3. 8 + 3 + 8 + 3 = 22 cm."
+    },
+    {
+      "id": "p11",
+      "tipo": "operaciones",
+      "pregunta": "¿Qué número, mayor que 1, divide exactamente tanto al 105 como al 98?",
+      "respuesta": "7",
+      "explicacion_correcta": "¡Excelente! 105 = 7 × 15 y 98 = 7 × 14. El 7 divide a los dos.",
+      "explicacion_incorrecta": "Busca divisores de 98 (2, 7, 14, 49...) y prueba cuál divide a 105: 105 no es par, así que el 2 no sirve; 105 ÷ 7 = 15 sí es exacta. La respuesta es 7."
+    },
+    {
+      "id": "p12",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuántos triángulos hay en la figura?",
+      "imagen": "<svg viewBox='0 0 220 200' width='220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='110' y1='10' x2='20' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='110' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='76' y1='78' x2='144' y2='78' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='110' y2='78' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+      "respuesta": "9",
+      "explicacion_correcta": "¡Muy bien contado! Son 9: el grande; las dos mitades (izquierda y derecha); los 3 de arriba (los dos chiquitos y el que forman juntos); y los 3 que toca la línea inclinada (el de abajo junto a la línea vertical, el que queda entre ella y el lado izquierdo, y el que va del vértice de arriba hasta la esquina).",
+      "explicacion_incorrecta": "Cuenta en orden para no repetir: primero los triángulos de una sola pieza, luego los de dos piezas, luego los más grandes. Marca cada uno con un color. Son 9 en total."
+    }
+  ]
+}

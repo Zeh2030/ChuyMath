@@ -1,0 +1,114 @@
+{
+  "id": "simulador-filtro3-g3-3",
+  "titulo": "Estilo Filtro 3 · Práctica 3 (3.º, más difícil)",
+  "descripcion": "Los temas del Filtro 3 con un paso más de dificultad. Respuesta numérica, 3 horas, 4 puntos por acierto.",
+  "grado": 3,
+  "tiempo_minutos": 180,
+  "puntos_por_acierto": 4,
+  "problemas": [
+    {
+      "id": "p1",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuál es el resultado de esta operación?\n8 + 6 × 5 − 12 ÷ 4",
+      "respuesta": "35",
+      "explicacion_correcta": "¡Muy bien! Primero 6 × 5 = 30 y 12 ÷ 4 = 3. Luego 8 + 30 − 3 = 35.",
+      "explicacion_incorrecta": "Multiplicaciones y divisiones primero: 6 × 5 = 30 y 12 ÷ 4 = 3. Después 8 + 30 = 38 y 38 − 3 = 35."
+    },
+    {
+      "id": "p2",
+      "tipo": "operaciones",
+      "pregunta": "En un frasco hay arañas (8 patas) y escarabajos (6 patas). Son 7 animalitos con 50 patas en total. ¿Cuántas arañas hay?",
+      "respuesta": "4",
+      "explicacion_correcta": "¡Exacto! 4 arañas y 3 escarabajos: 32 + 18 = 50 patas.",
+      "explicacion_incorrecta": "Si los 7 fueran escarabajos habría 42 patas. Faltan 8, y cada araña tiene 2 patas más: 8 ÷ 2 = 4 arañas."
+    },
+    {
+      "id": "p3",
+      "tipo": "operaciones",
+      "pregunta": "En una balanza, 3 manzanas y una pesa de 20 gramos pesan lo mismo que 1 manzana y una pesa de 120 gramos. Todas las manzanas pesan igual. ¿Cuántos gramos pesa una manzana?",
+      "unidad": "g",
+      "respuesta": "50",
+      "explicacion_correcta": "¡Muy bien! Quitando una manzana de cada lado: 2 manzanas + 20 = 120, entonces 2 manzanas = 100 y cada una pesa 50 gramos.",
+      "explicacion_incorrecta": "Quita lo mismo de los dos lados: una manzana. Quedan 2 manzanas + 20 g = 120 g, así que 2 manzanas = 100 g y una pesa 50 g."
+    },
+    {
+      "id": "p4",
+      "tipo": "operaciones",
+      "pregunta": "Una familia va al cine: 2 adultos y 3 niños. Además compran 2 palomitas y 4 refrescos. Pagan con $600. ¿Cuánto les dan de cambio?\n<table><tr><th>Concepto</th><th>Precio</th></tr><tr><td>Boleto de adulto</td><td>$70</td></tr><tr><td>Boleto de niño</td><td>$45</td></tr><tr><td>Palomitas</td><td>$55</td></tr><tr><td>Refresco</td><td>$30</td></tr></table>",
+      "unidad": "pesos",
+      "respuesta": "95",
+      "explicacion_correcta": "¡Excelente! Boletos: 140 + 135 = 275. Dulcería: 110 + 120 = 230. Total 505. Cambio: 600 − 505 = 95.",
+      "explicacion_incorrecta": "Calcula todo: 2 × 70 = 140, 3 × 45 = 135, 2 × 55 = 110, 4 × 30 = 120. Total 505, y 600 − 505 = 95."
+    },
+    {
+      "id": "p5",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuántos números de dos cifras diferentes puedes formar con los dígitos 1, 3, 5 y 7, sin repetir dígito en un mismo número?",
+      "respuesta": "12",
+      "explicacion_correcta": "¡Muy bien! Para las decenas hay 4 opciones y para las unidades quedan 3: 4 × 3 = 12 números.",
+      "explicacion_incorrecta": "Empieza con el 1: 13, 15, 17. Con el 3: 31, 35, 37. Con el 5 y el 7 pasa igual. Son 4 grupos de 3: 12 números."
+    },
+    {
+      "id": "p6",
+      "tipo": "operaciones",
+      "pregunta": "Cada fila y cada columna suma lo que dice al final. ¿Qué número va en el círculo azul?",
+      "imagen": "<svg viewBox='0 0 250 222' width='250' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='40' cy='30' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='40' y='36' font-size='18' text-anchor='middle' font-weight='bold'>9</text><text x='70' y='36' font-size='18' text-anchor='middle'>+</text><text x='40' y='66' font-size='18' text-anchor='middle'>+</text><circle cx='100' cy='30' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='130' y='36' font-size='18' text-anchor='middle'>+</text><text x='100' y='66' font-size='18' text-anchor='middle'>+</text><circle cx='160' cy='30' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='160' y='36' font-size='18' text-anchor='middle' font-weight='bold'>5</text><text x='160' y='66' font-size='18' text-anchor='middle'>+</text><text x='192' y='36' font-size='18'>= 16</text><circle cx='40' cy='90' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='70' y='96' font-size='18' text-anchor='middle'>+</text><text x='40' y='126' font-size='18' text-anchor='middle'>+</text><circle cx='100' cy='90' r='18' fill='#1f5f8b' stroke='#333' stroke-width='2'/><text x='130' y='96' font-size='18' text-anchor='middle'>+</text><text x='100' y='126' font-size='18' text-anchor='middle'>+</text><circle cx='160' cy='90' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='160' y='126' font-size='18' text-anchor='middle'>+</text><text x='192' y='96' font-size='18'>= 17</text><circle cx='40' cy='150' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='40' y='156' font-size='18' text-anchor='middle' font-weight='bold'>4</text><text x='70' y='156' font-size='18' text-anchor='middle'>+</text><circle cx='100' cy='150' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='130' y='156' font-size='18' text-anchor='middle'>+</text><circle cx='160' cy='150' r='18' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='160' y='156' font-size='18' text-anchor='middle' font-weight='bold'>1</text><text x='192' y='156' font-size='18'>= 12</text><text x='40' y='190' font-size='18' text-anchor='middle'>=</text><text x='40' y='212' font-size='18' text-anchor='middle' font-weight='bold'>16</text><text x='100' y='190' font-size='18' text-anchor='middle'>=</text><text x='100' y='212' font-size='18' text-anchor='middle' font-weight='bold'>17</text><text x='160' y='190' font-size='18' text-anchor='middle'>=</text><text x='160' y='212' font-size='18' text-anchor='middle' font-weight='bold'>12</text></svg>",
+      "respuesta": "8",
+      "explicacion_correcta": "¡Bien resuelto! Arriba falta 2, abajo 7, a la izquierda 3 y a la derecha 6. En medio: 3 + ● + 6 = 17, así que ● = 8. Comprueba: 2 + 8 + 7 = 17.",
+      "explicacion_incorrecta": "Primero lo que solo tiene un hueco: 16 − 9 − 5 = 2, 12 − 4 − 1 = 7, 16 − 9 − 4 = 3 y 12 − 5 − 1 = 6. Luego 3 + ● + 6 = 17: ● = 8."
+    },
+    {
+      "id": "p7",
+      "tipo": "operaciones",
+      "pregunta": "Una alcancía tiene 20 monedas, unas de $2 y otras de $5, que suman $67. ¿Cuántas monedas de $5 hay?",
+      "respuesta": "9",
+      "explicacion_correcta": "¡Exacto! 9 de $5 y 11 de $2: 45 + 22 = 67.",
+      "explicacion_incorrecta": "Si las 20 fueran de $2 serían $40. Faltan $27, y cada moneda de $5 vale $3 más: 27 ÷ 3 = 9 monedas de $5."
+    },
+    {
+      "id": "p8",
+      "tipo": "operaciones",
+      "pregunta": "La casita está formada por un rectángulo y un triángulo. ¿Cuál es el área de toda la figura? (escribe solo el número)",
+      "imagen": "<svg viewBox='0 0 240 210' width='240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='40,80 200,80 120,30' fill='#ffd6a5' stroke='#333' stroke-width='2.5'/><rect x='40' y='80' width='160' height='100' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='120' y1='30' x2='120' y2='80' stroke='#333' stroke-width='1.5' stroke-dasharray='5 4'/><text x='126' y='62' font-size='13'>3 cm</text><text x='120' y='200' font-size='14' text-anchor='middle'>8 cm</text><text x='206' y='135' font-size='14'>5 cm</text></svg>",
+      "unidad": "cm²",
+      "respuesta": "52",
+      "explicacion_correcta": "¡Muy bien! Rectángulo: 8 × 5 = 40. Techo: 8 × 3 ÷ 2 = 12. Total: 52 cm².",
+      "explicacion_incorrecta": "Parte la figura: el rectángulo mide 8 × 5 = 40 y el triángulo 8 × 3 ÷ 2 = 12. Suma: 52 cm²."
+    },
+    {
+      "id": "p9",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuántos números dividen exactamente al 24?",
+      "respuesta": "8",
+      "explicacion_correcta": "¡Correcto! 1, 2, 3, 4, 6, 8, 12 y 24: son 8.",
+      "explicacion_incorrecta": "Parejas que dan 24: 1 × 24, 2 × 12, 3 × 8 y 4 × 6. Son 4 parejas, o sea 8 divisores."
+    },
+    {
+      "id": "p10",
+      "tipo": "operaciones",
+      "pregunta": "Se juntan 3 cuadrados de 4 cm de lado, en fila, como en el dibujo. ¿Cuál es el perímetro de la figura que se forma?",
+      "imagen": "<svg viewBox='0 0 260 110' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='70' height='70' fill='#d7f5d0' stroke='#333' stroke-width='2.5'/><rect x='90' y='15' width='70' height='70' fill='#d7f5d0' stroke='#333' stroke-width='2.5'/><rect x='160' y='15' width='70' height='70' fill='#d7f5d0' stroke='#333' stroke-width='2.5'/><text x='55' y='104' font-size='14' text-anchor='middle'>4 cm</text></svg>",
+      "unidad": "cm",
+      "respuesta": "32",
+      "explicacion_correcta": "¡Muy bien! Se forma un rectángulo de 12 × 4: 12 + 4 + 12 + 4 = 32 cm. Las líneas de adentro no cuentan.",
+      "explicacion_incorrecta": "El perímetro es solo la orilla de afuera: arriba 12, abajo 12 y los lados 4 y 4. Total 32 cm."
+    },
+    {
+      "id": "p11",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuál es el número más grande que divide exactamente tanto al 42 como al 56?",
+      "respuesta": "14",
+      "explicacion_correcta": "¡Excelente! 42 = 14 × 3 y 56 = 14 × 4.",
+      "explicacion_incorrecta": "Los dos están en la tabla del 7 y son pares, así que el 14 los divide: 42 ÷ 14 = 3 y 56 ÷ 14 = 4. Ninguno mayor sirve."
+    },
+    {
+      "id": "p12",
+      "tipo": "operaciones",
+      "pregunta": "Un cuadrado tiene trazadas sus dos diagonales. ¿Cuántos triángulos hay en la figura?",
+      "imagen": "<svg viewBox='0 0 200 200' width='190' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='20' y1='20' x2='180' y2='20' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='180' y1='20' x2='180' y2='180' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='180' y1='180' x2='20' y2='180' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='180' x2='20' y2='20' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='20' x2='180' y2='180' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='180' y1='20' x2='20' y2='180' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+      "respuesta": "8",
+      "explicacion_correcta": "¡Muy bien contado! Hay 4 triángulos chiquitos (alrededor del centro) y 4 grandes (cada diagonal parte al cuadrado en 2 triángulos). Total: 8.",
+      "explicacion_incorrecta": "Cuenta primero los 4 pequeños que se juntan en el centro. Luego los que forman dos pequeños juntos: cada diagonal parte el cuadrado en 2 mitades, y son 2 diagonales: 4 más. Total 8."
+    }
+  ]
+}

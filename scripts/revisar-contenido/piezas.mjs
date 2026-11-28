@@ -133,8 +133,17 @@ export function preguntasDe(m, tipo) {
   switch (tipo) {
     case 'operaciones':
       // Las cuentas las revisa cuentas.mjs; los problemas con texto hay que razonarlos.
+      // El componente enseña además el dibujo (`imagen`), la unidad junto al campo y las
+      // tablas del enunciado (precios): una tabla aplanada se vuelve «FrutaPrecioMango$17».
       for (const e of ejercicios.filter(e => calcular(e.pregunta) === null)) {
-        nueva({ pregunta: e.pregunta, responde: 'texto', clave: e.respuesta })
+        const pregunta = String(e.pregunta)
+          .replace(/<\/t[hd]>/gi, ' | ').replace(/<tr>/gi, '\n| ').replace(/<\/tr>/gi, '')
+        const unidad = e.unidad || m.unidad
+        const p = nueva({
+          pregunta: unidad ? `${pregunta}\n(Junto al espacio de la respuesta dice: ${unidad})` : pregunta,
+          responde: 'texto', clave: e.respuesta,
+        })
+        conImagen(p, e.imagen || m.imagen)
       }
       break
     case 'opcion-multiple': {
