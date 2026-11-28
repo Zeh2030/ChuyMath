@@ -177,6 +177,26 @@ function recorrer(f, o) {
   if (!o || typeof o !== 'object') return;
   if (o.tipo === 'opcion-multiple' && (o.opciones || o.opciones_finales)) { preguntas++; validarOpcionMultiple(f, o); }
   else if (o.tipo === 'navegacion-mapa' && o.configuracion_mapa) { preguntas++; validarMapa(f, o); }
+  else if (o.tipo === 'operaciones' && Array.isArray(o.ejercicios)) {
+    // Pasos de una aventura: cada uno con pregunta y respuesta; dibujo como <svg> en línea
+    o.ejercicios.forEach((e, i) => {
+      preguntas++;
+      const id = `${o.id || '?'} paso ${i + 1}`;
+      if (!e.pregunta) err(f, id, 'paso sin pregunta');
+      if (e.respuesta === undefined || e.respuesta === '') err(f, id, 'paso sin respuesta');
+      if (e.imagen && !/^\s*<svg[\s>]/i.test(e.imagen)) err(f, id, 'imagen debe ser un <svg> en línea');
+    });
+  } else if (o.tipo === 'mini-story' && Array.isArray(o.parrafos)) {
+    o.parrafos.forEach((par, i) => (par.preguntas || []).forEach((q) => {
+      preguntas++;
+      const id = `${o.id || '?'} párrafo ${i + 1}`;
+      if (q.tipo === 'true-or-false' && typeof q.correcto !== 'boolean') err(f, id, 'verdadero/falso sin «correcto» booleano');
+      if (q.tipo === 'fill-the-gap' && !(Number.isInteger(q.respuesta) && q.respuesta >= 0 && q.respuesta < (q.opciones || []).length)) {
+        err(f, id, `respuesta ${q.respuesta} fuera de las opciones`);
+      }
+      if (q.tipo === 'fill-the-gap' && new Set(q.opciones).size !== q.opciones.length) err(f, id, 'opciones repetidas');
+    }));
+  }
   for (const v of Object.values(o)) recorrer(f, v);
 }
 for (const ruta of buscarJsons(DIR).filter(r => !r.startsWith(dirSim))) {

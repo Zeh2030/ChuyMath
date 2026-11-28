@@ -170,11 +170,19 @@ múltiple no lo entrenaba. Se hizo:
   bruta (`contar-triangulos.mjs`). Revisión a ciegas: 48 de 48.
 - QA: `scripts/qa-pantalla/simulacros-tiempo.mjs` (dibujos, tabla, cronómetro tras recargar,
   formato de respuesta, puntos y lo guardado en Firestore).
+- **Cómo le fue en el Filtro 3** (lo dijo el papá): solo resolvió 1, 6, 9 y 11 (jerarquía,
+  cuadrícula, divisores, divisor común). Con algo de ayuda: 3, 4, 10 y 12. Muy guiado: 2 y 7
+  («si todos fueran…»). No supo: 5 (combinaciones) y 8 (área del triángulo).
+- **Entrenamiento Olímpico** (tarjeta 🏅, `tipo: 'entrenamiento-olimpico'` en `aventuras`):
+  4 aventuras guiadas `2026-11-28_eo-1..4` (si todos fueran, combinaciones, área del
+  triángulo, repaso de 3/4/10/12). Cada una tiene una lectura (`mini-story`, con dibujos como
+  `data:` URI), problemas partidos en pasos y un cierre "¡Ahora tú solo!". La pista al fallar
+  nunca dice el número. Se generan con `_contenido/generadores/entrenamiento-olimpico.mjs`.
+  Revisión a ciegas: 67 de 67. `jugar.mjs` ahora juega `operaciones`: en cada paso falla
+  a propósito, comprueba que la pista no revele el número y luego contesta bien.
 - **Pendiente**:
-  - saber qué problemas del Filtro 3 tuvo mal el niño, para cargar práctica de esos temas;
+  - Práctica 4 estilo Filtro 3 con más peso en 2, 5, 7 y 8, para ver si ya los saca solo;
   - guardar la respuesta de cada pregunta, para ver en qué temas falla;
-  - aventuras cortas de los temas que no había: cabezas y patas, combinaciones, perímetro,
-    área de triángulo, conteo de triángulos y divisores;
   - más simulacros estilo concurso (el generador ya da el molde);
   - falta la revisión a ciegas de aventuras, geografía, piano, letras y del resto de
     inglés y ciencias (solo se revisó lo corregido), y verificar sus datos;
@@ -542,8 +550,9 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 - Antes de decir «listo»: skill `cerrar-funcion` (2026-11-28).
 - Reglas de trabajo para Claude en `CLAUDE.md`; `.claude/settings.json` bloquea
   `git add -A`/`.` y el push forzado, y pregunta en cada push (2026-11-28).
-- `arquitectura.md` (Vercel, colección `users`) y `README.md` (`.env.example`, subir
-  solo por `/admin/migracion`) están atrasados.
+- `README.md` y `arquitectura.md` reescritos contra el código el 2026-11-28. Los demás
+  documentos de la raíz (análisis UI, informes, `INSTRUCCIONES_SIMULACRO.md`) son de
+  etapas anteriores.
 - `npm run lint` cuenta también la caché vieja `chuy-react-app/.vite/` (616 de 665 el
   2026-11-28; el código tenía 49 en 25 archivos): revisar los archivos tocados.
 - Publicado el 2026-11-27: `C3-24`, cubos `2026-08-04` (borrado el id viejo

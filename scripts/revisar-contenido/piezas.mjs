@@ -84,7 +84,8 @@ function plano(valor, figuras) {
     .replace(/\s+/g, ' ')
     .trim()
 }
-const esDibujo = v => typeof v === 'string' && /^\s*(<svg|https?:\/\/|\/)/i.test(v)
+// data:image = SVG de las lecturas de mate (mini-story usa <img src>, no SVG en línea)
+const esDibujo = v => typeof v === 'string' && /^\s*(<svg|https?:\/\/|\/|data:image\/)/i.test(v)
 const dibujo = v => (/^\s*<svg/i.test(v) ? { svg: v } : { url: v })
 const bandera = codigo => `https://flagcdn.com/w320/${codigo}.png`
 /** Orden revuelto pero siempre igual (la hoja se puede regenerar). */

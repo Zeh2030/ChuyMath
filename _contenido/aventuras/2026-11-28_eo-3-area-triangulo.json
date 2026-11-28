@@ -1,0 +1,204 @@
+{
+  "id": "2026-11-28_eo-3-area-triangulo",
+  "tipo": "entrenamiento-olimpico",
+  "nivel": "intermedio",
+  "titulo": "Entrenamiento: área del triángulo",
+  "descripcion": "Por qué el triángulo es la mitad del rectángulo, y la regla base × altura ÷ 2.",
+  "misiones": [
+    {
+      "id": "eo3-leccion",
+      "tipo": "mini-story",
+      "titulo": "El triángulo es la mitad",
+      "instruccion": "Lee cada parte y contesta. Es el truco que vas a usar después.",
+      "parrafos": [
+        {
+          "texto": "El ÁREA es cuántos cuadritos caben dentro de una figura. Un rectángulo de 6 de largo y 4 de alto tiene 6 × 4 = 24 cuadritos.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20216%20149'%20width%3D'216'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Crect%20x%3D'20'%20y%3D'15'%20width%3D'156'%20height%3D'104'%20fill%3D'%23e3f2fd'%20stroke%3D'%23333'%20stroke-width%3D'2.5'%2F%3E%3Cline%20x1%3D'46'%20y1%3D'15'%20x2%3D'46'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'72'%20y1%3D'15'%20x2%3D'72'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'98'%20y1%3D'15'%20x2%3D'98'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'124'%20y1%3D'15'%20x2%3D'124'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'150'%20y1%3D'15'%20x2%3D'150'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'20'%20y1%3D'41'%20x2%3D'176'%20y2%3D'41'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'20'%20y1%3D'67'%20x2%3D'176'%20y2%3D'67'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'20'%20y1%3D'93'%20x2%3D'176'%20y2%3D'93'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Ctext%20x%3D'98'%20y%3D'139'%20font-size%3D'14'%20text-anchor%3D'middle'%3E6%3C%2Ftext%3E%3Ctext%20x%3D'184'%20y%3D'72'%20font-size%3D'14'%3E4%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Otro rectángulo, más chico que el del dibujo, mide 5 × 3. Tiene ___ cuadritos.",
+              "opciones": [
+                "15",
+                "8",
+                "16",
+                "10"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Si cortas el rectángulo por su diagonal (de esquina a esquina) salen 2 triángulos IGUALES. Cada uno tiene la mitad de los cuadritos: 24 ÷ 2 = 12.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20216%20149'%20width%3D'216'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Crect%20x%3D'20'%20y%3D'15'%20width%3D'156'%20height%3D'104'%20fill%3D'%23e3f2fd'%20stroke%3D'%23333'%20stroke-width%3D'2.5'%2F%3E%3Cline%20x1%3D'46'%20y1%3D'15'%20x2%3D'46'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'72'%20y1%3D'15'%20x2%3D'72'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'98'%20y1%3D'15'%20x2%3D'98'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'124'%20y1%3D'15'%20x2%3D'124'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'150'%20y1%3D'15'%20x2%3D'150'%20y2%3D'119'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'20'%20y1%3D'41'%20x2%3D'176'%20y2%3D'41'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'20'%20y1%3D'67'%20x2%3D'176'%20y2%3D'67'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'20'%20y1%3D'93'%20x2%3D'176'%20y2%3D'93'%20stroke%3D'%2390a4ae'%20stroke-width%3D'1'%2F%3E%3Cpolygon%20points%3D'20%2C119%20176%2C119%20176%2C15'%20fill%3D'%23ffcc80'%20fill-opacity%3D'0.55'%2F%3E%3Cline%20x1%3D'20'%20y1%3D'119'%20x2%3D'176'%20y2%3D'15'%20stroke%3D'%23d0453a'%20stroke-width%3D'3'%2F%3E%3Ctext%20x%3D'98'%20y%3D'139'%20font-size%3D'14'%20text-anchor%3D'middle'%3E6%3C%2Ftext%3E%3Ctext%20x%3D'184'%20y%3D'72'%20font-size%3D'14'%3E4%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "La diagonal parte el rectángulo en ___ triángulos iguales.",
+              "opciones": [
+                "2",
+                "4",
+                "3",
+                "6"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Esto sirve para CUALQUIER triángulo: dibuja el rectángulo que lo rodea, con la misma base y la misma altura. El triángulo siempre ocupa la mitad.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20260%20170'%20width%3D'260'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Crect%20x%3D'20'%20y%3D'15'%20width%3D'200'%20height%3D'120'%20fill%3D'none'%20stroke%3D'%23555'%20stroke-width%3D'2'%20stroke-dasharray%3D'7%205'%2F%3E%3Cpolygon%20points%3D'20%2C135%20220%2C135%2080%2C15'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2.5'%2F%3E%3Cline%20x1%3D'80'%20y1%3D'15'%20x2%3D'80'%20y2%3D'135'%20stroke%3D'%23333'%20stroke-width%3D'1.5'%20stroke-dasharray%3D'5%204'%2F%3E%3Ctext%20x%3D'86'%20y%3D'112'%20font-size%3D'13'%3Ealtura%206%20cm%3C%2Ftext%3E%3Ctext%20x%3D'120'%20y%3D'157'%20font-size%3D'14'%20text-anchor%3D'middle'%3Ebase%2010%20cm%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "true-or-false",
+              "oracion": "Un triángulo ocupa la mitad del rectángulo que tiene su misma base y su misma altura.",
+              "correcto": true
+            }
+          ]
+        },
+        {
+          "texto": "Por eso: ÁREA DEL TRIÁNGULO = BASE × ALTURA ÷ 2. La altura es la línea derecha (punteada) que baja de la punta hasta la base.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20240%20165'%20width%3D'260'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Cpolygon%20points%3D'20%2C135%20220%2C135%20120%2C20'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2.5'%2F%3E%3Cline%20x1%3D'120'%20y1%3D'20'%20x2%3D'120'%20y2%3D'135'%20stroke%3D'%23333'%20stroke-width%3D'1.5'%20stroke-dasharray%3D'6%204'%2F%3E%3Crect%20x%3D'120'%20y%3D'123'%20width%3D'12'%20height%3D'12'%20fill%3D'none'%20stroke%3D'%23333'%20stroke-width%3D'1'%2F%3E%3Ctext%20x%3D'125'%20y%3D'117'%20font-size%3D'12.5'%3Eh%20%3D%206%20cm%3C%2Ftext%3E%3Ctext%20x%3D'120'%20y%3D'158'%20font-size%3D'15'%20text-anchor%3D'middle'%3E10%20cm%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Un triángulo de base 10 y altura 6 tiene área de ___.",
+              "opciones": [
+                "30",
+                "60",
+                "16",
+                "32"
+              ],
+              "respuesta": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eo3-cuadritos",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso con cuadritos",
+      "instruccion": "Cuenta o multiplica.",
+      "ejercicios": [
+        {
+          "pregunta": "¿Cuántos cuadritos tiene este rectángulo?",
+          "imagen": "<svg viewBox='0 0 268 175' width='268' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='208' height='130' fill='#e3f2fd' stroke='#333' stroke-width='2.5'/><line x1='46' y1='15' x2='46' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='72' y1='15' x2='72' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='98' y1='15' x2='98' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='124' y1='15' x2='124' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='150' y1='15' x2='150' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='176' y1='15' x2='176' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='202' y1='15' x2='202' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='41' x2='228' y2='41' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='67' x2='228' y2='67' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='93' x2='228' y2='93' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='119' x2='228' y2='119' stroke='#90a4ae' stroke-width='1'/><text x='124' y='165' font-size='14' text-anchor='middle'>8</text><text x='236' y='85' font-size='14'>5</text></svg>",
+          "respuesta": "40",
+          "explicacion_correcta": "¡Eso! 8 × 5 = 40.",
+          "explicacion_incorrecta": "Multiplica los cuadritos de una fila por el número de filas."
+        },
+        {
+          "pregunta": "La diagonal lo parte en dos triángulos iguales. ¿Cuántos cuadritos mide el triángulo naranja?",
+          "imagen": "<svg viewBox='0 0 268 175' width='268' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='208' height='130' fill='#e3f2fd' stroke='#333' stroke-width='2.5'/><line x1='46' y1='15' x2='46' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='72' y1='15' x2='72' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='98' y1='15' x2='98' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='124' y1='15' x2='124' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='150' y1='15' x2='150' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='176' y1='15' x2='176' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='202' y1='15' x2='202' y2='145' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='41' x2='228' y2='41' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='67' x2='228' y2='67' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='93' x2='228' y2='93' stroke='#90a4ae' stroke-width='1'/><line x1='20' y1='119' x2='228' y2='119' stroke='#90a4ae' stroke-width='1'/><polygon points='20,145 228,145 228,15' fill='#ffcc80' fill-opacity='0.55'/><line x1='20' y1='145' x2='228' y2='15' stroke='#d0453a' stroke-width='3'/><text x='124' y='165' font-size='14' text-anchor='middle'>8</text><text x='236' y='85' font-size='14'>5</text></svg>",
+          "respuesta": "20",
+          "explicacion_correcta": "¡Muy bien! La mitad de 40 es 20.",
+          "explicacion_incorrecta": "Los dos triángulos son iguales y juntos forman el rectángulo."
+        }
+      ]
+    },
+    {
+      "id": "eo3-cualquiera",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: cualquier triángulo",
+      "instruccion": "El rectángulo punteado tiene la misma base y altura que el triángulo.",
+      "ejercicios": [
+        {
+          "pregunta": "¿Cuál es el área del rectángulo punteado?",
+          "imagen": "<svg viewBox='0 0 260 170' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='200' height='120' fill='none' stroke='#555' stroke-width='2' stroke-dasharray='7 5'/><polygon points='20,135 220,135 80,15' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='80' y1='15' x2='80' y2='135' stroke='#333' stroke-width='1.5' stroke-dasharray='5 4'/><text x='86' y='112' font-size='13'>altura 7 cm</text><text x='120' y='157' font-size='14' text-anchor='middle'>base 12 cm</text></svg>",
+          "unidad": "cm²",
+          "respuesta": "84",
+          "explicacion_correcta": "¡Eso! 12 × 7 = 84 cm².",
+          "explicacion_incorrecta": "El área del rectángulo es base × altura."
+        },
+        {
+          "pregunta": "El triángulo ocupa la mitad del rectángulo. ¿Cuál es el área del triángulo?",
+          "imagen": "<svg viewBox='0 0 260 170' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='200' height='120' fill='none' stroke='#555' stroke-width='2' stroke-dasharray='7 5'/><polygon points='20,135 220,135 80,15' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='80' y1='15' x2='80' y2='135' stroke='#333' stroke-width='1.5' stroke-dasharray='5 4'/><text x='86' y='112' font-size='13'>altura 7 cm</text><text x='120' y='157' font-size='14' text-anchor='middle'>base 12 cm</text></svg>",
+          "unidad": "cm²",
+          "respuesta": "42",
+          "explicacion_correcta": "¡Muy bien! 84 ÷ 2 = 42 cm².",
+          "explicacion_incorrecta": "Saca la mitad del área del rectángulo."
+        }
+      ]
+    },
+    {
+      "id": "eo3-regla",
+      "tipo": "operaciones",
+      "titulo": "Con la regla: base × altura ÷ 2",
+      "instruccion": "Escribe solo el número.",
+      "ejercicios": [
+        {
+          "pregunta": "¿Cuál es el área del triángulo?",
+          "imagen": "<svg viewBox='0 0 240 165' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='20,135 220,135 120,20' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='120' y1='20' x2='120' y2='135' stroke='#333' stroke-width='1.5' stroke-dasharray='6 4'/><rect x='120' y='123' width='12' height='12' fill='none' stroke='#333' stroke-width='1'/><text x='125' y='117' font-size='12.5'>h = 8 cm</text><text x='120' y='158' font-size='15' text-anchor='middle'>10 cm</text></svg>",
+          "unidad": "cm²",
+          "respuesta": "40",
+          "explicacion_correcta": "¡Eso! 10 × 8 ÷ 2 = 40 cm².",
+          "explicacion_incorrecta": "Multiplica la base por la altura y saca la mitad."
+        },
+        {
+          "pregunta": "¿Cuál es el área del triángulo?",
+          "imagen": "<svg viewBox='0 0 240 165' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='20,135 220,135 120,20' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='120' y1='20' x2='120' y2='135' stroke='#333' stroke-width='1.5' stroke-dasharray='6 4'/><rect x='120' y='123' width='12' height='12' fill='none' stroke='#333' stroke-width='1'/><text x='125' y='117' font-size='12.5'>h = 6 cm</text><text x='120' y='158' font-size='15' text-anchor='middle'>14 cm</text></svg>",
+          "unidad": "cm²",
+          "respuesta": "42",
+          "explicacion_correcta": "¡Bien! 14 × 6 ÷ 2 = 42 cm².",
+          "explicacion_incorrecta": "Base por altura, y luego la mitad."
+        },
+        {
+          "pregunta": "¿Cuál es el área del triángulo?",
+          "imagen": "<svg viewBox='0 0 240 165' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='20,135 220,135 120,20' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='120' y1='20' x2='120' y2='135' stroke='#333' stroke-width='1.5' stroke-dasharray='6 4'/><rect x='120' y='123' width='12' height='12' fill='none' stroke='#333' stroke-width='1'/><text x='125' y='117' font-size='12.5'>h = 9 cm</text><text x='120' y='158' font-size='15' text-anchor='middle'>20 cm</text></svg>",
+          "unidad": "cm²",
+          "respuesta": "90",
+          "explicacion_correcta": "¡Muy bien! 20 × 9 ÷ 2 = 90 cm².",
+          "explicacion_incorrecta": "Base por altura, y luego la mitad. Tip: 20 ÷ 2 = 10, y 10 × 9."
+        }
+      ]
+    },
+    {
+      "id": "eo3-solo",
+      "tipo": "operaciones",
+      "titulo": "¡Ahora tú solo!",
+      "instruccion": "Escribe solo el número.",
+      "ejercicios": [
+        {
+          "pregunta": "¿Cuál es el área del triángulo?",
+          "imagen": "<svg viewBox='0 0 240 165' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='20,135 220,135 120,20' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='120' y1='20' x2='120' y2='135' stroke='#333' stroke-width='1.5' stroke-dasharray='6 4'/><rect x='120' y='123' width='12' height='12' fill='none' stroke='#333' stroke-width='1'/><text x='125' y='117' font-size='12.5'>h = 11 cm</text><text x='120' y='158' font-size='15' text-anchor='middle'>16 cm</text></svg>",
+          "unidad": "cm²",
+          "respuesta": "88",
+          "explicacion_correcta": "¡Excelente! 16 × 11 ÷ 2 = 88 cm².",
+          "explicacion_incorrecta": "Base por altura, y la mitad. Tip: primero 16 ÷ 2 = 8."
+        },
+        {
+          "pregunta": "La casita está formada por un rectángulo y un triángulo. ¿Cuál es el área de toda la figura?",
+          "imagen": "<svg viewBox='0 0 240 210' width='240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='40,80 200,80 120,30' fill='#ffd6a5' stroke='#333' stroke-width='2.5'/><rect x='40' y='80' width='160' height='100' fill='#fff3c4' stroke='#333' stroke-width='2.5'/><line x1='120' y1='30' x2='120' y2='80' stroke='#333' stroke-width='1.5' stroke-dasharray='5 4'/><text x='126' y='62' font-size='13'>2 cm</text><text x='120' y='200' font-size='14' text-anchor='middle'>6 cm</text><text x='206' y='135' font-size='14'>4 cm</text></svg>",
+          "unidad": "cm²",
+          "respuesta": "30",
+          "explicacion_correcta": "¡Excelente! Rectángulo 6 × 4 = 24 y techo 6 × 2 ÷ 2 = 6. Total: 30 cm².",
+          "explicacion_incorrecta": "Parte la figura en el rectángulo y el triángulo, saca cada área y súmalas."
+        },
+        {
+          "pregunta": "Reto: un triángulo tiene un área de 24 cm² y su base mide 8 cm. ¿Cuánto mide su altura?",
+          "unidad": "cm",
+          "respuesta": "6",
+          "explicacion_correcta": "¡Excelente! Si base × altura ÷ 2 = 24, entonces base × altura = 48, y 48 ÷ 8 = 6.",
+          "explicacion_incorrecta": "Antes de sacar la mitad, base × altura daba el doble del área. ¿Qué número por 8 da ese doble?"
+        }
+      ]
+    }
+  ]
+}

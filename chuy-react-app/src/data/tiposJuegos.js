@@ -5,6 +5,8 @@ export const tiposJuegos = [
   { id: 'aventuras', emoji: '🎯', nombre: 'Aventuras Diarias', tipo: 'aventura', descripcion: 'Aventuras diarias', materia: 'matematicas' },
   { id: 'expediciones', emoji: '🚀', nombre: 'Expediciones', tipo: 'expedicion', descripcion: 'Viajes temáticos', materia: 'matematicas' },
   { id: 'simulacros', emoji: '🏆', nombre: 'Simulacros', tipo: 'simulacro', descripcion: 'Exámenes completos', materia: 'matematicas' },
+  // Aventuras de la colección `aventuras` con tipo 'entrenamiento-olimpico' (_contenido/generadores)
+  { id: 'entrenamiento-olimpico', emoji: '🏅', nombre: 'Entrenamiento Olímpico', tipo: 'entrenamiento-olimpico', descripcion: 'Métodos de olimpiada paso a paso', materia: 'matematicas' },
   { id: 'numberblocks-constructor', emoji: '🧱', nombre: 'Numberblocks', tipo: 'numberblocks-constructor', descripcion: 'Construye rectángulos con bloques', materia: 'matematicas' },
   { id: 'area-constructor', emoji: '📐', nombre: 'Área Constructor', tipo: 'area-constructor', descripcion: 'Mide y calcula áreas', materia: 'matematicas' },
   { id: 'fraccion-explorer', emoji: '🍕', nombre: 'Fracciones', tipo: 'fraccion-explorer', descripcion: 'Aprende fracciones con pizza y chocolate', materia: 'matematicas' },

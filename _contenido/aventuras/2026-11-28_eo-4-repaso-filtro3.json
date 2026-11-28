@@ -1,0 +1,175 @@
+{
+  "id": "2026-11-28_eo-4-repaso-filtro3",
+  "tipo": "entrenamiento-olimpico",
+  "nivel": "intermedio",
+  "titulo": "Entrenamiento: cajas, compras, perímetro y triángulos",
+  "descripcion": "Repaso guiado de los problemas 3, 4, 10 y 12 del Filtro 3.",
+  "misiones": [
+    {
+      "id": "eo4-cajas",
+      "tipo": "operaciones",
+      "titulo": "Cajas en equilibrio",
+      "instruccion": "Todas las cajas traen lo mismo. Quita lo que se repite en los dos lados.",
+      "ejercicios": [
+        {
+          "pregunta": "Del lado izquierdo hay 4 cajas y 3 crayones sueltos; del derecho, 1 caja y 15 crayones sueltos. Hay lo mismo en los dos lados.\nQuita 1 caja de cada lado. ¿Cuántas cajas quedan del lado izquierdo?",
+          "imagen": "<svg viewBox='0 0 462 84' width='462' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='10' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='29' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='56' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='75' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='102' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='121' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='148' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='167' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='194' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='203' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='212' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><text x='241' y='50' font-size='22' text-anchor='middle'>=</text><rect x='271' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='290' y='47' font-size='11' text-anchor='middle'>caja</text><rect x='317' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='326' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='335' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='344' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='353' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='362' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='371' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='380' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='389' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='398' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='407' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='416' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='425' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='434' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='443' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/></svg>",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Eso! 4 − 1 = 3 cajas.",
+          "explicacion_incorrecta": "Tenías 4 cajas a la izquierda y quitaste 1."
+        },
+        {
+          "pregunta": "Ahora: 3 cajas + 3 crayones = 15 crayones. ¿Cuántos crayones hay en las 3 cajas juntas?",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Bien! 15 − 3 = 12.",
+          "explicacion_incorrecta": "Quita los crayones sueltos de los dos lados."
+        },
+        {
+          "pregunta": "¿Cuántos crayones trae cada caja?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Muy bien! 12 ÷ 3 = 4. Comprueba: 4 × 4 + 3 = 19 y 4 + 15 = 19.",
+          "explicacion_incorrecta": "Reparte los crayones de las 3 cajas en partes iguales."
+        },
+        {
+          "pregunta": "Ahora tú solo: Pepe tiene 5 bolsas de dulces y 1 dulce suelto. Ana tiene 2 bolsas y 13 dulces sueltos. Las bolsas traen lo mismo y los dos tienen igual. ¿Cuántos dulces trae cada bolsa?",
+          "imagen": "<svg viewBox='0 0 518 84' width='518' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='10' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='29' y='47' font-size='11' text-anchor='middle'>bolsa</text><rect x='56' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='75' y='47' font-size='11' text-anchor='middle'>bolsa</text><rect x='102' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='121' y='47' font-size='11' text-anchor='middle'>bolsa</text><rect x='148' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='167' y='47' font-size='11' text-anchor='middle'>bolsa</text><rect x='194' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='213' y='47' font-size='11' text-anchor='middle'>bolsa</text><rect x='240' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><text x='269' y='50' font-size='22' text-anchor='middle'>=</text><rect x='299' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='318' y='47' font-size='11' text-anchor='middle'>bolsa</text><rect x='345' y='20' width='38' height='44' rx='4' fill='#f5e6c8' stroke='#333' stroke-width='2'/><text x='364' y='47' font-size='11' text-anchor='middle'>bolsa</text><rect x='391' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='400' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='409' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='418' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='427' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='436' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='445' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='454' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='463' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='472' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='481' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='490' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/><rect x='499' y='26' width='6' height='38' rx='3' fill='#4a90d9' stroke='#333' stroke-width='1'/></svg>",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Excelente! Quitando 2 bolsas de cada lado: 3 bolsas + 1 = 13, así que 3 bolsas = 12 y cada una trae 4.",
+          "explicacion_incorrecta": "Quita las bolsas que se repiten, luego los sueltos, y reparte."
+        }
+      ]
+    },
+    {
+      "id": "eo4-compra",
+      "tipo": "operaciones",
+      "titulo": "La compra en pasos",
+      "instruccion": "Cuando hay muchas cosas, ve de una en una.",
+      "ejercicios": [
+        {
+          "pregunta": "En la papelería, Diego compra 4 lápices, 2 cuadernos, 3 gomas y 1 regla. Paga con un billete de $150.\n<table><tr><th>Artículo</th><th>Precio</th></tr><tr><td>Lápiz</td><td>$7</td></tr><tr><td>Cuaderno</td><td>$25</td></tr><tr><td>Goma</td><td>$4</td></tr><tr><td>Regla</td><td>$12</td></tr></table>\n¿Cuánto cuestan los 4 lápices?",
+          "unidad": "pesos",
+          "respuesta": "28",
+          "explicacion_correcta": "¡Eso! 4 × 7 = 28.",
+          "explicacion_incorrecta": "Multiplica cuántos lápices por el precio de uno."
+        },
+        {
+          "pregunta": "En la papelería, Diego compra 4 lápices, 2 cuadernos, 3 gomas y 1 regla. Paga con un billete de $150.\n<table><tr><th>Artículo</th><th>Precio</th></tr><tr><td>Lápiz</td><td>$7</td></tr><tr><td>Cuaderno</td><td>$25</td></tr><tr><td>Goma</td><td>$4</td></tr><tr><td>Regla</td><td>$12</td></tr></table>\n¿Cuánto cuestan los 2 cuadernos?",
+          "unidad": "pesos",
+          "respuesta": "50",
+          "explicacion_correcta": "¡Bien! 2 × 25 = 50.",
+          "explicacion_incorrecta": "Dos cuadernos de $25."
+        },
+        {
+          "pregunta": "En la papelería, Diego compra 4 lápices, 2 cuadernos, 3 gomas y 1 regla. Paga con un billete de $150.\n<table><tr><th>Artículo</th><th>Precio</th></tr><tr><td>Lápiz</td><td>$7</td></tr><tr><td>Cuaderno</td><td>$25</td></tr><tr><td>Goma</td><td>$4</td></tr><tr><td>Regla</td><td>$12</td></tr></table>\n¿Cuánto cuestan las 3 gomas?",
+          "unidad": "pesos",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Bien! 3 × 4 = 12.",
+          "explicacion_incorrecta": "Tres gomas de $4."
+        },
+        {
+          "pregunta": "En la papelería, Diego compra 4 lápices, 2 cuadernos, 3 gomas y 1 regla. Paga con un billete de $150.\n<table><tr><th>Artículo</th><th>Precio</th></tr><tr><td>Lápiz</td><td>$7</td></tr><tr><td>Cuaderno</td><td>$25</td></tr><tr><td>Goma</td><td>$4</td></tr><tr><td>Regla</td><td>$12</td></tr></table>\nSuma todo, sin olvidar la regla. ¿Cuánto gastó?",
+          "unidad": "pesos",
+          "respuesta": "102",
+          "explicacion_correcta": "¡Muy bien! 28 + 50 + 12 + 12 = 102.",
+          "explicacion_incorrecta": "Suma lápices, cuadernos, gomas y la regla de $12."
+        },
+        {
+          "pregunta": "En la papelería, Diego compra 4 lápices, 2 cuadernos, 3 gomas y 1 regla. Paga con un billete de $150.\n<table><tr><th>Artículo</th><th>Precio</th></tr><tr><td>Lápiz</td><td>$7</td></tr><tr><td>Cuaderno</td><td>$25</td></tr><tr><td>Goma</td><td>$4</td></tr><tr><td>Regla</td><td>$12</td></tr></table>\n¿Cuánto le dan de cambio?",
+          "unidad": "pesos",
+          "respuesta": "48",
+          "explicacion_correcta": "¡Excelente! 150 − 102 = 48.",
+          "explicacion_incorrecta": "Al billete réstale lo que gastó."
+        }
+      ]
+    },
+    {
+      "id": "eo4-perimetro",
+      "tipo": "operaciones",
+      "titulo": "Perímetro: toda la orilla",
+      "instruccion": "El perímetro es lo que mide la orilla completa de la figura.",
+      "ejercicios": [
+        {
+          "pregunta": "¿Cuál es el perímetro del rectángulo?",
+          "imagen": "<svg viewBox='0 0 240 130' width='240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='170' height='70' fill='#e3dc4a' stroke='#333' stroke-width='2.5'/><text x='198' y='55' font-size='15'>5 cm</text><text x='105' y='108' font-size='15' text-anchor='middle'>9 cm</text></svg>",
+          "unidad": "cm",
+          "respuesta": "28",
+          "explicacion_correcta": "¡Eso! 9 + 5 + 9 + 5 = 28 cm.",
+          "explicacion_incorrecta": "Un rectángulo tiene 2 lados largos y 2 cortos: súmalos todos."
+        },
+        {
+          "pregunta": "Un cuadrado mide 6 cm de lado. ¿Cuál es su perímetro?",
+          "unidad": "cm",
+          "respuesta": "24",
+          "explicacion_correcta": "¡Bien! 4 × 6 = 24 cm.",
+          "explicacion_incorrecta": "El cuadrado tiene 4 lados iguales."
+        },
+        {
+          "pregunta": "Se juntan 3 cuadrados de 4 cm de lado, en fila. ¿Cuál es el perímetro de la figura?",
+          "imagen": "<svg viewBox='0 0 260 110' width='260' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='20' y='15' width='70' height='70' fill='#d7f5d0' stroke='#333' stroke-width='2.5'/><rect x='90' y='15' width='70' height='70' fill='#d7f5d0' stroke='#333' stroke-width='2.5'/><rect x='160' y='15' width='70' height='70' fill='#d7f5d0' stroke='#333' stroke-width='2.5'/><text x='55' y='104' font-size='14' text-anchor='middle'>4 cm</text></svg>",
+          "unidad": "cm",
+          "respuesta": "32",
+          "explicacion_correcta": "¡Muy bien! Es un rectángulo de 12 × 4: 12 + 4 + 12 + 4 = 32 cm.",
+          "explicacion_incorrecta": "Las líneas de adentro no son orilla. ¿Cuánto mide el lado largo de la figura completa?"
+        },
+        {
+          "pregunta": "¿Cuál es el perímetro de esta figura?",
+          "imagen": "<svg viewBox='0 0 290 200' width='290' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><polygon points='60,30 160,30 160,70 220,70 220,150 60,150' fill='#cfe8ff' stroke='#333' stroke-width='2.5'/><text x='140' y='172' font-size='14' text-anchor='middle'>8 cm</text><text x='54' y='95' font-size='14' text-anchor='end'>6 cm</text><text x='110' y='22' font-size='14' text-anchor='middle'>5 cm</text><text x='154' y='55' font-size='14' text-anchor='end'>2 cm</text><text x='190' y='62' font-size='14' text-anchor='middle'>3 cm</text><text x='226' y='115' font-size='14'>4 cm</text></svg>",
+          "unidad": "cm",
+          "respuesta": "28",
+          "explicacion_correcta": "¡Excelente! 8 + 6 + 5 + 2 + 3 + 4 = 28 cm. Mide lo mismo que el rectángulo de 8 × 6.",
+          "explicacion_incorrecta": "Recorre la orilla con el dedo y suma cada lado. Son 6 lados."
+        }
+      ]
+    },
+    {
+      "id": "eo4-triangulos",
+      "tipo": "operaciones",
+      "titulo": "Contar triángulos en orden",
+      "instruccion": "Para no repetir ni olvidar: cuenta primero los de 1 pieza, luego los de 2 piezas juntas, y así.",
+      "ejercicios": [
+        {
+          "pregunta": "¿Cuántos triángulos chiquitos (de una sola pieza) hay?",
+          "imagen": "<svg viewBox='0 0 220 200' width='220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='110' y1='10' x2='20' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='110' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Eso! Uno a cada lado de la línea.",
+          "explicacion_incorrecta": "Busca los espacios cerrados que no tienen ninguna línea adentro."
+        },
+        {
+          "pregunta": "¿Cuántos triángulos hay de 2 piezas juntas?",
+          "imagen": "<svg viewBox='0 0 220 200' width='220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='110' y1='10' x2='20' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='110' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+          "respuesta": "1",
+          "explicacion_correcta": "¡Bien! El grande, que junta las dos piezas.",
+          "explicacion_incorrecta": "Junta dos piezas vecinas: ¿forman un triángulo?"
+        },
+        {
+          "pregunta": "Entonces, ¿cuántos triángulos hay en total en esta figura?",
+          "imagen": "<svg viewBox='0 0 220 200' width='220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='110' y1='10' x2='20' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='110' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Muy bien! 2 + 1 = 3.",
+          "explicacion_incorrecta": "Suma los de 1 pieza y los de 2 piezas."
+        },
+        {
+          "pregunta": "¿Cuántos triángulos hay en total? (de 1, de 2 y de 3 piezas)",
+          "imagen": "<svg viewBox='0 0 220 200' width='220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='110' y1='10' x2='20' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='80' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='140' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+          "respuesta": "6",
+          "explicacion_correcta": "¡Excelente! 3 + 2 + 1 = 6.",
+          "explicacion_incorrecta": "Hay 3 piezas en fila. Cuenta los de 1 pieza, luego los de 2 juntas y luego los de 3."
+        },
+        {
+          "pregunta": "¿Cuántos triángulos hay en total?",
+          "imagen": "<svg viewBox='0 0 220 200' width='220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='110' y1='10' x2='20' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='65' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='110' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='155' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+          "respuesta": "10",
+          "explicacion_correcta": "¡Excelente! 4 + 3 + 2 + 1 = 10.",
+          "explicacion_incorrecta": "Ahora son 4 piezas en fila: 4 de una pieza, ¿cuántos de dos?..."
+        },
+        {
+          "pregunta": "Reto: con la línea horizontal, ¿cuántos triángulos hay en total?",
+          "imagen": "<svg viewBox='0 0 220 200' width='220' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='110' y1='10' x2='20' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='20' y1='190' x2='200' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='65' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='110' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='110' y1='10' x2='155' y2='190' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/><line x1='60.49999999999999' y1='109.00000000000001' x2='159.5' y2='109.00000000000001' stroke='#d0453a' stroke-width='2.5' stroke-linecap='round'/></svg>",
+          "respuesta": "20",
+          "explicacion_correcta": "¡Increíble! Arriba de la línea horizontal hay 10 (4 + 3 + 2 + 1) y llegando hasta la base otros 10. Total: 20.",
+          "explicacion_incorrecta": "Cuenta por pisos: los que llegan solo hasta la línea horizontal y los que llegan hasta la base. Abajo de la línea no hay triángulos."
+        }
+      ]
+    }
+  ]
+}

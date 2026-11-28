@@ -1,0 +1,200 @@
+{
+  "id": "2026-11-28_eo-2-combinaciones",
+  "tipo": "entrenamiento-olimpico",
+  "nivel": "intermedio",
+  "titulo": "Entrenamiento: combinaciones",
+  "descripcion": "Contar todas las formas sin que se escape ninguna: listas ordenadas, árboles y la multiplicación.",
+  "misiones": [
+    {
+      "id": "eo2-leccion",
+      "tipo": "mini-story",
+      "titulo": "Contar sin que se escape ninguna",
+      "instruccion": "Lee cada parte y contesta. Es el truco que vas a usar después.",
+      "parrafos": [
+        {
+          "texto": "Luis tiene 2 playeras (roja y azul) y 3 shorts (negro, blanco y gris). ¿De cuántas formas se puede vestir? Hagamos una lista ORDENADA: primero todo con la playera roja, luego todo con la azul.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20300%20214'%20width%3D'300'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Ctext%20x%3D'15'%20y%3D'61'%20font-size%3D'15'%20font-weight%3D'bold'%3ERoja%3C%2Ftext%3E%3Cline%20x1%3D'120'%20y1%3D'56'%20x2%3D'175'%20y2%3D'22'%20stroke%3D'%23555'%20stroke-width%3D'1.5'%2F%3E%3Ctext%20x%3D'182'%20y%3D'27'%20font-size%3D'15'%3Enegro%3C%2Ftext%3E%3Cline%20x1%3D'120'%20y1%3D'56'%20x2%3D'175'%20y2%3D'56'%20stroke%3D'%23555'%20stroke-width%3D'1.5'%2F%3E%3Ctext%20x%3D'182'%20y%3D'61'%20font-size%3D'15'%3Eblanco%3C%2Ftext%3E%3Cline%20x1%3D'120'%20y1%3D'56'%20x2%3D'175'%20y2%3D'90'%20stroke%3D'%23555'%20stroke-width%3D'1.5'%2F%3E%3Ctext%20x%3D'182'%20y%3D'95'%20font-size%3D'15'%3Egris%3C%2Ftext%3E%3Ctext%20x%3D'15'%20y%3D'163'%20font-size%3D'15'%20font-weight%3D'bold'%3EAzul%3C%2Ftext%3E%3Cline%20x1%3D'120'%20y1%3D'158'%20x2%3D'175'%20y2%3D'124'%20stroke%3D'%23555'%20stroke-width%3D'1.5'%2F%3E%3Ctext%20x%3D'182'%20y%3D'129'%20font-size%3D'15'%3Enegro%3C%2Ftext%3E%3Cline%20x1%3D'120'%20y1%3D'158'%20x2%3D'175'%20y2%3D'158'%20stroke%3D'%23555'%20stroke-width%3D'1.5'%2F%3E%3Ctext%20x%3D'182'%20y%3D'163'%20font-size%3D'15'%3Eblanco%3C%2Ftext%3E%3Cline%20x1%3D'120'%20y1%3D'158'%20x2%3D'175'%20y2%3D'192'%20stroke%3D'%23555'%20stroke-width%3D'1.5'%2F%3E%3Ctext%20x%3D'182'%20y%3D'197'%20font-size%3D'15'%3Egris%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Con la playera roja hay ___ formas, una por cada short.",
+              "opciones": [
+                "3",
+                "2",
+                "5",
+                "6"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Con la roja salen 3 formas y con la azul otras 3: 3 + 3 = 6. Es lo mismo que 2 × 3 = 6. Cuando eliges una cosa Y otra cosa, se MULTIPLICA.",
+          "emoji": "✖️",
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "2 playeras y 3 shorts dan ___ formas de vestirse.",
+              "opciones": [
+                "6",
+                "5",
+                "3",
+                "8"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Un gusano tiene círculos que se pintan de gris o de blanco. Con 1 círculo hay 2 formas. Con 2 círculos: 2 × 2 = 4. Cada círculo nuevo DUPLICA las formas.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20300%20130'%20width%3D'300'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Ccircle%20cx%3D'145'%20cy%3D'70'%20r%3D'24'%20fill%3D'%239e9e9e'%20stroke%3D'%23333'%20stroke-width%3D'2.5'%2F%3E%3Ccircle%20cx%3D'95'%20cy%3D'70'%20r%3D'24'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2.5'%2F%3E%3Ccircle%20cx%3D'42'%20cy%3D'58'%20r%3D'22'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2.5'%2F%3E%3Ccircle%20cx%3D'35'%20cy%3D'52'%20r%3D'3'%2F%3E%3Ccircle%20cx%3D'50'%20cy%3D'52'%20r%3D'3'%2F%3E%3Cpath%20d%3D'M34%2066%20Q42%2072%2050%2066'%20fill%3D'none'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Cline%20x1%3D'35'%20y1%3D'37'%20x2%3D'28'%20y2%3D'18'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Cline%20x1%3D'50'%20y1%3D'37'%20x2%3D'56'%20y2%3D'18'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Si al gusano del dibujo le agregas un círculo más (3 en total), hay ___ formas.",
+              "opciones": [
+                "8",
+                "6",
+                "9",
+                "3"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Cuidado: si algo NO se puede repetir, las opciones van bajando. Para formar en fila a 3 amigos, el primer lugar tiene 3 opciones, el segundo 2 y el último 1: 3 × 2 × 1 = 6.",
+          "emoji": "👫",
+          "preguntas": [
+            {
+              "tipo": "true-or-false",
+              "oracion": "Para acomodar a 3 amigos en fila hay 9 formas.",
+              "correcto": false,
+              "correccion": "Son 6: 3 × 2 × 1. No son 3 × 3, porque una persona no puede estar en dos lugares a la vez."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eo2-gusano",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: el gusano",
+      "instruccion": "Cada círculo se pinta de gris o de blanco. Ve agregando círculos.",
+      "ejercicios": [
+        {
+          "pregunta": "Si el gusano tuviera 1 solo círculo, ¿de cuántas formas se podría pintar?",
+          "imagen": "<svg viewBox='0 0 300 130' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='95' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/><path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/><line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/></svg>",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Eso! Gris o blanco: 2 formas.",
+          "explicacion_incorrecta": "Ese círculo solo puede ser gris o blanco."
+        },
+        {
+          "pregunta": "¿Y si tuviera 2 círculos?",
+          "imagen": "<svg viewBox='0 0 300 130' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='145' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='95' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/><path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/><line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/></svg>",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Bien! gris-gris, gris-blanco, blanco-gris, blanco-blanco: 2 × 2 = 4.",
+          "explicacion_incorrecta": "Haz la lista: el primero gris con las 2 opciones del segundo, y luego el primero blanco con las 2 opciones."
+        },
+        {
+          "pregunta": "¿Y con 3 círculos?",
+          "imagen": "<svg viewBox='0 0 300 130' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='195' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='145' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='95' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/><path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/><line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/></svg>",
+          "respuesta": "8",
+          "explicacion_correcta": "¡Exacto! 4 × 2 = 8. Cada círculo nuevo duplica.",
+          "explicacion_incorrecta": "Por cada forma de pintar los primeros 2 círculos, el tercero puede ser gris o blanco."
+        },
+        {
+          "pregunta": "¿Y con 4 círculos, como el gusano del examen?",
+          "imagen": "<svg viewBox='0 0 300 130' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='245' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='195' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='145' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='95' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/><path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/><line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/></svg>",
+          "respuesta": "16",
+          "explicacion_correcta": "¡Muy bien! 8 × 2 = 16, o sea 2 × 2 × 2 × 2.",
+          "explicacion_incorrecta": "Duplica lo que salió con 3 círculos."
+        }
+      ]
+    },
+    {
+      "id": "eo2-arbol",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: el árbol de la ropa",
+      "instruccion": "Mira el árbol: cada playera se junta con cada pantalón.",
+      "ejercicios": [
+        {
+          "pregunta": "Sofía tiene 3 playeras y 2 pantalones. ¿Cuántas combinaciones hay con la playera 1?",
+          "imagen": "<svg viewBox='0 0 300 214' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='15' y='44' font-size='15' font-weight='bold'>Playera 1</text><line x1='120' y1='39' x2='175' y2='22' stroke='#555' stroke-width='1.5'/><text x='182' y='27' font-size='15'>pantalón A</text><line x1='120' y1='39' x2='175' y2='56' stroke='#555' stroke-width='1.5'/><text x='182' y='61' font-size='15'>pantalón B</text><text x='15' y='112' font-size='15' font-weight='bold'>Playera 2</text><line x1='120' y1='107' x2='175' y2='90' stroke='#555' stroke-width='1.5'/><text x='182' y='95' font-size='15'>pantalón A</text><line x1='120' y1='107' x2='175' y2='124' stroke='#555' stroke-width='1.5'/><text x='182' y='129' font-size='15'>pantalón B</text><text x='15' y='180' font-size='15' font-weight='bold'>Playera 3</text><line x1='120' y1='175' x2='175' y2='158' stroke='#555' stroke-width='1.5'/><text x='182' y='163' font-size='15'>pantalón A</text><line x1='120' y1='175' x2='175' y2='192' stroke='#555' stroke-width='1.5'/><text x='182' y='197' font-size='15'>pantalón B</text></svg>",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Eso! Con la playera 1 puede usar cualquiera de los 2 pantalones.",
+          "explicacion_incorrecta": "Sigue las ramas que salen de la playera 1."
+        },
+        {
+          "pregunta": "¿Cuántas combinaciones hay en total?",
+          "imagen": "<svg viewBox='0 0 300 214' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><text x='15' y='44' font-size='15' font-weight='bold'>Playera 1</text><line x1='120' y1='39' x2='175' y2='22' stroke='#555' stroke-width='1.5'/><text x='182' y='27' font-size='15'>pantalón A</text><line x1='120' y1='39' x2='175' y2='56' stroke='#555' stroke-width='1.5'/><text x='182' y='61' font-size='15'>pantalón B</text><text x='15' y='112' font-size='15' font-weight='bold'>Playera 2</text><line x1='120' y1='107' x2='175' y2='90' stroke='#555' stroke-width='1.5'/><text x='182' y='95' font-size='15'>pantalón A</text><line x1='120' y1='107' x2='175' y2='124' stroke='#555' stroke-width='1.5'/><text x='182' y='129' font-size='15'>pantalón B</text><text x='15' y='180' font-size='15' font-weight='bold'>Playera 3</text><line x1='120' y1='175' x2='175' y2='158' stroke='#555' stroke-width='1.5'/><text x='182' y='163' font-size='15'>pantalón A</text><line x1='120' y1='175' x2='175' y2='192' stroke='#555' stroke-width='1.5'/><text x='182' y='197' font-size='15'>pantalón B</text></svg>",
+          "respuesta": "6",
+          "explicacion_correcta": "¡Bien! 3 playeras × 2 pantalones = 6.",
+          "explicacion_incorrecta": "Cada playera tiene las mismas ramas. Cuenta las puntas del árbol o multiplica."
+        },
+        {
+          "pregunta": "Le regalan otro pantalón y ahora tiene 3. ¿Cuántas combinaciones hay ahora?",
+          "respuesta": "9",
+          "explicacion_correcta": "¡Excelente! 3 × 3 = 9.",
+          "explicacion_incorrecta": "Ahora cada playera tiene 3 ramas."
+        }
+      ]
+    },
+    {
+      "id": "eo2-sumar-o-multiplicar",
+      "tipo": "opcion-multiple",
+      "titulo": "¿Sumar o multiplicar?",
+      "instruccion": "Piensa antes de contestar.",
+      "pregunta": "Una nevería tiene 4 sabores de helado y 2 tipos de cono. Quieres un helado de UN sabor en UN cono. ¿Qué operación da todas las formas posibles?",
+      "opciones": [
+        "4 + 2",
+        "4 × 2",
+        "4 − 2",
+        "4 + 4"
+      ],
+      "respuesta": 1,
+      "explicacion_correcta": "¡Muy bien! Eliges un sabor Y un cono: se multiplica. 4 × 2 = 8 formas.",
+      "explicacion_incorrecta": "Piensa en el árbol: cada sabor tiene sus ramas, una por cada cono. ¿Se juntan o se repiten?"
+    },
+    {
+      "id": "eo2-solo",
+      "tipo": "operaciones",
+      "titulo": "¡Ahora tú solo!",
+      "instruccion": "Haz una lista o un árbol si lo necesitas.",
+      "ejercicios": [
+        {
+          "pregunta": "En la fonda hay 3 tipos de torta y 4 aguas diferentes. ¿De cuántas formas puedes elegir una torta y un agua?",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Excelente! 3 × 4 = 12.",
+          "explicacion_incorrecta": "¿Eliges una cosa Y otra? Piensa en el árbol."
+        },
+        {
+          "pregunta": "Una bandera tiene 3 franjas y cada una se pinta de rojo o de verde (se pueden repetir colores). ¿Cuántas banderas diferentes hay?",
+          "respuesta": "8",
+          "explicacion_correcta": "¡Excelente! 2 × 2 × 2 = 8.",
+          "explicacion_incorrecta": "Es como el gusano: cada franja tiene 2 opciones."
+        },
+        {
+          "pregunta": "¿Cuántos números de dos cifras puedes formar con los dígitos 2, 4 y 6, sin repetir dígito en un mismo número?",
+          "respuesta": "6",
+          "explicacion_correcta": "¡Excelente! 3 opciones para las decenas y 2 para las unidades: 3 × 2 = 6 (24, 26, 42, 46, 62, 64).",
+          "explicacion_incorrecta": "Haz la lista empezando por los que comienzan con 2, luego con 4 y luego con 6. Ojo: no se repite dígito."
+        },
+        {
+          "pregunta": "Tiras una moneda (águila o sol) y un dado (del 1 al 6). ¿Cuántos resultados distintos puede haber?",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Excelente! 2 × 6 = 12.",
+          "explicacion_incorrecta": "Por cada lado de la moneda, ¿cuántos resultados del dado hay?"
+        }
+      ]
+    }
+  ]
+}

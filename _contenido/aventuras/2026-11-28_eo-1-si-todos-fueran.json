@@ -1,0 +1,203 @@
+{
+  "id": "2026-11-28_eo-1-si-todos-fueran",
+  "tipo": "entrenamiento-olimpico",
+  "nivel": "intermedio",
+  "titulo": "Entrenamiento: «Si todos fueran…»",
+  "descripcion": "El truco para los problemas de gallinas y borregos, boletos y monedas: imagina que todos son iguales.",
+  "misiones": [
+    {
+      "id": "eo1-leccion",
+      "tipo": "mini-story",
+      "titulo": "El truco de «si todos fueran»",
+      "instruccion": "Lee cada parte y contesta. Es el truco que vas a usar después.",
+      "parrafos": [
+        {
+          "texto": "En un corral hay gallinas y borregos: 5 cabezas y 14 patas. ¿Cuántos hay de cada uno? Hay un truco muy útil: IMAGINA que todos los animales son del mismo tipo.",
+          "emoji": "🐔",
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "El truco es imaginar que todos los animales son ___.",
+              "opciones": [
+                "del mismo tipo",
+                "más de 5",
+                "borregos de 6 patas",
+                "invisibles"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Si las 5 cabezas fueran gallinas, habría 5 × 2 = 10 patas. Pero contamos 14: ¡faltan 4 patas!",
+          "emoji": "🧮",
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Si los 5 animales fueran gallinas, habría ___ patas.",
+              "opciones": [
+                "10",
+                "14",
+                "20",
+                "5"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Cada vez que cambias una gallina por un borrego aparecen 2 patas más (el borrego tiene 4 y la gallina 2). Para que aparezcan las 4 patas que faltan hay que cambiar 4 ÷ 2 = 2 gallinas por borregos.",
+          "emoji": "🐑",
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Cambiar una gallina por un borrego agrega ___ patas.",
+              "opciones": [
+                "2",
+                "4",
+                "6",
+                "1"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Entonces hay 2 borregos y 5 − 2 = 3 gallinas. ¡Siempre comprueba! 3 × 2 + 2 × 4 = 6 + 8 = 14 patas.",
+          "emoji": "✅",
+          "preguntas": [
+            {
+              "tipo": "true-or-false",
+              "oracion": "Con 3 gallinas y 2 borregos hay 14 patas.",
+              "correcto": true
+            }
+          ]
+        },
+        {
+          "texto": "El mismo truco sirve con dinero: lápices de $50 y de $70, boletos de niño y de adulto, monedas de $2 y de $5. Imagina que TODOS son del más barato, mira cuánto falta y reparte la diferencia.",
+          "emoji": "💰",
+          "preguntas": [
+            {
+              "tipo": "true-or-false",
+              "oracion": "Este truco solo sirve con animales.",
+              "correcto": false,
+              "correccion": "¡No! Sirve con todo lo que tenga dos tipos: lápices, boletos, monedas, bicicletas y triciclos..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eo1-gallinas",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: gallinas y borregos",
+      "instruccion": "Resuelve cada paso. Pulsa Enviar y luego Continuar.",
+      "ejercicios": [
+        {
+          "pregunta": "En el corral hay gallinas y borregos: 6 cabezas y 16 patas.\nSi las 6 fueran gallinas, ¿cuántas patas habría?",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Eso! 6 × 2 = 12 patas.",
+          "explicacion_incorrecta": "Cada gallina tiene 2 patas: multiplica las 6 cabezas por 2."
+        },
+        {
+          "pregunta": "Pero hay 16 patas. ¿Cuántas patas faltan?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Bien! 16 − 12 = 4 patas faltan.",
+          "explicacion_incorrecta": "Resta: las patas que hay menos las que habría si todos fueran gallinas."
+        },
+        {
+          "pregunta": "Cada borrego tiene 2 patas más que una gallina. ¿Cuántos borregos hay?",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Exacto! 4 ÷ 2 = 2 borregos.",
+          "explicacion_incorrecta": "Reparte las patas que faltan de 2 en 2: cada borrego pone 2 patas extra."
+        },
+        {
+          "pregunta": "¿Y cuántas gallinas hay?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Muy bien! 6 − 2 = 4 gallinas. Comprueba: 4 × 2 + 2 × 4 = 16.",
+          "explicacion_incorrecta": "Son 6 animales en total; quita los borregos."
+        }
+      ]
+    },
+    {
+      "id": "eo1-cine",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: boletos del cine",
+      "instruccion": "Ahora con dinero. Mismo truco.",
+      "ejercicios": [
+        {
+          "pregunta": "En el cine, el boleto de niño cuesta $20 y el de adulto $30. Fueron 8 personas y pagaron $190.\nSi los 8 fueran niños, ¿cuánto habrían pagado?",
+          "unidad": "pesos",
+          "respuesta": "160",
+          "explicacion_correcta": "¡Eso! 8 × 20 = 160.",
+          "explicacion_incorrecta": "Imagina que todos pagan boleto de niño: multiplica."
+        },
+        {
+          "pregunta": "Pero pagaron $190. ¿Cuánto dinero falta?",
+          "unidad": "pesos",
+          "respuesta": "30",
+          "explicacion_correcta": "¡Bien! 190 − 160 = 30.",
+          "explicacion_incorrecta": "Resta lo que pagaron menos lo que pagarían si todos fueran niños."
+        },
+        {
+          "pregunta": "Cada adulto paga $10 más que un niño. ¿Cuántos adultos fueron?",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Exacto! 30 ÷ 10 = 3 adultos.",
+          "explicacion_incorrecta": "Reparte el dinero que falta de 10 en 10."
+        },
+        {
+          "pregunta": "¿Cuántos niños fueron?",
+          "respuesta": "5",
+          "explicacion_correcta": "¡Muy bien! 8 − 3 = 5 niños. Comprueba: 3 × 30 + 5 × 20 = 90 + 100 = 190.",
+          "explicacion_incorrecta": "Fueron 8 personas en total."
+        }
+      ]
+    },
+    {
+      "id": "eo1-triciclos",
+      "tipo": "operaciones",
+      "titulo": "Con menos ayuda: bicis y triciclos",
+      "instruccion": "Solo dos pasos esta vez.",
+      "ejercicios": [
+        {
+          "pregunta": "En el parque hay bicicletas (2 ruedas) y triciclos (3 ruedas): 10 vehículos y 24 ruedas.\nSi todos fueran bicicletas, ¿cuántas ruedas habría?",
+          "respuesta": "20",
+          "explicacion_correcta": "¡Eso! 10 × 2 = 20 ruedas.",
+          "explicacion_incorrecta": "Multiplica los 10 vehículos por las ruedas de una bicicleta."
+        },
+        {
+          "pregunta": "¿Cuántos triciclos hay?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Muy bien! Faltan 24 − 20 = 4 ruedas y cada triciclo tiene 1 rueda más: 4 triciclos.",
+          "explicacion_incorrecta": "Mira cuántas ruedas faltan y cuántas ruedas de más tiene cada triciclo."
+        }
+      ]
+    },
+    {
+      "id": "eo1-solo",
+      "tipo": "operaciones",
+      "titulo": "¡Ahora tú solo!",
+      "instruccion": "Usa el truco en cada problema. Puedes hacer tus cuentas en el bloc.",
+      "ejercicios": [
+        {
+          "pregunta": "En una granja hay patos y conejos. Hay 9 cabezas y 26 patas. ¿Cuántos conejos hay?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Excelente! Si todos fueran patos: 18 patas. Faltan 8, y cada conejo pone 2 más: 4 conejos.",
+          "explicacion_incorrecta": "Imagina que todos son patos, mira cuántas patas faltan y repártelas."
+        },
+        {
+          "pregunta": "Ana tiene 12 monedas, unas de $2 y otras de $5, que suman $36. ¿Cuántas monedas de $5 tiene?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Excelente! Si todas fueran de $2: $24. Faltan $12, y cada moneda de $5 vale $3 más: 4 monedas.",
+          "explicacion_incorrecta": "Imagina que todas son de $2. ¿Cuánto falta? Cada moneda de $5 vale $3 más que una de $2."
+        },
+        {
+          "pregunta": "Mario compró 15 lápices, unos de $6 y otros de $9, y pagó $108. ¿Cuántos lápices de $9 compró?",
+          "respuesta": "6",
+          "explicacion_correcta": "¡Excelente! Si todos fueran de $6: $90. Faltan $18, y cada lápiz de $9 cuesta $3 más: 6 lápices.",
+          "explicacion_incorrecta": "Imagina que todos son de $6, mira cuánto falta y reparte de 3 en 3."
+        }
+      ]
+    }
+  ]
+}

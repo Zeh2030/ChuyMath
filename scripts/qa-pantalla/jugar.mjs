@@ -102,6 +102,38 @@ const resolver = {
     return false
   },
 
+  // Pasos de respuesta abierta. En cada uno: primero un error a propósito (la pista que
+  // ve el niño NO debe decir el número), «Intentar de nuevo», y luego la respuesta buena.
+  async operaciones(m, mid) {
+    const pasos = m.ejercicios || [m]
+    for (const [k, e] of pasos.entries()) {
+      const input = page.locator('input.operacion-input').first()
+      await input.waitFor({ timeout: 5000 })
+      const enunciado = await page.locator('.operacion-pregunta').first().innerText().catch(() => '')
+      if (/<\/?[a-z]+[\s>]/i.test(enunciado)) nota('ALTA', mid, `paso ${k + 1}: el enunciado enseña etiquetas HTML`)
+      const resp = String(e.respuesta)
+      await input.fill(String(Number(resp) + 1 || 'x'))
+      await clic(page.locator('.boton-enviar'))
+      await espera(250)
+      const pista = await page.locator('.feedback-incorrecto').innerText().catch(() => null)
+      if (pista === null) nota('ALTA', mid, `paso ${k + 1}: una respuesta mal no se marca como incorrecta`)
+      else if (new RegExp(`(^|[^\\d])${resp}([^\\d]|$)`).test(pista.replace(/\s+/g, ' '))) nota('MEDIA', mid, `paso ${k + 1}: la pista al fallar dice la respuesta (${resp})`)
+      if (await visible('.boton-reintentar')) await clic(page.locator('.boton-reintentar'))
+      await input.fill(resp)
+      await clic(page.locator('.boton-enviar'))
+      await espera(250)
+      if (!(await visible('.feedback-correcto'))) {
+        nota('ALTA', mid, `paso ${k + 1}: la respuesta correcta «${resp}» se califica como INCORRECTA`)
+        await shot(`${R.id}__${mid}__paso${k + 1}-mal-calificado`)
+        return false
+      }
+      if (k === 0) await shot(`${R.id}__${mid}__paso1`)
+      await clic(page.locator('.boton-continuar'))
+      await espera(400)
+    }
+    return true
+  },
+
   async 'true-or-false'(m, mid) {
     for (const [k, r] of (m.retos || []).entries()) {
       await clic(page.locator(r.correcto ? '.tof-answer.tof-correct' : '.tof-answer.tof-incorrect'))
