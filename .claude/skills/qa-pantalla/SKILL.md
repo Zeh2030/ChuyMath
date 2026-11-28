@@ -124,10 +124,9 @@ Chrome deja usar un perfil a un solo proceso, y el 5173 es de quien lo levantó.
 - **«`[vite]` … does not provide an export» o «Failed to reload»**: alguien está
   editando el código mientras pruebas. No es un fallo de la app: revisar `git status`,
   esperar y repetir.
-- **«Tu cuenta aún no está autorizada» con la cuenta de pruebas** casi siempre es que
-  Firestore no contestó (consola: «Could not reach Cloud Firestore backend»): la app
-  muestra eso en vez de avisar que no hay conexión (reproducido el 2026-11-27). `ir()`
-  recarga una vez y lo dice con `⚠`.
+- **«No pudimos conectar»** = Firestore no contestó (consola: «Could not reach Cloud
+  Firestore backend»). `ir()` recarga una vez y lo dice con `⚠`. Hasta el 2026-11-27 la
+  app decía «Tu cuenta aún no está autorizada»: si Netlify aún la dice, no se ha desplegado.
 - **En flujos que escriben en serie, cambiar de ruta con `navegar()`, no con `ir()`**:
   recargar justo después de calificar dejó a Firestore sin contestar 3 de 3 veces
   (cargas sin calificar: 10 de 10 bien). Causa de fondo sin averiguar.

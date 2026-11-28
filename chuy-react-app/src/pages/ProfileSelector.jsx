@@ -11,7 +11,7 @@ const AVATARES_RAPIDOS = ['🦸', '🦄', '🐱', '🐶', '🦊', '🐻', '🦁'
  */
 const ProfileSelector = () => {
   const {
-    profiles, profilesLoading, cuentaAutorizada,
+    profiles, profilesLoading, cuentaAutorizada, sinRespuesta,
     switchProfile, crearPerfilHijo, borrarPerfil,
     currentUser, logout,
   } = useAuth();
@@ -66,7 +66,22 @@ const ProfileSelector = () => {
     );
   }
 
-  // Cuenta sin autorizar y sin perfiles
+  // Sin respuesta del servidor: ni «no autorizada» ni un selector vacío que invite a crear
+  // un perfil duplicado. Sin «Cerrar sesión»: sin red no se podría volver a entrar.
+  if (sinRespuesta) {
+    return (
+      <div className="psel-bg">
+        <div className="psel-noauth">
+          <div className="psel-noauth-emoji">📡</div>
+          <h2>No pudimos conectar</h2>
+          <p>Revisa el internet y vuelve a intentarlo.</p>
+          <button className="psel-logout" onClick={() => window.location.reload()}>Reintentar</button>
+        </div>
+      </div>
+    );
+  }
+
+  // Cuenta sin autorizar y sin perfiles (el servidor sí contestó)
   if (!cuentaAutorizada && profiles.length === 0) {
     return (
       <div className="psel-bg">

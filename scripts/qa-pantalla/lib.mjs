@@ -200,8 +200,8 @@ export async function ir(page, ruta) {
   await cargar()
   if (page.url().includes('/login')) throw new Error('La sesión del perfil de ChuyMath venció a media corrida.')
   if (page.url().includes('/elegir-perfil') && !ruta.startsWith('/elegir-perfil')) {
-    // Si Firestore tarda más de 10 s, la app manda aquí sin perfiles («cuenta aún no
-    // está autorizada»): un reintento.
+    // Si Firestore tarda más de 10 s, la app manda aquí sin perfiles («No pudimos
+    // conectar»): un reintento.
     const hayPerfiles = await page.locator('.psel-card:not(.psel-card-add)').first()
       .waitFor({ timeout: 10000 }).then(() => true).catch(() => false)
     if (!hayPerfiles) {

@@ -37,6 +37,10 @@ export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [cuentaAutorizada, setCuentaAutorizada] = useState(false);
+  // Dos formas de «no sabemos», que no son lo mismo que «no»: la consulta de la whitelist
+  // falló, o la lista de perfiles salió vacía sin que el servidor contestara.
+  const [cuentaSinVerificar, setCuentaSinVerificar] = useState(false);
+  const [perfilesSinConfirmar, setPerfilesSinConfirmar] = useState(false);
   const [profiles, setProfiles] = useState([]);
   // uid cuyos perfiles ya llegaron. «Cargando» se deriva de aquí y no de un booleano:
   // con el booleano, al recargar había un render con usuario ya resuelto y perfiles
@@ -71,15 +75,18 @@ export const AuthProvider = ({ children }) => {
 
         // Autorización: whitelist o admin
         let autorizado = esAdmin;
+        let sinVerificar = false;
         try {
           if (!autorizado) {
             const wl = await getDoc(doc(db, 'whitelist', email));
             autorizado = wl.exists();
           }
         } catch (e) {
+          sinVerificar = true;
           console.warn('No se pudo verificar whitelist:', e);
         }
         setCuentaAutorizada(autorizado);
+        setCuentaSinVerificar(sinVerificar);
 
         if (autorizado) {
           try {
@@ -108,6 +115,7 @@ export const AuthProvider = ({ children }) => {
         }
       } else {
         setCuentaAutorizada(false);
+        setCuentaSinVerificar(false);
       }
 
       setCurrentUser(user);
@@ -125,6 +133,7 @@ export const AuthProvider = ({ children }) => {
       setProfiles([]);
       setPerfilesDeUid(null);
       setActiveProfileId(null);
+      setPerfilesSinConfirmar(false);
       /* eslint-enable react-hooks/set-state-in-effect */
       return;
     }
@@ -136,6 +145,8 @@ export const AuthProvider = ({ children }) => {
         const lista = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         setProfiles(lista);
         setPerfilesDeUid(currentUser.uid);
+        // Sin red, Firestore entrega una lista vacía «de caché»: no significa que no haya perfiles.
+        setPerfilesSinConfirmar(snap.empty && snap.metadata.fromCache);
 
         // Resolver perfil activo sin perder el ya elegido
         setActiveProfileId((prev) => {
@@ -153,6 +164,7 @@ export const AuthProvider = ({ children }) => {
       (err) => {
         console.error('Error al leer perfiles:', err);
         setPerfilesDeUid(currentUser.uid);
+        setPerfilesSinConfirmar(true);
       }
     );
 
@@ -184,11 +196,14 @@ export const AuthProvider = ({ children }) => {
 
   const activeProfile = profiles.find((p) => p.id === activeProfileId) || null;
   const profilesLoading = !!currentUser && perfilesDeUid !== currentUser.uid;
+  // Sin perfiles a la vista y sin respuesta del servidor. Si llegan perfiles, se apaga solo.
+  const sinRespuesta = profiles.length === 0 && (cuentaSinVerificar || perfilesSinConfirmar);
 
   const value = {
     currentUser,
     loading,
     cuentaAutorizada,
+    sinRespuesta,
     profiles,
     profilesLoading,
     activeProfileId,
