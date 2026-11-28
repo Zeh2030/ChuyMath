@@ -123,7 +123,7 @@
       "id": "inst-13",
       "tipo": "opcion-multiple",
       "pregunta": "Instrucción de seguridad: 'Si la luz del semáforo está roja, debes detenerte.'\n\n¿Qué debes hacer con la luz roja?",
-      "opciones": ["Avanzar", "Correr", "Detenerse", "Esperar"],
+      "opciones": ["Avanzar", "Correr", "Detenerse", "Saltar"],
       "respuesta": "2",
       "explicacion_correcta": "¡Exacto! Rojo significa alto total.",
       "explicacion_incorrecta": "Lee la instrucción de nuevo. ¿Qué acción corresponde a la luz roja?"
@@ -132,7 +132,7 @@
       "id": "inst-14",
       "tipo": "opcion-multiple",
       "pregunta": "Fracciones simples: 'Tienes 5 galletas y le das la mitad a tu amigo.'\n\n¿Cuántas galletas te quedan?",
-      "opciones": ["2", "3", "2.5", "4"],
+      "opciones": ["2", "3", "2 y media", "4"],
       "respuesta": "2",
       "explicacion_correcta": "¡Muy bien! La mitad de 5 es 2 y media.",
       "explicacion_incorrecta": "Piensa: la mitad de 4 es 2. La mitad de 6 es 3. La mitad de 5 está en medio."

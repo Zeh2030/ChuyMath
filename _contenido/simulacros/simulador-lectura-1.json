@@ -42,11 +42,11 @@
     {
       "id": "lec-5",
       "tipo": "opcion-multiple",
-      "pregunta": "Lee y ordena:\n1. Me lavo los dientes.\n2. Me voy a dormir.\n3. Me pongo la pijama.\n\n¿Qué haces PRIMERO?",
+      "pregunta": "Lee con atención:\n«Antes de lavarme los dientes, me pongo la pijama. Al final, me voy a dormir.»\n\n¿Qué haces PRIMERO?",
       "opciones": ["Me lavo los dientes", "Me voy a dormir", "Me pongo la pijama", "Ceno"],
       "respuesta": "Me pongo la pijama",
-      "explicacion_correcta": "¡Bien pensado! Generalmente, primero te pones la pijama, luego te lavas los dientes y al final te duermes.",
-      "explicacion_incorrecta": "Antes de dormirte o lavarte los dientes, ¿qué ropa te pones?"
+      "explicacion_correcta": "¡Bien leído! «Antes de lavarme los dientes» quiere decir que la pijama va primero.",
+      "explicacion_incorrecta": "Busca la palabra ANTES: ¿qué hago antes de lavarme los dientes?"
     },
     {
       "id": "lec-6",

@@ -74,7 +74,7 @@ try {
       if (mision.tipo === 'mini-story') {
         for (const [k, parrafo] of mision.parrafos.entries()) {
           await foto(`-${String(k + 1).padStart(2, '0')}`)
-          await page.getByRole('button', { name: /Ya lo leí/ }).click()
+          await page.getByRole('button', { name: /Ya lo leí|I read it/ }).click()
           for (const q of parrafo.preguntas || []) {
             if (q.tipo === 'fill-the-gap') await page.locator('.ms-option').nth(q.respuesta).click()
             else await page.locator(q.correcto ? '.ms-tof-correct' : '.ms-tof-incorrect').click()

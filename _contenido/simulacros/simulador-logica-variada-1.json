@@ -184,11 +184,11 @@
     {
       "id": "prob-log-19",
       "tipo": "opcion-multiple",
-      "pregunta": "Tengo 3 hermanos y cada hermano tiene 1 hermana. ¿Cuántos somos en total?",
+      "pregunta": "Soy una niña y tengo 3 hermanos hombres. Cada uno de ellos tiene solo 1 hermana. ¿Cuántos hijos somos en total?",
       "opciones": ["4", "6", "5", "3"],
       "respuesta": "0",
-      "explicacion_correcta": "¡Esta es difícil! Son los 3 hermanos varones + 1 hermana (que es hermana de todos ellos). Total 4.",
-      "explicacion_incorrecta": "¡No sumes hermanas! La hermana es la misma para todos los hermanos."
+      "explicacion_correcta": "¡Esta es difícil! Son los 3 niños y 1 niña: yo, que soy hermana de los tres. Total 4.",
+      "explicacion_incorrecta": "¡No sumes más hermanas! La única hermana soy yo, y soy hermana de los tres."
     },
     {
       "id": "prob-log-20",

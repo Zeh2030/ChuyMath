@@ -132,7 +132,7 @@
     {
       "id": "p10",
       "tipo": "opcion-multiple",
-      "pregunta": "En una fila, Pedro está detrás del 4to lugar. ¿En qué lugar está Pedro?",
+      "pregunta": "En una fila, Pedro está justo detrás del que va en 4to lugar. ¿En qué lugar está Pedro?",
       "opciones": [
         "3ro",
         "4to",
@@ -216,7 +216,7 @@
     {
       "id": "p16",
       "tipo": "opcion-multiple",
-      "pregunta": "Tengo 23 sillas y mesas para 4 personas. Si lleno 5 mesas, ¿cuántas sillas sobran?",
+      "pregunta": "Tengo 23 sillas. En cada mesa se sientan 4 personas. Si lleno 5 mesas, ¿cuántas sillas sobran?",
       "opciones": [
         "1",
         "2",

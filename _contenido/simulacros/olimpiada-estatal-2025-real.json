@@ -174,7 +174,7 @@
     {
       "id": "p13",
       "tipo": "opcion-multiple",
-      "pregunta": "Tadeo salió de su casa a las 7:40 am y llegó a la escuela a las 8:30 am. ¿Cuánto tiempo tarda en llevar a la escuela?",
+      "pregunta": "Tadeo salió de su casa a las 7:40 am y llegó a la escuela a las 8:30 am. ¿Cuánto tiempo tardó en llegar a la escuela?",
       "opciones": [
         "10 min",
         "20 min",
@@ -258,7 +258,7 @@
     {
       "id": "p19",
       "tipo": "opcion-multiple",
-      "pregunta": "Los dos pasteles eran iguales, pero Ange cortó un pedazo del pastel de la derecha. ¿Qué pedazo cortó? (Observa la forma del mordisco)",
+      "pregunta": "Las dos galletas eran iguales, pero Ange le cortó un pedazo a la galleta de la derecha. ¿Qué pedazo cortó? (Observa la forma del pedazo que falta)",
       "imagen": "<svg viewBox='0 0 400 200' xmlns='http://www.w3.org/2000/svg'><defs><filter id='s' x='-20%' y='-20%' width='140%' height='140%'><feDropShadow dx='2' dy='2' stdDeviation='1' flood-color='#0003'/></filter></defs><!-- Galleta Completa --><g transform='translate(50, 20)'><path d='M60 20 C60 20 80 0 100 20 C115 35 100 50 100 50 L130 60 C140 65 130 85 120 90 L100 80 L100 120 L120 150 C130 160 110 170 100 160 L70 130 L40 160 C30 170 10 160 20 150 L40 120 L40 80 L20 90 C10 85 0 65 10 60 L40 50 C40 50 25 35 40 20 C60 0 60 20 60 20 Z' fill='#d2691e' stroke='#8b4513' stroke-width='3' filter='url(#s)'/><circle cx='60' cy='50' r='3' fill='white'/><circle cx='80' cy='50' r='3' fill='white'/><circle cx='70' cy='70' r='3' fill='white'/><circle cx='70' cy='90' r='3' fill='white'/></g><!-- Galleta con Mordida (falta brazo derecho) --><g transform='translate(220, 20)'><path d='M60 20 C60 20 80 0 100 20 C115 35 100 50 100 50 L100 80 L100 120 L120 150 C130 160 110 170 100 160 L70 130 L40 160 C30 170 10 160 20 150 L40 120 L40 80 L20 90 C10 85 0 65 10 60 L40 50 C40 50 25 35 40 20 C60 0 60 20 60 20 Z' fill='#d2691e' stroke='#8b4513' stroke-width='3' filter='url(#s)'/><circle cx='60' cy='50' r='3' fill='white'/><circle cx='80' cy='50' r='3' fill='white'/><circle cx='70' cy='70' r='3' fill='white'/><circle cx='70' cy='90' r='3' fill='white'/></g></svg>",
       "opciones": [
         "<svg viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'><path d='M10 10 L40 10 L40 40 L10 40 Z' fill='#d2691e' stroke='#8b4513' stroke-width='2'/></svg>",

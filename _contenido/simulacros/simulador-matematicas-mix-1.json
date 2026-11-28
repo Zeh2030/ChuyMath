@@ -163,7 +163,7 @@
     {
       "id": "prob-mix-16",
       "tipo": "opcion-multiple",
-      "pregunta": "¿Qué animal NO pertenece al grupo?",
+      "pregunta": "¿Cuál NO pertenece al grupo?",
       "opciones": ["Perro 🐶", "Gato 🐱", "Pez 🐟", "Mesa 🪑"],
       "respuesta": "3",
       "explicacion_correcta": "¡Exacto! La mesa es un objeto (mueble), todos los demás son animales vivos.",

@@ -11,7 +11,7 @@
       "id": "mision-vc-time-expressions",
       "tipo": "verb-conjugator",
       "titulo": "Where does the adverb go?",
-      "instruccion": "Choose the sentence with the adverb in the correct position.",
+      "instruccion": "Choose the correct sentence. Check the adverb AND the verb!",
       "retos": [
         {
           "pronombre": "He",
@@ -25,8 +25,8 @@
         {
           "pronombre": "She",
           "verbo_base": "eat / never",
-          "opciones": ["She never eats", "She eats never", "Never she eats"],
-          "respuesta": 0,
+          "opciones": ["She eats never", "Never she eats", "She never eats"],
+          "respuesta": 2,
           "oracion_completa": "She never eats breakfast",
           "traduccion": "Ella nunca desayuna",
           "regla": "El adverbio de frecuencia va ANTES del verbo: Subject + adverb + verb"
@@ -34,35 +34,35 @@
         {
           "pronombre": "They",
           "verbo_base": "go / sometimes",
-          "opciones": ["They sometimes go", "Sometimes they go", "They go sometimes"],
-          "respuesta": 0,
+          "opciones": ["They sometimes goes", "They sometimes go", "They goes sometimes"],
+          "respuesta": 1,
           "oracion_completa": "They sometimes go to the park",
           "traduccion": "A veces van al parque",
-          "regla": "El adverbio de frecuencia va ANTES del verbo: Subject + adverb + verb"
+          "regla": "El adverbio suele ir antes del verbo, y con they el verbo no lleva -s"
         },
         {
           "pronombre": "I",
           "verbo_base": "read / usually",
-          "opciones": ["I usually read", "I read usually", "Usually I read"],
-          "respuesta": 0,
+          "opciones": ["I usually reads", "I reads usually", "I usually read"],
+          "respuesta": 2,
           "oracion_completa": "I usually read at night",
           "traduccion": "Usualmente leo en la noche",
-          "regla": "El adverbio de frecuencia va ANTES del verbo: Subject + adverb + verb"
+          "regla": "El adverbio suele ir antes del verbo, y con I el verbo no lleva -s"
         },
         {
           "pronombre": "We",
           "verbo_base": "dance / often",
-          "opciones": ["We often dance", "We dance often", "Often we dance"],
+          "opciones": ["We often dance", "We often dances", "We dances often"],
           "respuesta": 0,
           "oracion_completa": "We often dance at school",
           "traduccion": "Seguido bailamos en la escuela",
-          "regla": "El adverbio de frecuencia va ANTES del verbo: Subject + adverb + verb"
+          "regla": "El adverbio suele ir antes del verbo, y con we el verbo no lleva -s"
         },
         {
           "pronombre": "He",
           "verbo_base": "study / rarely",
-          "opciones": ["He rarely studies", "He studies rarely", "Rarely he studies"],
-          "respuesta": 0,
+          "opciones": ["He rarely study", "He rarely studies", "Rarely he studies"],
+          "respuesta": 1,
           "oracion_completa": "He rarely studies on weekends",
           "traduccion": "Raramente estudia los fines de semana",
           "regla": "El adverbio de frecuencia va ANTES del verbo: Subject + adverb + verb"
@@ -70,8 +70,8 @@
         {
           "pronombre": "She",
           "verbo_base": "drink / always",
-          "opciones": ["She always drinks", "She drinks always", "Always she drinks"],
-          "respuesta": 0,
+          "opciones": ["She drinks always", "Always she drinks", "She always drinks"],
+          "respuesta": 2,
           "oracion_completa": "She always drinks milk",
           "traduccion": "Ella siempre toma leche",
           "regla": "El adverbio de frecuencia va ANTES del verbo: Subject + adverb + verb"
@@ -79,8 +79,8 @@
         {
           "pronombre": "I",
           "verbo_base": "sing / never",
-          "opciones": ["I never sing", "I sing never", "Never I sing"],
-          "respuesta": 0,
+          "opciones": ["I sing never", "I never sing", "Never I sing"],
+          "respuesta": 1,
           "oracion_completa": "I never sing in class",
           "traduccion": "Nunca canto en clase",
           "regla": "El adverbio de frecuencia va ANTES del verbo: Subject + adverb + verb"

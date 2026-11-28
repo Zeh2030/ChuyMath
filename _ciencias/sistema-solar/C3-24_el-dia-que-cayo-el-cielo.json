@@ -55,7 +55,7 @@
       "instruccion": "Después de probar los dos blancos (tierra y mar), decide.",
       "retos": [
         {
-          "oracion": "Como casi toda la Tierra es agua, lo más probable es que una roca del espacio caiga en el mar.",
+          "oracion": "Como la mayor parte de la Tierra está cubierta de agua, lo más probable es que una roca del espacio caiga en el mar.",
           "correcto": true,
           "correccion": null,
           "explicacion": "¡Verdadero! El 71% del planeta es océano. Por eso la mayoría de los impactos caen al agua y ni nos enteramos."
@@ -88,12 +88,12 @@
               "tipo": "fill-the-gap",
               "oracion": "La roca de los dinosaurios cayó en ___, México.",
               "opciones": [
-                "Chihuahua",
                 "Yucatán",
+                "Chihuahua",
                 "Jalisco",
                 "Sonora"
               ],
-              "respuesta": 1
+              "respuesta": 0
             }
           ]
         },
@@ -118,11 +118,11 @@
               "oracion": "Los que sobrevivieron al invierno fueron los ___.",
               "opciones": [
                 "dinosaurios grandes",
-                "mamíferos chiquitos",
                 "tiburones gigantes",
+                "mamíferos chiquitos",
                 "pterodáctilos"
               ],
-              "respuesta": 1
+              "respuesta": 2
             }
           ]
         },
@@ -147,11 +147,11 @@
               "oracion": "La gran diferencia entre nosotros y los dinosaurios es que tenemos ___.",
               "opciones": [
                 "más dientes",
-                "telescopios",
                 "cuevas",
-                "suerte"
+                "suerte",
+                "telescopios"
               ],
-              "respuesta": 1
+              "respuesta": 3
             }
           ]
         }
@@ -225,7 +225,7 @@
         },
         {
           "imagen_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dimorphos_from_DART_aprox._3_sec_before_impact.jpg?width=640",
-          "palabra_es": "La última foto de una nave kamikaze (2022)",
+          "palabra_es": "Una de las últimas fotos de una nave kamikaze (2022)",
           "opciones": [
             {
               "label": "Dimorphos, 3 segundos antes de que DART le pegara"
@@ -253,10 +253,10 @@
       "pregunta": "🛡️ ¿Qué hizo la NASA para practicar cómo defender la Tierra?",
       "opciones": [
         "Destruyó un asteroide con explosivos",
-        "Estrelló una nave contra el asteroide Dimorphos y le movió su órbita",
-        "Construyó un muro en el espacio"
+        "Construyó un muro en el espacio",
+        "Estrelló una nave contra el asteroide Dimorphos y le movió su órbita"
       ],
-      "respuesta": "1",
+      "respuesta": "2",
       "explicacion_correcta": "¡Exacto! La nave DART se estrelló a propósito contra Dimorphos y le movió la órbita unos 32 minutos. No hay que destruir el asteroide: basta con EMPUJARLO tantito, con tiempo, para que pase de largo. Fue la primera práctica de defensa planetaria… y funcionó.",
       "explicacion_incorrecta": "No hace falta destruir nada: la nave DART se estrelló a propósito contra el asteroide Dimorphos y le movió la órbita unos 32 minutos. Empujar tantito, con tiempo de sobra, es suficiente para que una roca pase de largo. Fue la primera práctica de defensa planetaria y funcionó."
     },
@@ -267,13 +267,13 @@
       "instruccion": "Con todo lo que ya sabes, contesta con calma y con ciencia.",
       "pregunta": "🌎 ¿Deberíamos vivir con miedo de las rocas del espacio?",
       "opciones": [
+        "No: las gigantes son rarísimas, los astrónomos vigilan el cielo y ya ensayamos cómo empujar un asteroide",
         "Sí, puede caer una en cualquier momento",
-        "No: las gigantes son rarísimas, los astrónomos las vigilan y ya sabemos desviarlas",
         "Sí, porque nadie está mirando el cielo"
       ],
-      "respuesta": "1",
-      "explicacion_correcta": "¡Así es! Las chiquitas se queman solas en nuestro escudo de aire todos los días. Las gigantes caen cada ~100 MILLONES de años, los astrónomos ya las tienen casi todas fichadas y ninguna viene hacia acá. Y si algún día una viniera, ya practicamos cómo empujarla. Los dinosaurios no tenían telescopios — nosotros sí.",
-      "explicacion_incorrecta": "La respuesta con ciencia es NO: las rocas chiquitas se queman solas en el aire, las gigantes son rarísimas (una cada ~100 millones de años), los astrónomos vigilan el cielo cada noche y con DART ya practicamos cómo desviarlas. Los dinosaurios no tenían telescopios — nosotros sí."
+      "respuesta": "0",
+      "explicacion_correcta": "¡Así es! Las chiquitas se queman solas en nuestro escudo de aire todos los días. Las gigantes caen cada ~100 MILLONES de años, los astrónomos ya las tienen casi todas fichadas y ninguna viene hacia acá. Además, ya ensayamos con DART cómo empujar un asteroide chico. Los dinosaurios no tenían telescopios — nosotros sí.",
+      "explicacion_incorrecta": "La respuesta con ciencia es NO: las rocas chiquitas se queman solas en el aire, las gigantes son rarísimas (una cada ~100 millones de años), los astrónomos vigilan el cielo cada noche y con DART ya ensayamos cómo empujar un asteroide. Los dinosaurios no tenían telescopios — nosotros sí."
     }
   ]
 }

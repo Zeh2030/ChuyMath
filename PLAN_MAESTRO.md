@@ -150,7 +150,11 @@ Pendiente: Fase 3, PIN opcional de adulto. Una materia nueva con colección prop
 - **Pendiente**:
   - cronómetro;
   - guardar la respuesta de cada pregunta, para ver en qué temas falla;
-  - revisar las matemáticas de las claves;
+  - claves revisadas a ciegas el 2026-11-28 (skill `revisar-contenido`; los 332
+    problemas). Lo que salió se **corrigió y se subió el mismo día** (15 documentos: 10
+    simulacros, 3 de inglés y 2 de ciencias);
+  - falta la revisión a ciegas de aventuras, geografía, piano, letras y del resto de
+    inglés y ciencias (solo se revisó lo corregido), y verificar sus datos;
   - más simulacros estilo concurso;
   - detalles de contenido: explicaciones de OEM p13 y p19, y la estrella poco visible en cubos #4.
 

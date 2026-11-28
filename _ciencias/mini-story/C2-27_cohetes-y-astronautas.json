@@ -20,20 +20,20 @@
             {
               "tipo": "fill-the-gap",
               "oracion": "Un cohete sube porque empuja gas hacia ___ con mucha fuerza.",
-              "opciones": ["arriba", "abajo", "un lado", "adentro"],
-              "respuesta": 1
+              "opciones": ["arriba", "un lado", "abajo", "adentro"],
+              "respuesta": 2
             }
           ]
         },
         {
-          "texto": "El primer ser humano en viajar al espacio fue Yuri Gagarin, en 1961. Dio una vuelta completa a la Tierra en 108 minutos y dijo: 'La Tierra es azul'. Antes que él viajó una perrita llamada Laika, y también viajaron monos y hasta tortugas.",
+          "texto": "El primer ser humano en viajar al espacio fue Yuri Gagarin, en 1961. Dio una vuelta completa a la Tierra en 108 minutos y dijo: 'La Tierra es azul'. Antes que él viajó una perrita llamada Laika, y también viajaron monos. ¡Y en 1968 dos tortugas le dieron la vuelta a la Luna!",
           "emoji": "🧑‍🚀",
           "preguntas": [
             {
               "tipo": "fill-the-gap",
               "oracion": "El primer humano en el espacio fue Yuri ___.",
-              "opciones": ["Armstrong", "Gagarin", "Aldrin", "Newton"],
-              "respuesta": 1
+              "opciones": ["Gagarin", "Armstrong", "Aldrin", "Newton"],
+              "respuesta": 0
             }
           ]
         },
@@ -83,10 +83,10 @@
       "pregunta": "🚀 ¿Por qué los astronautas flotan dentro de la estación espacial?",
       "opciones": [
         "Porque no hay aire adentro",
-        "Porque están cayendo alrededor de la Tierra todo el tiempo",
-        "Porque llevan zapatos voladores"
+        "Porque llevan zapatos voladores",
+        "Porque están cayendo alrededor de la Tierra todo el tiempo"
       ],
-      "respuesta": "1",
+      "respuesta": "2",
       "explicacion_correcta": "¡Exacto! La estación está cayendo alrededor de la Tierra sin parar, y todo lo que va adentro cae con ella. Por eso flotan: es como una caída infinita.",
       "explicacion_incorrecta": "Aire sí hay (respiran normal). Flotan porque la estación está en caída constante alrededor de la Tierra, y todo cae junto con ella."
     }

@@ -91,6 +91,8 @@ Guarda el JSON en: `_contenido/simulacros/[id-del-simulacro].json`
 ### Después de crear
 
 1. Correr `node _contenido/_valida.mjs` y corregir hasta que pase.
-2. Publicar con la skill `publicar-contenido` (ensayo, el sí del usuario y `--aplicar`).
+2. Revisarlo con la skill `revisar-contenido`: las claves se comprueban a ciegas (tú lo
+   escribiste, así que no cuentas como revisor).
+3. Publicar con la skill `publicar-contenido` (ensayo, el sí del usuario y `--aplicar`).
    Sin llave de servicio, el usuario lo sube en `/admin/migracion` → "Simulacro".
-3. Decirle que queda en `_contenido/simulacros/` y se abre en `/simulacro/[id-del-simulacro]`.
+4. Decirle que queda en `_contenido/simulacros/` y se abre en `/simulacro/[id-del-simulacro]`.

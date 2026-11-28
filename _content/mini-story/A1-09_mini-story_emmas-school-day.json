@@ -21,8 +21,8 @@
             {
               "tipo": "fill-the-gap",
               "oracion": "Emma ___ up at seven o'clock.",
-              "opciones": ["wake", "wakes", "waking"],
-              "respuesta": 1
+              "opciones": ["wakes", "wake", "waking"],
+              "respuesta": 0
             }
           ]
         },
@@ -47,8 +47,8 @@
             {
               "tipo": "fill-the-gap",
               "oracion": "Emma ___ English the most.",
-              "opciones": ["like", "likes", "liking"],
-              "respuesta": 1
+              "opciones": ["liking", "like", "likes"],
+              "respuesta": 2
             }
           ]
         },
@@ -79,8 +79,8 @@
             {
               "tipo": "fill-the-gap",
               "oracion": "She ___ to bed at nine o'clock.",
-              "opciones": ["go", "goes", "going"],
-              "respuesta": 1
+              "opciones": ["goes", "go", "going"],
+              "respuesta": 0
             }
           ]
         }
