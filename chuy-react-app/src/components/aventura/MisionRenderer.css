@@ -23,3 +23,7 @@
   margin: 0;
 }
 
+
+/* La caja de instrucciones es clara en todos los temas; los oscuros pintan todo <p> de
+   gris claro (themes.css, 0-1-1) y la instrucción casi no se leía. */
+.mision-renderer .mision-instruccion { color: #34495e; }

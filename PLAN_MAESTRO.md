@@ -180,6 +180,9 @@ múltiple no lo entrenaba. Se hizo:
   nunca dice el número. Se generan con `_contenido/generadores/entrenamiento-olimpico.mjs`.
   Revisión a ciegas: 67 de 67. `jugar.mjs` ahora juega `operaciones`: en cada paso falla
   a propósito, comprueba que la pista no revele el número y luego contesta bien.
+  El 2026-11-28 el niño no entendió «la fila de 3 amigos» (combinaciones sin repetir):
+  la lectura ahora usa nombres y el dibujo de las 6 filas (`filasPosibles` en `dibujos.mjs`),
+  y hay una misión «Paso a paso: la fila» (cierra con 4 corredores, 1.º y 2.º = 12).
 - **Pendiente**:
   - Práctica 4 estilo Filtro 3 con más peso en 2, 5, 7 y 8, para ver si ya los saca solo;
   - guardar la respuesta de cada pregunta, para ver en qué temas falla;
@@ -546,6 +549,9 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 - Netlify: no usar comando `ignore` (canceló todos los deploys dos veces).
 - Sospechar del traductor de Chrome ante bugs visuales raros (rompió Letras).
 - three.js: solo geometría procedural + lazy import, nunca .glb ni texturas externas.
+- Temas oscuros: `themes.css` pinta todo `p`/`span` de gris claro. Una caja que se queda
+  clara (lectura `mini-story`, instrucciones de misión) necesita su color con más
+  especificidad (`.ms-container .ms-text`). Se ve con `QA_TEMA=guerreras` en `ver-mision.mjs`.
 - Subir contenido o reglas desde el repo: skill `publicar-contenido` (ensayo primero).
 - Antes de decir «listo»: skill `cerrar-funcion` (2026-11-28).
 - Reglas de trabajo para Claude en `CLAUDE.md`; `.claude/settings.json` bloquea

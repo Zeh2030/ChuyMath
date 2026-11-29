@@ -374,3 +374,14 @@
   .ms-text { font-size: 1rem; }
   .ms-options { flex-direction: column; }
 }
+
+/* Las cajas de la lectura son claras en todos los temas, pero los temas oscuros pintan
+   todo p/span de gris claro (themes.css, especificidad 0-1-1) y el texto se borraba.
+   Con .ms-container delante (0-2-0) cada texto conserva su color. */
+.ms-container .ms-text { color: #333; }
+.ms-container .ms-translation { color: #888; }
+.ms-container .ms-question-label { color: #00695c; }
+.ms-container .ms-gap-sentence span { color: #333; }
+.ms-container .ms-gap-sentence .ms-gap { color: #f44336; }
+.ms-container .ms-gap-sentence .ms-gap.filled { color: #2e7d32; }
+.ms-container .ms-summary-text { color: #555; }

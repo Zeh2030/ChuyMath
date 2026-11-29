@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { contarTriangulos } from './contar-triangulos.mjs';
 import {
   triangulo, rectangulo, figuraL, casita, tresCuadrados, gusano, paquetes, figuraSegmentos,
-  tabla, dataUri, cuadriculaRect, trianguloEnRectangulo, arbol,
+  tabla, dataUri, cuadriculaRect, trianguloEnRectangulo, arbol, filasPosibles,
 } from './dibujos.mjs';
 
 const salida = process.argv[2] || fileURLToPath(new URL('../aventuras', import.meta.url));
@@ -115,6 +115,7 @@ assert(listar(...Array(3).fill(['r', 'v'])).length === 8, 'bandera');
 const dosCifras = listar([2, 4, 6], [2, 4, 6]).filter(([a, b]) => a !== b).length; assert(dosCifras === 6, 'cifras');
 assert(listar(['a', 's'], [1, 2, 3, 4, 5, 6]).length === 12, 'moneda y dado');
 assert(listar(...Array(3).fill(['A', 'B', 'C'])).filter(f => new Set(f).size === 3).length === 6, 'fila de 3');
+const podio = listar([1, 2, 3, 4], [1, 2, 3, 4]).filter(([a, b]) => a !== b).length; assert(podio === 12, 'podio');
 
 const EO2 = aventura(2, 'combinaciones', 'intermedio', 'Entrenamiento: combinaciones',
   'Contar todas las formas sin que se escape ninguna: listas ordenadas, árboles y la multiplicación.', [
@@ -128,7 +129,12 @@ const EO2 = aventura(2, 'combinaciones', 'intermedio', 'Entrenamiento: combinaci
         imagenes: [{ url: dataUri(gusano(['g', 'w'])) }],
         // El dibujo es el de 2 círculos: la pregunta dice que es OTRO gusano (revisión a ciegas)
         preguntas: [hueco('Si al gusano del dibujo le agregas un círculo más (3 en total), hay ___ formas.', ['8', '6', '9', '3'], 0)] },
-      { texto: 'Cuidado: si algo NO se puede repetir, las opciones van bajando. Para formar en fila a 3 amigos, el primer lugar tiene 3 opciones, el segundo 2 y el último 1: 3 × 2 × 1 = 6.', emoji: '👫',
+      // Antes era un solo párrafo sin ejemplo y no se entendía (2026-11-28): ahora con nombres y la lista.
+      { texto: 'Ahora algo distinto: Ana, Beto y Caro se van a formar en fila. Si Ana va primero, ¿quién va en el 2.º lugar? Solo puede ser Beto o Caro, porque Ana ya está formada y no puede estar en dos lugares. El 3.er lugar es para el que sobra.',
+        imagenes: [{ url: dataUri(filasPosibles(['Ana', 'Beto', 'Caro'], 'Ana')) }],
+        preguntas: [hueco('Si Ana va primero, hay ___ formas de acomodar a los otros dos.', ['2', '3', '1', '6'], 0)] },
+      { texto: 'Lo mismo pasa si Beto va primero (2 filas) o si Caro va primero (2 filas): 2 + 2 + 2 = 6 filas. La cuenta rápida es 3 × 2 × 1 = 6: el 1.er lugar tiene 3 opciones, el 2.º ya solo 2 y el 3.º solo 1. Cuando algo NO se puede repetir, las opciones van bajando.',
+        imagenes: [{ url: dataUri(filasPosibles(['Ana', 'Beto', 'Caro'])) }],
         preguntas: [vf('Para acomodar a 3 amigos en fila hay 9 formas.', false, 'Son 6: 3 × 2 × 1. No son 3 × 3, porque una persona no puede estar en dos lugares a la vez.')] },
     ]),
     ops('eo2-gusano', 'Paso a paso: el gusano', 'Cada círculo se pinta de gris o de blanco. Ve agregando círculos.', [
@@ -150,6 +156,19 @@ const EO2 = aventura(2, 'combinaciones', 'intermedio', 'Entrenamiento: combinaci
         { imagen: arbol(['Playera 1', 'Playera 2', 'Playera 3'], ['pantalón A', 'pantalón B']) }),
       paso('Le regalan otro pantalón y ahora tiene 3. ¿Cuántas combinaciones hay ahora?', 9,
         '¡Excelente! 3 × 3 = 9.', 'Ahora cada playera tiene 3 ramas.'),
+    ]),
+    ops('eo2-fila', 'Paso a paso: la fila', 'Ana, Beto y Caro se van a formar. Nadie puede estar en dos lugares.', [
+      paso('¿Cuántos niños pueden ir en el 1.er lugar?', 3,
+        '¡Eso! Cualquiera de los tres puede ir primero.', 'Todavía no se ha formado nadie. ¿Quiénes pueden ir adelante?'),
+      paso('Ana ya se formó primero. ¿Cuántos niños pueden ir en el 2.º lugar?', 2,
+        '¡Bien! Beto o Caro: Ana ya tiene lugar.', 'Ana ya está formada. ¿Quiénes quedan?'),
+      paso('Ana y Beto ya están formados. ¿Cuántos niños pueden ir en el 3.er lugar?', 1,
+        '¡Exacto! Solo Caro, la que sobra.', '¿Quién falta por formarse?'),
+      paso('¿De cuántas formas se pueden formar los tres? Mira la lista.', 6,
+        '¡Muy bien! 3 × 2 × 1 = 6: dos filas empiezan con Ana, dos con Beto y dos con Caro.', 'Cuenta las filas del dibujo, o multiplica las opciones de cada lugar.',
+        { imagen: filasPosibles(['Ana', 'Beto', 'Caro']) }),
+      paso('En una carrera corren 4 niños. ¿De cuántas formas pueden quedar el 1.er y el 2.º lugar?', podio,
+        '¡Excelente! 4 pueden ganar y para el 2.º quedan 3: 4 × 3 = 12.', 'Primero: ¿cuántos pueden ganar? Luego: el ganador ya no puede quedar segundo, ¿cuántos quedan?'),
     ]),
     { id: 'eo2-sumar-o-multiplicar', tipo: 'opcion-multiple', titulo: '¿Sumar o multiplicar?',
       instruccion: 'Piensa antes de contestar.',

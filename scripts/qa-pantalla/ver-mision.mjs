@@ -7,6 +7,7 @@
  *
  * `mini-story` y `true-or-false` se avanzan paso a paso con una captura cada uno;
  * de los demás tipos se captura la primera pantalla. `QA_CELULAR=1` para 390×844.
+ * `QA_TEMA=guerreras` (o espacial, pizarron…) pinta con ese tema: los oscuros aclaran el texto.
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -28,6 +29,7 @@ if (!misiones.length || (ids.length && misiones.length !== ids.length)) {
 
 await exigirServidor()
 const celular = !!process.env.QA_CELULAR
+const tema = process.env.QA_TEMA || ''
 const browser = await playwright().chromium.launch({ channel: 'chrome', headless: true })
 const m = marcador()
 
@@ -41,7 +43,7 @@ try {
     page.on('response', r => { if (r.request().resourceType() === 'image' && r.status() >= 400) errores.push(`imagen ${r.status()} ${r.url()}`) })
     await page.goto(`${BASE}/login`, { waitUntil: 'load' })
 
-    await page.evaluate(async ({ mision, materia }) => {
+    await page.evaluate(async ({ mision, materia, tema }) => {
       // Las mismas URLs (con ?v=hash) que usa la app: otra copia de React rompe los hooks.
       const fuente = async ruta => (await fetch(ruta)).text()
       const main = await fuente('/src/main.jsx')
@@ -54,12 +56,15 @@ try {
       const { AuthProvider } = await import('/src/hooks/useAuth.jsx')
       await import('/src/styles/themes.css')
       const { default: MisionRenderer } = await import('/src/components/aventura/MisionRenderer.jsx')
-      document.body.innerHTML = '<div id="qa-root" style="max-width:900px;margin:0 auto;padding:16px;background:#fff"></div>'
+      // Como PageWrapper: el tema va en un div que envuelve la pantalla
+      document.body.innerHTML = tema
+        ? `<div data-theme="${tema}" style="background:#2a1745;min-height:100vh"><div id="qa-root" style="max-width:900px;margin:0 auto;padding:16px"></div></div>`
+        : '<div id="qa-root" style="max-width:900px;margin:0 auto;padding:16px;background:#fff"></div>'
       const h = React.createElement
       createRoot(document.getElementById('qa-root')).render(
         h(BrowserRouter, null, h(AuthProvider, null, h(MisionRenderer, { mision, materia, onCompletar: () => {} })))
       )
-    }, { mision, materia: doc.materia })
+    }, { mision, materia: doc.materia, tema })
 
     const foto = async (sufijo = '') => {
       await page.waitForFunction(() => {

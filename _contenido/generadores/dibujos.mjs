@@ -138,3 +138,25 @@ export const arbol = (primero, segundo) => {
   });
   return svg(300, alto, s, 300);
 };
+
+// Todas las filas posibles con `nombres` (sin repetir), agrupadas por quién va primero.
+// Con `soloPrimero` dibuja solo las filas que empiezan con ese nombre.
+export const filasPosibles = (nombres, soloPrimero = null) => {
+  const perm = (xs) => xs.length <= 1 ? [xs] : xs.flatMap((x, i) => perm([...xs.slice(0, i), ...xs.slice(i + 1)]).map(r => [x, ...r]));
+  const filas = perm(nombres).filter(f => !soloPrimero || f[0] === soloPrimero);
+  const fila = 30, anchoCaja = 62, x0 = 70, encabezado = 26;
+  let s = ['1.º', '2.º', '3.º'].slice(0, nombres.length)
+    .map((t, j) => `<text x='${x0 + j * (anchoCaja + 8) + anchoCaja / 2}' y='18' font-size='13' text-anchor='middle' font-weight='bold'>${t}</text>`).join('');
+  filas.forEach((f, i) => {
+    const y = encabezado + i * fila + Math.floor(i / (filas.length / (soloPrimero ? 1 : nombres.length))) * 10;
+    s += `<text x='10' y='${y + 19}' font-size='13'>Fila ${i + 1}</text>`;
+    f.forEach((n, j) => {
+      const x = x0 + j * (anchoCaja + 8);
+      s += `<rect x='${x}' y='${y}' width='${anchoCaja}' height='${fila - 6}' rx='6' fill='${j === 0 ? '#fff3c4' : '#ffffff'}' stroke='#333' stroke-width='1.5'/>` +
+           `<text x='${x + anchoCaja / 2}' y='${y + 17}' font-size='14' text-anchor='middle'>${n}</text>`;
+    });
+  });
+  const w = x0 + nombres.length * (anchoCaja + 8) + 10;
+  const h = encabezado + filas.length * fila + (soloPrimero ? 0 : (nombres.length - 1) * 10) + 6;
+  return svg(w, h, s, Math.min(w, 300));
+};
