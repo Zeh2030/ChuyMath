@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { contarTriangulos } from './contar-triangulos.mjs';
 import {
   triangulo, rectangulo, figuraL, casita, tresCuadrados, gusano, paquetes, figuraSegmentos,
-  tabla, dataUri, cuadriculaRect, trianguloEnRectangulo, arbol, filasPosibles,
+  tabla, dataUri, cuadriculaRect, trianguloEnRectangulo, arbol, filasPosibles, saludos,
 } from './dibujos.mjs';
 
 const salida = process.argv[2] || fileURLToPath(new URL('../aventuras', import.meta.url));
@@ -115,6 +115,9 @@ assert(listar(...Array(3).fill(['r', 'v'])).length === 8, 'bandera');
 const dosCifras = listar([2, 4, 6], [2, 4, 6]).filter(([a, b]) => a !== b).length; assert(dosCifras === 6, 'cifras');
 assert(listar(['a', 's'], [1, 2, 3, 4, 5, 6]).length === 12, 'moneda y dado');
 assert(listar(...Array(3).fill(['A', 'B', 'C'])).filter(f => new Set(f).size === 3).length === 6, 'fila de 3');
+const pares = (n) => { let k = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) k++; return k; };
+assert(pares(4) === 6 && pares(5) === 10 && 4 * 3 === 12 && 4 + 3 === 7, 'saludos y dulces');
+const NIÑOS = ['Ana', 'Beto', 'Caro', 'Dani'];
 const podio = listar([1, 2, 3, 4], [1, 2, 3, 4]).filter(([a, b]) => a !== b).length; assert(podio === 12, 'podio');
 
 const EO2 = aventura(2, 'combinaciones', 'intermedio', 'Entrenamiento: combinaciones',
@@ -144,7 +147,7 @@ const EO2 = aventura(2, 'combinaciones', 'intermedio', 'Entrenamiento: combinaci
         '¡Bien! gris-gris, gris-blanco, blanco-gris, blanco-blanco: 2 × 2 = 4.', 'Haz la lista: el primero gris con las 2 opciones del segundo, y luego el primero blanco con las 2 opciones.', { imagen: gusano(['g', 'w']) }),
       paso('¿Y con 3 círculos?', 8,
         '¡Exacto! 4 × 2 = 8. Cada círculo nuevo duplica.', 'Por cada forma de pintar los primeros 2 círculos, el tercero puede ser gris o blanco.', { imagen: gusano(['g', 'w', 'g']) }),
-      paso('¿Y con 4 círculos, como el gusano del examen?', 16,
+      paso('¿Y con 4 círculos, como el gusano del Filtro 3?', 16,
         '¡Muy bien! 8 × 2 = 16, o sea 2 × 2 × 2 × 2.', 'Duplica lo que salió con 3 círculos.', { imagen: gusano(['g', 'g', 'w', 'w']) }),
     ]),
     ops('eo2-arbol', 'Paso a paso: el árbol de la ropa', 'Mira el árbol: cada playera se junta con cada pantalón.', [
@@ -176,6 +179,26 @@ const EO2 = aventura(2, 'combinaciones', 'intermedio', 'Entrenamiento: combinaci
       opciones: ['4 + 2', '4 × 2', '4 − 2', '4 + 4'], respuesta: 1,
       explicacion_correcta: '¡Muy bien! Eliges un sabor Y un cono: se multiplica. 4 × 2 = 8 formas.',
       explicacion_incorrecta: 'Piensa en el árbol: cada sabor tiene sus ramas, una por cada cono. ¿Se juntan o se repiten?' },
+    // Agregadas el 2026-11-29 para preparar el simulacro de combinaciones: cuándo se SUMA
+    // y cuándo el orden NO importa (saludos, partidos de todos contra todos).
+    ops('eo2-y-o', '¿«Y» u «O»?', 'Si eliges una cosa Y otra, se multiplica. Si eliges solo UNA, de un grupo O del otro, se suma.', [
+      paso('En la tiendita puedes llevarte UN solo dulce: hay 4 paletas distintas y 3 chicles distintos. ¿De cuántas formas puedes elegir tu dulce?', 7,
+        '¡Muy bien! Te llevas una paleta O un chicle: 4 + 3 = 7.', 'Solo te llevas un dulce, no una paleta Y un chicle. ¿Juntas los dos grupos o multiplicas?'),
+      paso('Ahora sí puedes llevarte una paleta Y un chicle. ¿De cuántas formas puedes elegir?', 12,
+        '¡Eso! Una cosa Y otra: 4 × 3 = 12.', 'Por cada paleta, ¿cuántos chicles puedes escoger? Piensa en el árbol.'),
+    ]),
+    ops('eo2-saludos', 'Paso a paso: los saludos', 'Aquí el orden NO importa: que Ana salude a Beto es el mismo saludo que Beto salude a Ana.', [
+      paso('Ana, Beto, Caro y Dani se saludan de mano, cada pareja una sola vez. ¿Con cuántos niños se saluda Ana?', 3,
+        '¡Eso! Con Beto, Caro y Dani.', 'Ana se saluda con todos menos con ella misma.', { imagen: saludos(NIÑOS) }),
+      paso('Las líneas son los saludos de Ana. ¿Cuántos saludos NUEVOS da Beto?', 2,
+        '¡Bien! Con Caro y Dani; con Ana ya se había saludado.', 'Beto ya saludó a Ana. ¿A quiénes le falta?', { imagen: saludos(NIÑOS, [[0, 1], [0, 2], [0, 3]]) }),
+      paso('¿Cuántos saludos nuevos da Caro?', 1,
+        '¡Exacto! Solo le falta Dani.', '¿A quién no ha saludado todavía Caro?', { imagen: saludos(NIÑOS, [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3]]) }),
+      paso('¿Cuántos saludos hubo en total?', pares(4),
+        '¡Muy bien! 3 + 2 + 1 = 6. No son 4 × 3 = 12: así cada saludo se contaría dos veces.', 'Suma los saludos nuevos de cada niño, o cuenta las líneas.', { imagen: saludos(NIÑOS, 'todas') }),
+      paso('Si fueran 5 niños, ¿cuántos saludos habría?', pares(5),
+        '¡Excelente! 4 + 3 + 2 + 1 = 10.', 'El primero saluda a todos los demás, el siguiente a uno menos, y así hasta el último.'),
+    ]),
     ops('eo2-solo', '¡Ahora tú solo!', 'Haz una lista o un árbol si lo necesitas.', [
       paso('En la fonda hay 3 tipos de torta y 4 aguas diferentes. ¿De cuántas formas puedes elegir una torta y un agua?', 12,
         '¡Excelente! 3 × 4 = 12.', '¿Eliges una cosa Y otra? Piensa en el árbol.'),

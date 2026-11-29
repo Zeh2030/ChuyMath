@@ -43,12 +43,12 @@ export const tresCuadrados = () => svg(260, 110,
   `<text x='55' y='104' font-size='14' text-anchor='middle'>4 cm</text>`, 260);
 
 // Gusano: cabeza + 1 a 4 círculos pegados a ella ('g' gris, 'w' blanco)
-export const gusano = (colores) => svg(300, 130,
+export const gusano = (colores) => svg(Math.max(300, 95 + (colores.length - 1) * 50 + 35), 130,
   colores.map((c, i) => `<circle cx='${95 + (colores.length - 1 - i) * 50}' cy='70' r='24' fill='${c === 'g' ? '#9e9e9e' : '#ffffff'}' stroke='#333' stroke-width='2.5'/>`).join('') +
   `<circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/>` +
   `<circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/>` +
   `<path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/>` +
-  `<line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/>`, 300);
+  `<line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/>`, Math.min(300 + Math.max(0, colores.length - 4) * 50, 360));
 
 // Cuadrícula 3×3 de sumas: dados = matriz con número o null; el centro va en azul.
 export const cuadricula = (dados, sumasFila, sumasCol) => {
@@ -159,4 +159,34 @@ export const filasPosibles = (nombres, soloPrimero = null) => {
   const w = x0 + nombres.length * (anchoCaja + 8) + 10;
   const h = encabezado + filas.length * fila + (soloPrimero ? 0 : (nombres.length - 1) * 10) + 6;
   return svg(w, h, s, Math.min(w, 300));
+};
+
+// Niños (o equipos) en círculo; `lineas` = pares [i, j] que ya se saludaron. 'todas' = todos los pares.
+export const saludos = (nombres, lineas = []) => {
+  const n = nombres.length, cx = 150, cy = 115, r = 82;
+  const p = nombres.map((_, i) => [cx + r * Math.sin((2 * Math.PI * i) / n), cy - r * Math.cos((2 * Math.PI * i) / n)]);
+  const pares = lineas === 'todas' ? nombres.flatMap((_, i) => nombres.map((_, j) => [i, j]).filter(([a, b]) => a < b)) : lineas;
+  let s = pares.map(([a, b]) => `<line x1='${p[a][0].toFixed(1)}' y1='${p[a][1].toFixed(1)}' x2='${p[b][0].toFixed(1)}' y2='${p[b][1].toFixed(1)}' stroke='#d0453a' stroke-width='2.5'/>`).join('');
+  p.forEach(([x, y], i) => {
+    s += `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/>` +
+         `<text x='${x.toFixed(1)}' y='${(y + 5).toFixed(1)}' font-size='13' text-anchor='middle'>${nombres[i]}</text>`;
+  });
+  return svg(300, 230, s, 280);
+};
+
+// Mapa de caminos: A → B con `n1` caminos y B → C con `n2` caminos.
+export const caminos = (a, b, c, n1, n2) => {
+  const Y = 105;
+  const curva = (x1, x2, k, n) => {
+    const dy = (k - (n - 1) / 2) * 110;
+    return `<path d='M${x1} ${Y} Q${(x1 + x2) / 2} ${Y + dy} ${x2} ${Y}' fill='none' stroke='#555' stroke-width='3'/>`;
+  };
+  let s = '';
+  for (let k = 0; k < n1; k++) s += curva(45, 205, k, n1);
+  for (let k = 0; k < n2; k++) s += curva(205, 365, k, n2);
+  [[45, a], [205, b], [365, c]].forEach(([x, t]) => {
+    s += `<circle cx='${x}' cy='${Y}' r='32' fill='#e3f2fd' stroke='#333' stroke-width='2'/>` +
+         `<text x='${x}' y='${Y + 5}' font-size='13' text-anchor='middle' font-weight='bold'>${t}</text>`;
+  });
+  return svg(410, 210, s, 380);
 };

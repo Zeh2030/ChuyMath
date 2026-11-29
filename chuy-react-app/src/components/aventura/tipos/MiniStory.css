@@ -385,3 +385,6 @@
 .ms-container .ms-gap-sentence .ms-gap { color: #f44336; }
 .ms-container .ms-gap-sentence .ms-gap.filled { color: #2e7d32; }
 .ms-container .ms-summary-text { color: #555; }
+
+/* Este titulo va fuera de la caja clara, sobre el panel oscuro */
+:is([data-theme="espacial"], [data-theme="guerreras"], [data-theme="pizarron"]) .ms-complete h3 { color: #fff; }

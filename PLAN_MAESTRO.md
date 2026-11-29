@@ -15,7 +15,7 @@ MateriaToggle (`src/components/layout/MateriaToggle.jsx`):
 
 | Materia | Colección Firebase | Contenido en disco | Estado |
 |---------|-------------------|--------------------|--------|
-| Matemáticas 🔢 | aventuras + simulacros + expediciones | `_contenido/` (79 JSONs, 26 simulacros) | ✅ |
+| Matemáticas 🔢 | aventuras + simulacros + expediciones | `_contenido/` (84 JSONs, 27 simulacros) | ✅ |
 | English 🇬🇧 | ingles | `_content/` (118 JSONs, A0 completo + A1-12) | ✅ |
 | Piano 🎹 | piano | `_piano/` (44 JSONs) | ✅ |
 | Ciencias 🔬 | ciencias | `_ciencias/` (59 JSONs: C0 y C1 completos + 27 de astronomía) | ✅ |
@@ -183,6 +183,10 @@ múltiple no lo entrenaba. Se hizo:
   El 2026-11-28 el niño no entendió «la fila de 3 amigos» (combinaciones sin repetir):
   la lectura ahora usa nombres y el dibujo de las 6 filas (`filasPosibles` en `dibujos.mjs`),
   y hay una misión «Paso a paso: la fila» (cierra con 4 corredores, 1.º y 2.º = 12).
+  El 2026-11-29 se agregaron «¿Y u O?» (cuándo se suma) y «Los saludos» (el orden no importa).
+- **Simulacro por tema**: `simulador-combinaciones-1` (12 problemas, 60 min, +4; 2026-11-29),
+  del generador `simulacro-combinaciones.mjs`, con las claves listando todas las formas. Es para
+  después de la aventura 2. Publicado y probado; revisión a ciegas 41 de 41 junto con ella.
 - **Pendiente**:
   - Práctica 4 estilo Filtro 3 con más peso en 2, 5, 7 y 8, para ver si ya los saca solo;
   - guardar la respuesta de cada pregunta, para ver en qué temas falla;
@@ -552,6 +556,9 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 - Temas oscuros: `themes.css` pinta todo `p`/`span` de gris claro. Una caja que se queda
   clara (lectura `mini-story`, instrucciones de misión) necesita su color con más
   especificidad (`.ms-container .ms-text`). Se ve con `QA_TEMA=guerreras` en `ver-mision.mjs`.
+  `ver-mision` no pinta el resumen ni los botones: medirlos en la app (2026-11-29: Volver y
+  Dashboard iban gris sobre gris en todos los temas por el `.boton-secundario` de Dashboard.css).
+  Quedan bajos «¡Terminé mi Dibujo!» (blanco sobre amarillo) y «Misión n de N» en pizarrón.
 - Subir contenido o reglas desde el repo: skill `publicar-contenido` (ensayo primero).
 - Antes de decir «listo»: skill `cerrar-funcion` (2026-11-28).
 - Reglas de trabajo para Claude en `CLAUDE.md`; `.claude/settings.json` bloquea

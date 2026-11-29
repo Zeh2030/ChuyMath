@@ -137,7 +137,7 @@
           "explicacion_incorrecta": "Por cada forma de pintar los primeros 2 círculos, el tercero puede ser gris o blanco."
         },
         {
-          "pregunta": "¿Y con 4 círculos, como el gusano del examen?",
+          "pregunta": "¿Y con 4 círculos, como el gusano del Filtro 3?",
           "imagen": "<svg viewBox='0 0 300 130' width='300' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='245' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='195' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='145' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='95' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/><path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/><line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/></svg>",
           "respuesta": "16",
           "explicacion_correcta": "¡Muy bien! 8 × 2 = 16, o sea 2 × 2 × 2 × 2.",
@@ -227,6 +227,68 @@
       "respuesta": 1,
       "explicacion_correcta": "¡Muy bien! Eliges un sabor Y un cono: se multiplica. 4 × 2 = 8 formas.",
       "explicacion_incorrecta": "Piensa en el árbol: cada sabor tiene sus ramas, una por cada cono. ¿Se juntan o se repiten?"
+    },
+    {
+      "id": "eo2-y-o",
+      "tipo": "operaciones",
+      "titulo": "¿«Y» u «O»?",
+      "instruccion": "Si eliges una cosa Y otra, se multiplica. Si eliges solo UNA, de un grupo O del otro, se suma.",
+      "ejercicios": [
+        {
+          "pregunta": "En la tiendita puedes llevarte UN solo dulce: hay 4 paletas distintas y 3 chicles distintos. ¿De cuántas formas puedes elegir tu dulce?",
+          "respuesta": "7",
+          "explicacion_correcta": "¡Muy bien! Te llevas una paleta O un chicle: 4 + 3 = 7.",
+          "explicacion_incorrecta": "Solo te llevas un dulce, no una paleta Y un chicle. ¿Juntas los dos grupos o multiplicas?"
+        },
+        {
+          "pregunta": "Ahora sí puedes llevarte una paleta Y un chicle. ¿De cuántas formas puedes elegir?",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Eso! Una cosa Y otra: 4 × 3 = 12.",
+          "explicacion_incorrecta": "Por cada paleta, ¿cuántos chicles puedes escoger? Piensa en el árbol."
+        }
+      ]
+    },
+    {
+      "id": "eo2-saludos",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: los saludos",
+      "instruccion": "Aquí el orden NO importa: que Ana salude a Beto es el mismo saludo que Beto salude a Ana.",
+      "ejercicios": [
+        {
+          "pregunta": "Ana, Beto, Caro y Dani se saludan de mano, cada pareja una sola vez. ¿Con cuántos niños se saluda Ana?",
+          "imagen": "<svg viewBox='0 0 300 230' width='280' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='150.0' cy='33.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='38.0' font-size='13' text-anchor='middle'>Ana</text><circle cx='232.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='232.0' y='120.0' font-size='13' text-anchor='middle'>Beto</text><circle cx='150.0' cy='197.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='202.0' font-size='13' text-anchor='middle'>Caro</text><circle cx='68.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='68.0' y='120.0' font-size='13' text-anchor='middle'>Dani</text></svg>",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Eso! Con Beto, Caro y Dani.",
+          "explicacion_incorrecta": "Ana se saluda con todos menos con ella misma."
+        },
+        {
+          "pregunta": "Las líneas son los saludos de Ana. ¿Cuántos saludos NUEVOS da Beto?",
+          "imagen": "<svg viewBox='0 0 300 230' width='280' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='150.0' y1='33.0' x2='232.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><line x1='150.0' y1='33.0' x2='150.0' y2='197.0' stroke='#d0453a' stroke-width='2.5'/><line x1='150.0' y1='33.0' x2='68.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><circle cx='150.0' cy='33.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='38.0' font-size='13' text-anchor='middle'>Ana</text><circle cx='232.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='232.0' y='120.0' font-size='13' text-anchor='middle'>Beto</text><circle cx='150.0' cy='197.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='202.0' font-size='13' text-anchor='middle'>Caro</text><circle cx='68.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='68.0' y='120.0' font-size='13' text-anchor='middle'>Dani</text></svg>",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Bien! Con Caro y Dani; con Ana ya se había saludado.",
+          "explicacion_incorrecta": "Beto ya saludó a Ana. ¿A quiénes le falta?"
+        },
+        {
+          "pregunta": "¿Cuántos saludos nuevos da Caro?",
+          "imagen": "<svg viewBox='0 0 300 230' width='280' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='150.0' y1='33.0' x2='232.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><line x1='150.0' y1='33.0' x2='150.0' y2='197.0' stroke='#d0453a' stroke-width='2.5'/><line x1='150.0' y1='33.0' x2='68.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><line x1='232.0' y1='115.0' x2='150.0' y2='197.0' stroke='#d0453a' stroke-width='2.5'/><line x1='232.0' y1='115.0' x2='68.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><circle cx='150.0' cy='33.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='38.0' font-size='13' text-anchor='middle'>Ana</text><circle cx='232.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='232.0' y='120.0' font-size='13' text-anchor='middle'>Beto</text><circle cx='150.0' cy='197.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='202.0' font-size='13' text-anchor='middle'>Caro</text><circle cx='68.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='68.0' y='120.0' font-size='13' text-anchor='middle'>Dani</text></svg>",
+          "respuesta": "1",
+          "explicacion_correcta": "¡Exacto! Solo le falta Dani.",
+          "explicacion_incorrecta": "¿A quién no ha saludado todavía Caro?"
+        },
+        {
+          "pregunta": "¿Cuántos saludos hubo en total?",
+          "imagen": "<svg viewBox='0 0 300 230' width='280' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><line x1='150.0' y1='33.0' x2='232.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><line x1='150.0' y1='33.0' x2='150.0' y2='197.0' stroke='#d0453a' stroke-width='2.5'/><line x1='150.0' y1='33.0' x2='68.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><line x1='232.0' y1='115.0' x2='150.0' y2='197.0' stroke='#d0453a' stroke-width='2.5'/><line x1='232.0' y1='115.0' x2='68.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><line x1='150.0' y1='197.0' x2='68.0' y2='115.0' stroke='#d0453a' stroke-width='2.5'/><circle cx='150.0' cy='33.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='38.0' font-size='13' text-anchor='middle'>Ana</text><circle cx='232.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='232.0' y='120.0' font-size='13' text-anchor='middle'>Beto</text><circle cx='150.0' cy='197.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='202.0' font-size='13' text-anchor='middle'>Caro</text><circle cx='68.0' cy='115.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='68.0' y='120.0' font-size='13' text-anchor='middle'>Dani</text></svg>",
+          "respuesta": "6",
+          "explicacion_correcta": "¡Muy bien! 3 + 2 + 1 = 6. No son 4 × 3 = 12: así cada saludo se contaría dos veces.",
+          "explicacion_incorrecta": "Suma los saludos nuevos de cada niño, o cuenta las líneas."
+        },
+        {
+          "pregunta": "Si fueran 5 niños, ¿cuántos saludos habría?",
+          "respuesta": "10",
+          "explicacion_correcta": "¡Excelente! 4 + 3 + 2 + 1 = 10.",
+          "explicacion_incorrecta": "El primero saluda a todos los demás, el siguiente a uno menos, y así hasta el último."
+        }
+      ]
     },
     {
       "id": "eo2-solo",

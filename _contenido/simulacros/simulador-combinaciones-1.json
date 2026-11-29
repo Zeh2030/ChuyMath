@@ -1,0 +1,109 @@
+{
+  "id": "simulador-combinaciones-1",
+  "titulo": "Simulacro: Combinaciones (3.º)",
+  "descripcion": "12 problemas de contar formas: ropa, caminos, filas, números y partidos. Respuesta numérica, 1 hora. Haz tu árbol o tu lista en el bloc.",
+  "grado": 3,
+  "tiempo_minutos": 60,
+  "puntos_por_acierto": 4,
+  "problemas": [
+    {
+      "id": "p1",
+      "tipo": "operaciones",
+      "pregunta": "Luisa tiene 3 blusas y 4 faldas, todas diferentes. ¿De cuántas formas distintas puede vestirse con una blusa y una falda?",
+      "respuesta": "12",
+      "explicacion_correcta": "¡Muy bien! Cada blusa va con cada una de las 4 faldas: 3 × 4 = 12.",
+      "explicacion_incorrecta": "Haz el árbol: de cada blusa salen 4 ramas, una por falda. Son 3 blusas: 4 + 4 + 4 = 12, o sea 3 × 4 = 12."
+    },
+    {
+      "id": "p2",
+      "tipo": "operaciones",
+      "pregunta": "En la fonda hay 2 sopas, 3 guisados y 2 postres. Un menú lleva una sopa, un guisado y un postre. ¿Cuántos menús diferentes se pueden armar?",
+      "respuesta": "12",
+      "explicacion_correcta": "¡Exacto! 2 × 3 × 2 = 12.",
+      "explicacion_incorrecta": "Primero sopa y guisado: 2 × 3 = 6 parejas. Cada pareja puede llevar cualquiera de los 2 postres: 6 × 2 = 12."
+    },
+    {
+      "id": "p3",
+      "tipo": "operaciones",
+      "pregunta": "Cada círculo del cuerpo de este gusano se pinta de gris o de blanco (la cabeza no se pinta). Su cuerpo tiene 5 círculos. ¿De cuántas formas distintas se puede pintar?",
+      "imagen": "<svg viewBox='0 0 330 130' width='350' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='295' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='245' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='195' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='145' cy='70' r='24' fill='#9e9e9e' stroke='#333' stroke-width='2.5'/><circle cx='95' cy='70' r='24' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='42' cy='58' r='22' fill='#ffffff' stroke='#333' stroke-width='2.5'/><circle cx='35' cy='52' r='3'/><circle cx='50' cy='52' r='3'/><path d='M34 66 Q42 72 50 66' fill='none' stroke='#333' stroke-width='2'/><line x1='35' y1='37' x2='28' y2='18' stroke='#333' stroke-width='2'/><line x1='50' y1='37' x2='56' y2='18' stroke='#333' stroke-width='2'/></svg>",
+      "respuesta": "32",
+      "explicacion_correcta": "¡Muy bien! Cada círculo duplica: 2, 4, 8, 16, 32. Es 2 × 2 × 2 × 2 × 2 = 32.",
+      "explicacion_incorrecta": "Con 1 círculo hay 2 formas; cada círculo nuevo DUPLICA las formas: 2, 4, 8, 16 y 32."
+    },
+    {
+      "id": "p4",
+      "tipo": "operaciones",
+      "pregunta": "De la casa a la escuela hay 3 caminos y de la escuela al parque hay 2 caminos, como en el dibujo. ¿De cuántas formas puede Toño ir de su casa al parque pasando por la escuela?",
+      "imagen": "<svg viewBox='0 0 410 210' width='380' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><path d='M45 105 Q125 -5 205 105' fill='none' stroke='#555' stroke-width='3'/><path d='M45 105 Q125 105 205 105' fill='none' stroke='#555' stroke-width='3'/><path d='M45 105 Q125 215 205 105' fill='none' stroke='#555' stroke-width='3'/><path d='M205 105 Q285 50 365 105' fill='none' stroke='#555' stroke-width='3'/><path d='M205 105 Q285 160 365 105' fill='none' stroke='#555' stroke-width='3'/><circle cx='45' cy='105' r='32' fill='#e3f2fd' stroke='#333' stroke-width='2'/><text x='45' y='110' font-size='13' text-anchor='middle' font-weight='bold'>Casa</text><circle cx='205' cy='105' r='32' fill='#e3f2fd' stroke='#333' stroke-width='2'/><text x='205' y='110' font-size='13' text-anchor='middle' font-weight='bold'>Escuela</text><circle cx='365' cy='105' r='32' fill='#e3f2fd' stroke='#333' stroke-width='2'/><text x='365' y='110' font-size='13' text-anchor='middle' font-weight='bold'>Parque</text></svg>",
+      "respuesta": "6",
+      "explicacion_correcta": "¡Eso! Por cada camino a la escuela puede seguir por cualquiera de los 2 al parque: 3 × 2 = 6.",
+      "explicacion_incorrecta": "Elige un camino de la casa a la escuela Y luego uno de la escuela al parque: se multiplica, 3 × 2 = 6."
+    },
+    {
+      "id": "p5",
+      "tipo": "operaciones",
+      "pregunta": "Ema puede invitar al cine a UNA sola persona: a uno de sus 4 primos o a una de sus 5 amigas. ¿De cuántas formas puede elegir a quién invitar?",
+      "respuesta": "9",
+      "explicacion_correcta": "¡Muy bien! Invita a un primo O a una amiga, no a los dos: 4 + 5 = 9.",
+      "explicacion_incorrecta": "Cuidado: solo invita a UNA persona. No es un primo Y una amiga (eso sería multiplicar), es uno O la otra: se suma, 4 + 5 = 9."
+    },
+    {
+      "id": "p6",
+      "tipo": "operaciones",
+      "pregunta": "Pedro, Rosa y Sergio se van a tomar una foto parados en fila. ¿De cuántas formas distintas pueden acomodarse?",
+      "respuesta": "6",
+      "explicacion_correcta": "¡Exacto! 3 opciones para el primer lugar, 2 para el segundo y 1 para el último: 3 × 2 × 1 = 6.",
+      "explicacion_incorrecta": "Haz la lista: si Pedro va primero hay 2 filas (Rosa-Sergio o Sergio-Rosa). Lo mismo si va Rosa o Sergio: 2 + 2 + 2 = 6."
+    },
+    {
+      "id": "p7",
+      "tipo": "operaciones",
+      "pregunta": "Ahora llega Tere y se forman los cuatro en fila para la foto. ¿De cuántas formas distintas pueden acomodarse?",
+      "respuesta": "24",
+      "explicacion_correcta": "¡Excelente! 4 × 3 × 2 × 1 = 24.",
+      "explicacion_incorrecta": "El primer lugar tiene 4 opciones; después quedan 3 niños y ya sabemos que 3 niños se acomodan de 6 formas: 4 × 6 = 24."
+    },
+    {
+      "id": "p8",
+      "tipo": "operaciones",
+      "pregunta": "En una carrera corren 5 niñas. ¿De cuántas formas distintas pueden quedar el primero y el segundo lugar?",
+      "respuesta": "20",
+      "explicacion_correcta": "¡Muy bien! 5 pueden ganar y, para el segundo lugar, quedan 4: 5 × 4 = 20.",
+      "explicacion_incorrecta": "La que gana ya no puede quedar segunda. Primer lugar: 5 opciones; segundo lugar: 4. Se multiplica: 5 × 4 = 20."
+    },
+    {
+      "id": "p9",
+      "tipo": "operaciones",
+      "pregunta": "¿Cuántos números de dos cifras puedes formar con los dígitos 1, 3, 5 y 7, si en un mismo número NO se puede repetir un dígito? (Por ejemplo, 35 sí vale, 55 no.)",
+      "respuesta": "12",
+      "explicacion_correcta": "¡Eso! 4 opciones para las decenas y 3 para las unidades: 4 × 3 = 12.",
+      "explicacion_incorrecta": "Lista los que empiezan con 1: 13, 15, 17 (son 3). Igual con 3, con 5 y con 7: 4 × 3 = 12."
+    },
+    {
+      "id": "p10",
+      "tipo": "operaciones",
+      "pregunta": "Con los mismos dígitos 1, 3, 5 y 7, ¿cuántos números de dos cifras puedes formar si ahora SÍ se pueden repetir? (Ahora 55 también vale.)",
+      "respuesta": "16",
+      "explicacion_correcta": "¡Muy bien! 4 × 4 = 16: a los 12 de antes se suman 11, 33, 55 y 77.",
+      "explicacion_incorrecta": "Ahora las unidades también tienen 4 opciones: 4 × 4 = 16. Son los 12 sin repetir más 11, 33, 55 y 77."
+    },
+    {
+      "id": "p11",
+      "tipo": "operaciones",
+      "pregunta": "Con los dígitos 2, 5 y 8, usando cada uno una sola vez, se forman números de tres cifras. ¿Cuántos de esos números son mayores que 500?",
+      "respuesta": "4",
+      "explicacion_correcta": "¡Excelente! Tienen que empezar con 5 o con 8: 528, 582, 825 y 852. Son 4.",
+      "explicacion_incorrecta": "Para ser mayor que 500 debe empezar con 5 o con 8. Con 5: 528 y 582. Con 8: 825 y 852. Son 4 (los que empiezan con 2 son menores que 500)."
+    },
+    {
+      "id": "p12",
+      "tipo": "operaciones",
+      "pregunta": "En un torneo hay 5 equipos y cada equipo juega una sola vez contra cada uno de los otros. ¿Cuántos partidos se juegan en total?",
+      "imagen": "<svg viewBox='0 0 300 230' width='280' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='150.0' cy='33.0' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='150.0' y='38.0' font-size='13' text-anchor='middle'>A</text><circle cx='228.0' cy='89.7' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='228.0' y='94.7' font-size='13' text-anchor='middle'>B</text><circle cx='198.2' cy='181.3' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='198.2' y='186.3' font-size='13' text-anchor='middle'>C</text><circle cx='101.8' cy='181.3' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='101.8' y='186.3' font-size='13' text-anchor='middle'>D</text><circle cx='72.0' cy='89.7' r='20' fill='#fff3c4' stroke='#333' stroke-width='2'/><text x='72.0' y='94.7' font-size='13' text-anchor='middle'>E</text></svg>",
+      "respuesta": "10",
+      "explicacion_correcta": "¡Muy bien! 4 + 3 + 2 + 1 = 10. Como en los saludos: A contra B es el mismo partido que B contra A.",
+      "explicacion_incorrecta": "Como los saludos: el equipo A juega 4 partidos; B, 3 nuevos (ya jugó con A); C, 2; D, 1 y E ya jugó todos. 4 + 3 + 2 + 1 = 10. No son 5 × 4 = 20, porque así cada partido se cuenta dos veces."
+    }
+  ]
+}

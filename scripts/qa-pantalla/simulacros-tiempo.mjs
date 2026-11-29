@@ -9,6 +9,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { abrir, ir, listo, carpeta, marcador, conFirestore, REPO } from './lib.mjs'
+import { formatoDuracion } from '../../chuy-react-app/src/utils/tiempo.js'
 
 const uso = 'simulacros-tiempo.mjs <carpeta-de-capturas> [id-simulacro]'
 const out = carpeta(process.argv[2], uso)
@@ -75,7 +76,7 @@ try {
   m.revisa(new RegExp(`\\b${total - 1} de ${total}\\b`).test(res), `aciertos ${total - 1} de ${total} («$» y espacios cuentan)`)
   const pts = doc.puntos_por_acierto
   m.revisa(res.includes(`${(total - 1) * pts} de ${total * pts} puntos`), `puntos: ${(total - 1) * pts} de ${total * pts}`)
-  m.revisa(/Tiempo usado: \d+ min de 3 h 00 min/.test(res), `tiempo usado: «${res.match(/Tiempo usado:[^🏅]*/)?.[0]?.trim()}»`)
+  m.revisa(/Tiempo usado: [0-9]+ min de /.test(res) && res.includes(`min de ${formatoDuracion(doc.tiempo_minutos * 60)}`), `tiempo usado: «${res.match(/Tiempo usado:[^🏅]*/)?.[0]?.trim()}»`)
   m.revisa(!(await page.locator('.cronometro').count()), 'el cronómetro se quita al calificar')
   const ultima = page.locator('.problema-card').nth(total - 1)
   m.revisa((await ultima.getAttribute('class')).includes('incorrecto'), 'la que se contestó mal sale ❌')
