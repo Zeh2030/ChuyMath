@@ -12,9 +12,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { prepararDocumento, COLECCIONES_CONTENIDO } from '../../chuy-react-app/src/utils/prepararContenido.js'
+import { prepararDocumento, conPublicado, COLECCIONES_CONTENIDO } from '../../chuy-react-app/src/utils/prepararContenido.js'
 
-export { COLECCIONES_CONTENIDO }
+export { COLECCIONES_CONTENIDO, conPublicado }
 export const REPO = path.resolve(fileURLToPath(new URL('../../', import.meta.url)))
 export const PROYECTO = 'chuy-react-app'
 export const CREDENCIAL = process.env.CHUYMATH_CREDENCIAL || 'C:/Proyectos JJCG/chuymath-firebase-admin.json'

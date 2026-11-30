@@ -184,6 +184,14 @@ múltiple no lo entrenaba. Se hizo:
   la lectura ahora usa nombres y el dibujo de las 6 filas (`filasPosibles` en `dibujos.mjs`),
   y hay una misión «Paso a paso: la fila» (cierra con 4 corredores, 1.º y 2.º = 12).
   El 2026-11-29 se agregaron «¿Y u O?» (cuándo se suma) y «Los saludos» (el orden no importa).
+  EO-5 `ordenar-pistas` (2026-11-29, 6 misiones): tira de lugares, contar desde los dos lados,
+  tabla de sí y no, probar casos y pista falsa. Antes de Ordenamiento Lógico 3.
+- **Ordenamiento Lógico 3** (`simulador-ordenamiento-logico-3`, 12 problemas, 60 min, +4;
+  `generadores/simulacro-ordenamiento.mjs`, claves por fuerza bruta). En el 1 y el 2 se
+  revolvieron las opciones: 26 de 40 claves eran la C y la app no las revuelve. Revisión a
+  ciegas de todo: 82 de 82. El juego de la tabla se arregló en temas oscuros y celular, y
+  `jugar.mjs` ya lo juega. Subido y jugado el 2026-11-29. Las tablas del enunciado ya se
+  imprimen con líneas (`ImprimirSimulacro.css`).
 - **Simulacro por tema**: `simulador-combinaciones-1` (12 problemas, 60 min, +4; 2026-11-29),
   del generador `simulacro-combinaciones.mjs`, con las claves listando todas las formas. Es para
   después de la aventura 2. Publicado y probado; revisión a ciegas 41 de 41 junto con ella.
@@ -573,10 +581,15 @@ Gemini (voz a voz en tiempo real, con interrupciones). Nada construido.
 - **Pendiente de publicar** (19 documentos, menores): 18 de dibujo sin `tipo` en
   Firestore; el simulacro `2025-09-30` trae allá `tipo` y `misiones` viejos (por eso sale
   en Criptoaritmética).
+- **Pendientes / Completados en Mi Bóveda** (`utils/progresoContenido.js`, 2026-11-29): una sola
+  regla para la tarjeta y el filtro (simulacro: mejor resultado de 70 % o más; aventura:
+  completada). La tarjeta dice «Última vez» (ya no la fecha del id, que es orden de
+  temario) y la línea verde de abajo es solo de lo completado. «Publicado» sale en lo que se
+  suba por primera vez desde hoy: lo pone `conPublicado` (`prepararContenido.js`) al crear
+  el documento, vive solo en Firestore y se conserva al reemplazarlo. Probado.
 - **Orden y fechas de Mi Bóveda** (`utils/temario.js`, 2026-11-27): al abrir un tipo de
   juego en matemáticas va en orden de temario (fecha del id y, si empatan, `nivel`); en
-  «Todo» sigue lo más nuevo arriba. La tarjeta saca la fecha del inicio del id (hora
-  local); sin fecha no muestra nada. Una aventura nueva sin `nivel` cuenta como
+  «Todo» sigue lo más nuevo arriba. Una aventura nueva sin `nivel` cuenta como
   «avanzado».
 - **Detalle visto al publicar, sin arreglar:** motor 3D, la espuma del impacto en el mar
   sale dorada (la tiñe `crearTexturaGlow`).

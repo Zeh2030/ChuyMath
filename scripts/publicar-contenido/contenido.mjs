@@ -21,7 +21,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {
   REPO, RESPALDOS, COLECCIONES_CONTENIDO, leerContenido, archivosDelRepo, relativaAlRepo, coleccionDe,
-  diferencias, describir, revisarForma, conLector, tieneCredencial, admin, aplicar, borrarDocumento, sello,
+  diferencias, describir, revisarForma, conPublicado, conLector, tieneCredencial, admin, aplicar, borrarDocumento, sello,
 } from './lib.mjs'
 
 const VALIDADORES = {
@@ -51,7 +51,7 @@ async function estado(pedidas) {
       const soloDisco = [...disco.keys()].filter(id => !remoto.has(id))
       const soloRemoto = [...remoto.keys()].filter(id => !disco.has(id))
       const cambian = [...disco.keys()].filter(id => remoto.has(id))
-        .map(id => [id, diferencias(col, disco.get(id).doc, remoto.get(id))]).filter(([, d]) => !d.igual)
+        .map(id => [id, diferencias(col, conPublicado(disco.get(id).doc, remoto.get(id)), remoto.get(id))]).filter(([, d]) => !d.igual)
       const iguales = disco.size - soloDisco.length - cambian.length
       const n = soloDisco.length + soloRemoto.length + cambian.length
       distintos += n
@@ -106,9 +106,10 @@ async function subir(archivos) {
     console.log(`\nFirestore leído con: ${via}`)
     for (const [col, mapa] of colecciones) {
       const remoto = await leer(col)
-      for (const [id, { doc }] of mapa) {
+      for (const [id, { doc: preparado }] of mapa) {
+        const doc = conPublicado(preparado, remoto.get(id) ?? null)
         if (!remoto.has(id)) {
-          console.log(`  NUEVO   ${col}/${id}`)
+          console.log(`  NUEVO   ${col}/${id} (publicado: ${doc.publicado})`)
           cambios.push({ coleccion: col, id, doc })
           continue
         }

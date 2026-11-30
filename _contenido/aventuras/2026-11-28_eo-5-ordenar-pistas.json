@@ -1,0 +1,325 @@
+{
+  "id": "2026-11-28_eo-5-ordenar-pistas",
+  "tipo": "entrenamiento-olimpico",
+  "nivel": "intermedio",
+  "titulo": "Entrenamiento: ordenar pistas",
+  "descripcion": "Carreras, filas, edificios y mentiras: la tira de lugares, probar casos y tachar lo que no puede ser.",
+  "misiones": [
+    {
+      "id": "eo5-leccion",
+      "tipo": "mini-story",
+      "titulo": "La tira de lugares",
+      "instruccion": "Lee cada parte y contesta. Es el truco que vas a usar después.",
+      "parrafos": [
+        {
+          "texto": "Leo, Ema y Toño corrieron. Pistas: «Toño llegó después que Ema» y «Leo llegó antes que Ema». No lo hagas todo de memoria: dibuja una tira con un cuadro por lugar y acomoda los nombres.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20216%2080'%20width%3D'216'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Ctext%20x%3D'8'%20y%3D'48'%20font-size%3D'14'%20font-weight%3D'bold'%3E%3C%2Ftext%3E%3Ctext%20x%3D'42'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E1%3C%2Ftext%3E%3Crect%20x%3D'12'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'42'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Ctext%20x%3D'108'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E2%3C%2Ftext%3E%3Crect%20x%3D'78'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'108'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Ctext%20x%3D'174'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E3%3C%2Ftext%3E%3Crect%20x%3D'144'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'174'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Quien llegó en primer lugar fue ___.",
+              "opciones": [
+                "Leo",
+                "Ema",
+                "Toño",
+                "nadie"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "Leo va antes que Ema, y Ema antes que Toño. La tira queda así. Ojo: el orden de las pistas NO es el orden de llegada.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20216%2080'%20width%3D'216'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Ctext%20x%3D'8'%20y%3D'48'%20font-size%3D'14'%20font-weight%3D'bold'%3E%3C%2Ftext%3E%3Ctext%20x%3D'42'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E1%3C%2Ftext%3E%3Crect%20x%3D'12'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'42'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3ELeo%3C%2Ftext%3E%3Ctext%20x%3D'108'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E2%3C%2Ftext%3E%3Crect%20x%3D'78'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'108'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3EEma%3C%2Ftext%3E%3Ctext%20x%3D'174'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E3%3C%2Ftext%3E%3Crect%20x%3D'144'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'174'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3ETo%C3%B1o%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "true-or-false",
+              "oracion": "Como la pista «Toño llegó después que Ema» empieza con Toño, él llegó primero.",
+              "correcto": false,
+              "correccion": "¡No! La pista dice que Toño llegó DESPUÉS. Lee con calma quién va antes."
+            }
+          ]
+        },
+        {
+          "texto": "«JUSTO después» quiere decir pegados, sin nadie en medio: Iván y Sara en el dibujo. En cambio, «después» solo quiere decir más atrás: puede haber otros en medio.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20282%2080'%20width%3D'282'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Ctext%20x%3D'8'%20y%3D'48'%20font-size%3D'14'%20font-weight%3D'bold'%3E%3C%2Ftext%3E%3Ctext%20x%3D'42'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E1%3C%2Ftext%3E%3Crect%20x%3D'12'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'42'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Ctext%20x%3D'108'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E2%3C%2Ftext%3E%3Crect%20x%3D'78'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'108'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3EIv%C3%A1n%3C%2Ftext%3E%3Ctext%20x%3D'174'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E3%3C%2Ftext%3E%3Crect%20x%3D'144'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'174'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3ESara%3C%2Ftext%3E%3Ctext%20x%3D'240'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E4%3C%2Ftext%3E%3Crect%20x%3D'210'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'240'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Cpath%20d%3D'M78%2065%20v6%20H204%20v-6'%20fill%3D'none'%20stroke%3D'%23d0453a'%20stroke-width%3D'2.5'%2F%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Si Sara llegó JUSTO después de Iván, entre los dos llegaron ___ niños.",
+              "opciones": [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              "respuesta": 0
+            },
+            {
+              "tipo": "true-or-false",
+              "oracion": "Si Beto llegó después que Ana, seguro llegaron pegados.",
+              "correcto": false,
+              "correccion": "Solo dice que Beto llegó más atrás. Pegados sería «JUSTO después»."
+            }
+          ]
+        },
+        {
+          "texto": "Cuando una pista se puede cumplir de varias maneras, prueba CADA caso. Son 4 lugares. «Ana llegó exactamente dos lugares después que Beto» tiene dos casos, los del dibujo. Otra pista dice que Caro llegó en el lugar 4. ¿Cuál caso choca? El que choca se tacha.",
+          "imagenes": [
+            {
+              "url": "data:image/svg+xml;utf8,%3Csvg%20viewBox%3D'0%200%20356%20136'%20width%3D'356'%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20font-family%3D'sans-serif'%3E%3Ctext%20x%3D'8'%20y%3D'48'%20font-size%3D'14'%20font-weight%3D'bold'%3ECaso%201%3C%2Ftext%3E%3Ctext%20x%3D'116'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E1%3C%2Ftext%3E%3Crect%20x%3D'86'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'116'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3EBeto%3C%2Ftext%3E%3Ctext%20x%3D'182'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E2%3C%2Ftext%3E%3Crect%20x%3D'152'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'182'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Ctext%20x%3D'248'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E3%3C%2Ftext%3E%3Crect%20x%3D'218'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'248'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3EAna%3C%2Ftext%3E%3Ctext%20x%3D'314'%20y%3D'16'%20font-size%3D'14'%20text-anchor%3D'middle'%20font-weight%3D'bold'%3E4%3C%2Ftext%3E%3Crect%20x%3D'284'%20y%3D'24'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'314'%20y%3D'48'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Ctext%20x%3D'8'%20y%3D'104'%20font-size%3D'14'%20font-weight%3D'bold'%3ECaso%202%3C%2Ftext%3E%3Crect%20x%3D'86'%20y%3D'80'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'116'%20y%3D'104'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Crect%20x%3D'152'%20y%3D'80'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'182'%20y%3D'104'%20font-size%3D'14'%20text-anchor%3D'middle'%3EBeto%3C%2Ftext%3E%3Crect%20x%3D'218'%20y%3D'80'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23ffffff'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'248'%20y%3D'104'%20font-size%3D'14'%20text-anchor%3D'middle'%3E%3C%2Ftext%3E%3Crect%20x%3D'284'%20y%3D'80'%20width%3D'60'%20height%3D'38'%20rx%3D'6'%20fill%3D'%23fff3c4'%20stroke%3D'%23333'%20stroke-width%3D'2'%2F%3E%3Ctext%20x%3D'314'%20y%3D'104'%20font-size%3D'14'%20text-anchor%3D'middle'%3EAna%3C%2Ftext%3E%3C%2Fsvg%3E"
+            }
+          ],
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Beto llegó en el lugar ___.",
+              "opciones": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "respuesta": 0
+            }
+          ]
+        },
+        {
+          "texto": "A veces las pistas NO alcanzan. «Ana es más alta que Beto» y «Caro es más alta que Beto»: del más alto al más bajo puede ser Ana-Caro-Beto o Caro-Ana-Beto. Las dos valen. Entonces la pregunta puede ser: ¿cuántos órdenes son posibles?",
+          "emoji": "🤔",
+          "preguntas": [
+            {
+              "tipo": "fill-the-gap",
+              "oracion": "Con esas dos pistas hay ___ órdenes posibles.",
+              "opciones": [
+                "2",
+                "1",
+                "3",
+                "6"
+              ],
+              "respuesta": 0
+            },
+            {
+              "tipo": "true-or-false",
+              "oracion": "Con esas pistas ya sabemos quién es la persona más alta.",
+              "correcto": false,
+              "correccion": "No alcanza: puede ser Ana o puede ser Caro. Solo sabemos que Beto es el más bajo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eo5-tira",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: la tira",
+      "instruccion": "Dibuja la tira en el bloc y ve acomodando.",
+      "ejercicios": [
+        {
+          "pregunta": "Luz, Memo, Paco y Rosa corrieron. Rosa llegó justo después de Paco. Luz llegó antes que Paco. Memo llegó después que Rosa.\n¿Cuántos de los otros niños llegaron antes que Paco?",
+          "respuesta": "1",
+          "explicacion_correcta": "¡Eso! Solo Luz. Rosa va pegada detrás de Paco, y Memo después.",
+          "explicacion_incorrecta": "Revisa a cada uno: ¿qué pista habla de Luz?, ¿y de Rosa?, ¿y de Memo?"
+        },
+        {
+          "pregunta": "Luz, Memo, Paco y Rosa corrieron. Rosa llegó justo después de Paco. Luz llegó antes que Paco. Memo llegó después que Rosa.\n¿En qué lugar llegó Rosa?",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Bien! Luz, Paco y luego Rosa, pegada a Paco.",
+          "explicacion_incorrecta": "Acomoda a Luz y a Paco en la tira. Rosa va pegada detrás de Paco."
+        },
+        {
+          "pregunta": "En un edificio de 4 pisos viven Ana, Beto, Caro y Dani, uno en cada piso. Ana vive exactamente dos pisos arriba de Beto. Caro vive más abajo que Dani. Dani no vive en el piso 4.\nPrueba un caso: si Beto viviera en el piso 1, ¿en qué piso viviría Ana?",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Eso! Dos pisos más arriba. Quedarían libres el 2 y el 4.",
+          "explicacion_incorrecta": "Sube dos pisos desde el de Beto."
+        },
+        {
+          "pregunta": "En un edificio de 4 pisos viven Ana, Beto, Caro y Dani, uno en cada piso. Ana vive exactamente dos pisos arriba de Beto. Caro vive más abajo que Dani. Dani no vive en el piso 4.\nEn ese caso quedan libres los pisos 2 y 4. Como Caro vive más abajo que Dani, ¿en qué piso viviría Dani?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Exacto! Pero eso choca: Dani no vive en el piso 4. Ese caso se tacha.",
+          "explicacion_incorrecta": "De los dos pisos libres, Caro se queda el de abajo."
+        },
+        {
+          "pregunta": "En un edificio de 4 pisos viven Ana, Beto, Caro y Dani, uno en cada piso. Ana vive exactamente dos pisos arriba de Beto. Caro vive más abajo que Dani. Dani no vive en el piso 4.\nYa sabemos que Beto no vive en el piso 1. ¿En qué piso vive Dani?",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Excelente! Beto 2, Ana 4, y en los libres: Caro 1 y Dani 3.",
+          "explicacion_incorrecta": "Ana tiene que quedar dos pisos arriba de Beto y el edificio tiene 4. Acomódalos y reparte los pisos libres."
+        }
+      ]
+    },
+    {
+      "id": "eo5-fila",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: contar desde los dos lados",
+      "instruccion": "Cuidado: el niño al que cuentas desde los dos lados se cuenta dos veces.",
+      "ejercicios": [
+        {
+          "pregunta": "Sol es la 3.ª contando desde adelante y la 4.ª contando desde atrás. ¿Cuántos niños hay en la fila?",
+          "imagen": "<svg viewBox='0 0 298 94' width='298' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='34' cy='48' r='17' fill='#e3f2fd' stroke='#333' stroke-width='2'/><circle cx='80' cy='48' r='17' fill='#e3f2fd' stroke='#333' stroke-width='2'/><circle cx='126' cy='48' r='17' fill='#ffcc80' stroke='#333' stroke-width='2'/><circle cx='172' cy='48' r='17' fill='#e3f2fd' stroke='#333' stroke-width='2'/><circle cx='218' cy='48' r='17' fill='#e3f2fd' stroke='#333' stroke-width='2'/><circle cx='264' cy='48' r='17' fill='#e3f2fd' stroke='#333' stroke-width='2'/><text x='126' y='22' font-size='14' text-anchor='middle' font-weight='bold'>Sol</text><text x='8' y='86' font-size='13'>Adelante</text><text x='290' y='86' font-size='13' text-anchor='end'>Atrás</text></svg>",
+          "respuesta": "6",
+          "explicacion_correcta": "¡Eso! 3 + 4 = 7, pero a Sol la contamos dos veces: 7 − 1 = 6.",
+          "explicacion_incorrecta": "Cuenta los círculos del dibujo. Luego mira: si sumas los dos lugares, ¿a quién contaste dos veces?"
+        },
+        {
+          "pregunta": "Ahora sin dibujo: Gil es el 8.º desde adelante y el 5.º desde atrás. ¿Cuántos niños hay en la fila?",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Bien! 8 + 5 − 1 = 12.",
+          "explicacion_incorrecta": "Suma los dos lugares y quita la vez que contaste de más a Gil."
+        },
+        {
+          "pregunta": "En una fila hay 15 niños. Ema es la 6.ª contando desde ATRÁS. ¿Qué lugar ocupa contando desde adelante?",
+          "respuesta": "10",
+          "explicacion_correcta": "¡Exacto! Atrás de Ema hay 5: 15 − 5 = 10.",
+          "explicacion_incorrecta": "¿Cuántos niños están detrás de Ema? Quítalos de los que hay en total."
+        },
+        {
+          "pregunta": "En esa misma fila, Leo es el 4.º desde adelante y Ema ocupa el lugar 10. ¿Cuántos niños hay ENTRE los dos, sin contarlos a ellos?",
+          "respuesta": "5",
+          "explicacion_correcta": "¡Muy bien! Son los lugares 5, 6, 7, 8 y 9: 10 − 4 − 1 = 5.",
+          "explicacion_incorrecta": "Escribe los lugares que van después del de Leo y antes del de Ema, y cuéntalos."
+        },
+        {
+          "pregunta": "En otra fila, Pili es la 7.ª desde adelante. Raúl está más adelante que Pili y entre ellos hay 2 niños. ¿Qué lugar ocupa Raúl desde adelante?",
+          "respuesta": "4",
+          "explicacion_correcta": "¡Eso! Los lugares 5 y 6 quedan en medio, así que Raúl está en el 4.",
+          "explicacion_incorrecta": "Camina hacia adelante desde Pili: primero pasas a los dos de en medio y luego llegas a Raúl."
+        },
+        {
+          "pregunta": "Raúl es además el 8.º contando desde atrás. ¿Cuántos niños hay en esa fila?",
+          "respuesta": "11",
+          "explicacion_correcta": "¡Excelente! 4 + 8 − 1 = 11.",
+          "explicacion_incorrecta": "Ya sabes el lugar de Raúl desde los dos lados. Cuidado con contarlo dos veces."
+        },
+        {
+          "pregunta": "En una carrera, Nico quedó justo a la mitad: llegaron 4 niños antes que él. ¿Cuántos corrieron en total?",
+          "respuesta": "9",
+          "explicacion_correcta": "¡Muy bien! 4 antes + Nico + 4 después = 9.",
+          "explicacion_incorrecta": "Si quedó a la mitad, llegaron tantos antes como después. No olvides a Nico."
+        }
+      ]
+    },
+    {
+      "id": "eo5-tabla",
+      "tipo": "tabla-doble-entrada",
+      "titulo": "La tabla de sí y no",
+      "instruccion": "Cada quien practica un deporte diferente. Toca una vez para poner ✓ y dos veces para poner ✗. Cuando pongas una ✓, tacha lo demás de su renglón y de su columna.",
+      "pistas": [
+        "Ana no practica ni natación ni tenis.",
+        "Beto no practica ni natación ni futbol.",
+        "Caro practica tenis."
+      ],
+      "encabezados_fila": [
+        "Ana",
+        "Beto",
+        "Caro",
+        "Dani"
+      ],
+      "encabezados_columna": [
+        "Futbol ⚽",
+        "Natación 🏊",
+        "Tenis 🎾",
+        "Karate 🥋"
+      ],
+      "pregunta_final": "¿Qué deporte practica Beto?",
+      "opciones_finales": [
+        "Futbol ⚽",
+        "Natación 🏊",
+        "Tenis 🎾",
+        "Karate 🥋"
+      ],
+      "respuesta_final": "Karate 🥋",
+      "explicacion_correcta": "¡Muy bien! El tenis ya es de Caro, y a Beto solo le queda el karate. Ana practica futbol y Dani natación.",
+      "explicacion_incorrecta": "Pon primero la ✓ de Caro y tacha el tenis en los demás renglones. ¿Qué le queda a Beto?"
+    },
+    {
+      "id": "eo5-casos",
+      "tipo": "operaciones",
+      "titulo": "Paso a paso: probar y tachar",
+      "instruccion": "Cuando no sepas, supón algo y mira si choca.",
+      "ejercicios": [
+        {
+          "pregunta": "Ana, Beto y Caro corrieron y no hubo empates. Solo sabes que Beto llegó después que Ana. ¿Cuántos órdenes son posibles?",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Eso! Ana-Beto-Caro, Ana-Caro-Beto y Caro-Ana-Beto.",
+          "explicacion_incorrecta": "Escribe primero a Ana y luego a Beto. ¿En qué lugares puede meterse Caro?"
+        },
+        {
+          "pregunta": "Llega otra pista: Caro no llegó al último. ¿Cuántos órdenes quedan?",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Bien! Se tacha Ana-Beto-Caro.",
+          "explicacion_incorrecta": "De tu lista, tacha los órdenes donde Caro va al final."
+        },
+        {
+          "pregunta": "Hay un tesoro en una de tres cajas. El letrero de la caja 1 dice: «Está aquí». El de la caja 2: «No está aquí». El de la caja 3: «No está en la caja 1». Solo UN letrero dice la verdad.\nSupón que el tesoro está en la caja 3. ¿Cuántos letreros dirían la verdad?",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Eso! El de la caja 2 y el de la caja 3. Son demasiados: ese caso se tacha.",
+          "explicacion_incorrecta": "Lee cada letrero y pregúntate: si el tesoro está en la caja 3, ¿esto es cierto?"
+        },
+        {
+          "pregunta": "Hay un tesoro en una de tres cajas. El letrero de la caja 1 dice: «Está aquí». El de la caja 2: «No está aquí». El de la caja 3: «No está en la caja 1». Solo UN letrero dice la verdad.\nPrueba las otras cajas. ¿En qué caja está el tesoro?",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Muy bien! Si está en la 2, solo dice la verdad el letrero de la caja 3. Si estuviera en la 1, dirían la verdad dos letreros.",
+          "explicacion_incorrecta": "Cuenta los letreros verdaderos en cada caso. Solo sirve el caso con UN letrero verdadero."
+        },
+        {
+          "pregunta": "Ana, Beto y Caro corrieron. De estas cuatro pistas, exactamente una es falsa:\n1) Ana llegó en primer lugar.\n2) Beto llegó antes que Ana.\n3) Caro llegó justo después de Ana.\n4) Beto no llegó al último.\nLas pistas 1 y 2 no pueden ser ciertas las dos: una de ellas es la falsa. Supón que la falsa es la 2, y que 1 y 3 son ciertas. ¿En qué lugar quedaría Beto?",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Exacto! Ana 1, Caro 2 y Beto 3. Pero eso choca con la pista 4, y solo puede haber UNA falsa. Ese caso se tacha.",
+          "explicacion_incorrecta": "Acomoda a Ana según la pista 1 y a Caro según la pista 3. Beto se queda el lugar que sobra."
+        },
+        {
+          "pregunta": "Ana, Beto y Caro corrieron. De estas cuatro pistas, exactamente una es falsa:\n1) Ana llegó en primer lugar.\n2) Beto llegó antes que Ana.\n3) Caro llegó justo después de Ana.\n4) Beto no llegó al último.\nEntonces la falsa es la pista 1. ¿En qué lugar llegó Ana?",
+          "respuesta": "2",
+          "explicacion_correcta": "¡Excelente! Beto, Ana y Caro: se cumplen las pistas 2, 3 y 4.",
+          "explicacion_incorrecta": "Ahora la 2, la 3 y la 4 son ciertas: Beto va antes que Ana y Caro pegada detrás de ella."
+        }
+      ]
+    },
+    {
+      "id": "eo5-solo",
+      "tipo": "operaciones",
+      "titulo": "¡Ahora tú solo!",
+      "instruccion": "Dibuja tu tira, prueba los casos y tacha.",
+      "ejercicios": [
+        {
+          "pregunta": "Beto, Gil, Luz, Omar y Tina corrieron y no hubo empates. Nadie llegó después que Omar. Entre Gil y Luz llegaron exactamente dos niños. Tina llegó justo después que Luz. ¿En qué lugar llegó Beto?",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Excelente! Luz, Tina, Beto, Gil y Omar.",
+          "explicacion_incorrecta": "Pon primero a Omar. Luego prueba los casos de Gil y Luz: ¿en cuál cabe Tina pegada detrás de Luz?"
+        },
+        {
+          "pregunta": "En una mesa de 6 sillas, Ana está en la silla 2 y Beto está exactamente frente a ella, al otro lado de la mesa. Caro está junto a Beto. Eva está en la silla 6. Dani está exactamente frente a Caro. Fer se sienta en la silla que sobra. ¿En qué silla está Fer?",
+          "imagen": "<svg viewBox='0 0 260 240' width='240' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><circle cx='130' cy='120' r='54' fill='#ffe0b2' stroke='#333' stroke-width='2.5'/><text x='130' y='125' font-size='14' text-anchor='middle'>Mesa</text><circle cx='130.0' cy='34.0' r='21' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='130.0' y='40.0' font-size='17' font-weight='bold' text-anchor='middle'>1</text><circle cx='204.5' cy='77.0' r='21' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='204.5' y='83.0' font-size='17' font-weight='bold' text-anchor='middle'>2</text><circle cx='204.5' cy='163.0' r='21' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='204.5' y='169.0' font-size='17' font-weight='bold' text-anchor='middle'>3</text><circle cx='130.0' cy='206.0' r='21' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='130.0' y='212.0' font-size='17' font-weight='bold' text-anchor='middle'>4</text><circle cx='55.5' cy='163.0' r='21' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='55.5' y='169.0' font-size='17' font-weight='bold' text-anchor='middle'>5</text><circle cx='55.5' cy='77.0' r='21' fill='#ffffff' stroke='#333' stroke-width='2'/><text x='55.5' y='83.0' font-size='17' font-weight='bold' text-anchor='middle'>6</text></svg>",
+          "respuesta": "3",
+          "explicacion_correcta": "¡Excelente! Beto 5, Caro 4, Dani 1, y sobra la 3 para Fer.",
+          "explicacion_incorrecta": "Primero coloca a Beto. Caro tiene dos casos, pero una de esas sillas ya está ocupada."
+        },
+        {
+          "pregunta": "Lalo tiene el doble de años que Mía. Nina tiene 2 años más que Mía. Los tres juntos suman 26 años. ¿Cuántos años tiene Lalo?",
+          "unidad": "años",
+          "respuesta": "12",
+          "explicacion_correcta": "¡Excelente! Mía 6, Lalo 12 y Nina 8: suman 26.",
+          "explicacion_incorrecta": "Prueba con la edad de Mía: calcula las otras dos, súmalas y mira si te pasas o te falta."
+        },
+        {
+          "pregunta": "En una fila, Iris es la 9.ª contando desde adelante y la 6.ª contando desde atrás. ¿Cuántos niños hay en la fila?",
+          "respuesta": "14",
+          "explicacion_correcta": "¡Excelente! 9 + 6 − 1 = 14.",
+          "explicacion_incorrecta": "Recuerda a quién cuentas dos veces."
+        }
+      ]
+    }
+  ]
+}

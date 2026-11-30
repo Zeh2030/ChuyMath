@@ -102,6 +102,28 @@ const resolver = {
     return false
   },
 
+  // Primero una opción mala a propósito (la pista no debe decir la respuesta) y luego la buena.
+  async 'tabla-doble-entrada'(m, mid) {
+    const opcion = t => page.locator('.tabla-opcion', { hasText: t }).first()
+    await clic(page.locator('.tabla-celda').first())
+    if (!(await visible('.tabla-celda.marcada-check'))) nota('ALTA', mid, 'tocar una celda no pone la palomita')
+    await clic(opcion(m.opciones_finales.find(o => o !== m.respuesta_final)))
+    await clic(page.locator('.boton-verificar'))
+    await espera(250)
+    if (!(await visible('.tabla-feedback.incorrecto'))) nota('ALTA', mid, 'una respuesta mal no se marca como incorrecta')
+    await clic(page.locator('.boton-reintentar'))
+    await clic(opcion(m.respuesta_final))
+    await clic(page.locator('.boton-verificar'))
+    await espera(250)
+    if (!(await visible('.tabla-feedback.correcto'))) {
+      nota('ALTA', mid, `la respuesta correcta «${m.respuesta_final}» se califica como INCORRECTA`)
+      return false
+    }
+    await shot(`${R.id}__${mid}`)
+    await clic(page.locator('.tabla-acciones .boton-continuar'))
+    return true
+  },
+
   // Pasos de respuesta abierta. En cada uno: primero un error a propósito (la pista que
   // ve el niño NO debe decir el número), «Intentar de nuevo», y luego la respuesta buena.
   async operaciones(m, mid) {

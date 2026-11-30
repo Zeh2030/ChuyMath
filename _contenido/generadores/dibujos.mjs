@@ -190,3 +190,53 @@ export const caminos = (a, b, c, n1, n2) => {
   });
   return svg(410, 210, s, 380);
 };
+
+// ---------- Ordenar pistas ----------
+
+// Tiras de lugares, una debajo de otra: { letrero, nombres, unidos }. '' = vacío;
+// `unidos` = [desde, hasta] (base 0) marca con una llave roja lo que va pegado.
+export const tiras = (casos) => {
+  const W = 60, x0 = casos.some(c => c.letrero) ? 86 : 12, PASO = 56;
+  const s = casos.map(({ letrero = '', nombres, unidos }, k) => {
+    const y = 24 + k * PASO;
+    return `<text x='8' y='${y + 24}' font-size='14' font-weight='bold'>${letrero}</text>` +
+      nombres.map((n, i) => {
+        const x = x0 + i * (W + 6);
+        return (k ? '' : `<text x='${x + W / 2}' y='16' font-size='14' text-anchor='middle' font-weight='bold'>${i + 1}</text>`) +
+          `<rect x='${x}' y='${y}' width='${W}' height='38' rx='6' fill='${n ? '#fff3c4' : '#ffffff'}' stroke='#333' stroke-width='2'/>` +
+          `<text x='${x + W / 2}' y='${y + 24}' font-size='14' text-anchor='middle'>${n}</text>`;
+      }).join('') +
+      (unidos ? `<path d='M${x0 + unidos[0] * (W + 6)} ${y + 41} v6 H${x0 + unidos[1] * (W + 6) + W} v-6' fill='none' stroke='#d0453a' stroke-width='2.5'/>` : '');
+  }).join('');
+  const w = x0 + Math.max(...casos.map(c => c.nombres.length)) * (W + 6) + 6;
+  return svg(w, 24 + casos.length * PASO, s, Math.min(w, 360));
+};
+
+// Fila de niños: `total` círculos; el marcado (base 0) lleva su nombre.
+export const filaNinos = (total, marcado, nombre) => {
+  const w = 68 + (total - 1) * 46;
+  const s = Array.from({ length: total }, (_, i) => `<circle cx='${34 + i * 46}' cy='48' r='17' fill='${i === marcado ? '#ffcc80' : '#e3f2fd'}' stroke='#333' stroke-width='2'/>`).join('') +
+    `<text x='${34 + marcado * 46}' y='22' font-size='14' text-anchor='middle' font-weight='bold'>${nombre}</text>` +
+    `<text x='8' y='86' font-size='13'>Adelante</text><text x='${w - 8}' y='86' font-size='13' text-anchor='end'>Atrás</text>`;
+  return svg(w, 94, s, Math.min(w, 360));
+};
+
+// Mesa redonda vista desde arriba, sillas numeradas en el sentido del reloj.
+export const mesa = (n) => {
+  const cx = 130, cy = 120, r = 86;
+  let s = `<circle cx='${cx}' cy='${cy}' r='54' fill='#ffe0b2' stroke='#333' stroke-width='2.5'/><text x='${cx}' y='${cy + 5}' font-size='14' text-anchor='middle'>Mesa</text>`;
+  for (let i = 0; i < n; i++) {
+    const a = (2 * Math.PI * i) / n, x = cx + r * Math.sin(a), y = cy - r * Math.cos(a);
+    s += `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='21' fill='#ffffff' stroke='#333' stroke-width='2'/>` +
+         `<text x='${x.toFixed(1)}' y='${(y + 6).toFixed(1)}' font-size='17' font-weight='bold' text-anchor='middle'>${i + 1}</text>`;
+  }
+  return svg(260, 240, s, 240);
+};
+
+// Casas en fila, numeradas de izquierda a derecha.
+export const casas = (n) => svg(n * 84 + 20, 118, Array.from({ length: n }, (_, i) => {
+  const x = 18 + i * 84;
+  return `<polygon points='${x},48 ${x + 34},14 ${x + 68},48' fill='#ffab91' stroke='#333' stroke-width='2'/>` +
+    `<rect x='${x + 5}' y='48' width='58' height='60' fill='#fff3c4' stroke='#333' stroke-width='2'/>` +
+    `<text x='${x + 34}' y='86' font-size='24' font-weight='bold' text-anchor='middle'>${i + 1}</text>`;
+}).join(''), n * 84 + 20);

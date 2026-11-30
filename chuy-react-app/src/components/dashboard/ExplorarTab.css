@@ -446,18 +446,15 @@ a.tipo-juego-card {
   box-shadow: 0 8px 25px rgba(0,0,0,0.1);
 }
 
-/* Estilos específicos por tipo */
-.tarjeta-contenido.tipo-simulacro {
+/* La línea verde es «ya lo completó» */
+.tarjeta-contenido.completada {
   border-bottom: 4px solid #2ecc71;
 }
 
+/* Estilos específicos por tipo */
 .tarjeta-contenido.tipo-simulacro .tarjeta-icono {
   background-color: #e8f8f5;
   color: #2ecc71;
-}
-
-.tarjeta-contenido.tipo-aventura {
-  border-bottom: 4px solid #f1c40f;
 }
 
 .tarjeta-contenido.tipo-aventura .tarjeta-icono {
@@ -508,8 +505,9 @@ a.tipo-juego-card {
 }
 
 .tarjeta-fecha {
+  display: block;
   font-size: 0.8rem;
-  color: #bdc3c7;
+  color: #66757a;
   font-weight: 600;
 }
 
@@ -660,3 +658,6 @@ a.tipo-juego-card {
     font-size: 0.85rem;
   }
 }
+
+/* El color de pizarron es claro: con letra blanca no se lee */
+[data-theme="pizarron"] .nivel-chip.active:not(.nivel-especifico) { color: #1a3528; }

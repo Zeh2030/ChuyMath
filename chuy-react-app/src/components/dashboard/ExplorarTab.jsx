@@ -8,7 +8,8 @@ import { matchesContenido, MATERIA_COLECCIONES, PISTA_ADULTOS } from '../../util
 import { buscarPendiente } from '../../utils/continuar';
 import { ALBUM } from '../../data/albumBanderas';
 import { estaPegada } from '../../utils/coleccionBanderas';
-import { deFacilADificil, fechaDeId } from '../../utils/temario';
+import { deFacilADificil, fechaLocal } from '../../utils/temario';
+import { progresoDe, cumpleAvance, AVANCES } from '../../utils/progresoContenido';
 import './ExplorarTab.css';
 
 const ascendente = (a, b) => a.id.localeCompare(b.id);
@@ -52,6 +53,7 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
   const [tabActivo, setTabActivo] = useState(initialFiltro ? 'boveda' : 'accesos');
   const [filtroGrado, setFiltroGrado] = useState('todos');
   const [filtroNivel, setFiltroNivel] = useState('todos');
+  const [filtroAvance, setFiltroAvance] = useState('todos');
   const [busqueda, setBusqueda] = useState('');
 
   // Al cambiar de materia (toggle vive en el shell) resetear filtros locales,
@@ -62,6 +64,7 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
     if (prevMateriaRef.current !== materia) {
       setFiltro('todos');
       setFiltroNivel('todos');
+      setFiltroAvance('todos');
       setBusqueda('');
       prevMateriaRef.current = materia;
     }
@@ -106,39 +109,17 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
     ? 'No se pudo cargar el contenido de la bóveda.'
     : null;
 
-  // Fecha legible de un id; null si el id no trae fecha (no se muestra nada).
-  const formatearFecha = (id) => {
-    const fecha = fechaDeId(id);
+  // Fecha legible; null si no hay (no se muestra nada).
+  const formatearFecha = (fecha) => {
     if (!fecha) return null;
 
-    // La fecha del ID marca el ORDEN del temario, no cuando se publico, asi que
-    // el contenido preparado por delante tiene fecha futura (dias negativos).
-    const dias = Math.round((new Date().setHours(0, 0, 0, 0) - fecha) / (1000*60*60*24));
+    const dia = new Date(fecha).setHours(0, 0, 0, 0);
+    const dias = Math.round((new Date().setHours(0, 0, 0, 0) - dia) / (1000*60*60*24));
     if (dias === 0) return 'Hoy';
     if (dias === 1) return 'Ayer';
     if (dias > 1 && dias < 7) return `Hace ${dias} días`;
 
-    return fecha.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-  };
-
-  // Obtener progreso del usuario para un item
-  const getProgreso = (id, tipo) => {
-    if (!profile) return null;
-
-    if (tipo === 'simulacro' && profile.simulacros) {
-      const resultados = profile.simulacros.filter(s => s.simulacroId === id);
-      if (resultados.length === 0) return null;
-      // Retornar el mejor puntaje
-      return resultados.reduce((prev, current) => (prev.porcentaje > current.porcentaje) ? prev : current);
-    }
-
-    // Aventuras / expediciones: progreso simple iniciado/completado
-    if (profile.aventurasProgreso) {
-      const progresoAventura = profile.aventurasProgreso[id];
-      if (progresoAventura) return progresoAventura;
-    }
-
-    return null;
+    return new Date(fecha).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
   };
 
   const gradosDisponibles = React.useMemo(() => {
@@ -268,6 +249,10 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
     return items.filter(matchNivel).filter(matchBusqueda);
   };
 
+  // Con los demás filtros puestos; el de avance va al final para poder contar cada botón
+  const sinAvance = contenidoMostrar();
+  const mostrados = sinAvance.filter(item => cumpleAvance(item, profile, filtroAvance));
+
   // Contar contenido disponible
   const contarPorTipo = (tipoId) => {
     const tipoData = tiposJuegos.find(t => t.id === tipoId);
@@ -385,7 +370,7 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                     </span>
                   )}
                   <span className="boveda-filter-count">
-                    {contenidoMostrar().length} {contenidoMostrar().length === 1 ? 'item' : 'items'}
+                    {mostrados.length} {mostrados.length === 1 ? 'item' : 'items'}
                   </span>
                 </div>
 
@@ -434,6 +419,19 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                   </div>
                 )}
 
+                {/* Avance: pendientes / completados */}
+                <div className="boveda-nivel-chips">
+                  {AVANCES.map(({ id, etiqueta }) => (
+                    <button
+                      key={id}
+                      className={`nivel-chip ${filtroAvance === id ? 'active' : ''}`}
+                      onClick={() => setFiltroAvance(id)}
+                    >
+                      {etiqueta} ({sinAvance.filter(item => cumpleAvance(item, profile, id)).length})
+                    </button>
+                  ))}
+                </div>
+
                 {/* Search */}
                 <div className="boveda-search">
                   <input
@@ -451,9 +449,14 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
 
               {/* Contenido */}
               <div className="contenido-grid">
-                {contenidoMostrar().length === 0 ? (
+                {mostrados.length === 0 ? (
                   <div className="vacio-mensaje">
-                    <p>📭 No se encontró contenido en esta sección.</p>
+                    <p>
+                      {sinAvance.length === 0 && '📭 No se encontró contenido en esta sección.'}
+                      {sinAvance.length > 0 && (filtroAvance === 'pendientes'
+                        ? '🎉 ¡Ya terminaste todo lo de aquí!'
+                        : '🌱 Aquí todavía no has completado nada.')}
+                    </p>
                     {filtro !== 'todos' && (
                       <button className="btn-recomendacion" onClick={() => setFiltro('todos')}>
                         ✨ Ver todo el contenido disponible
@@ -461,8 +464,9 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                     )}
                   </div>
                 ) : (
-                  contenidoMostrar().map((item, index) => {
-                    const progreso = getProgreso(item.id, item.tipo);
+                  mostrados.map((item, index) => {
+                    const progreso = progresoDe(item, profile);
+                    const publicado = fechaLocal(item.publicado);
 
                     // Determinar la ruta basándose en la colección de origen
                     const esAventura = item.coleccion === 'aventuras' || item.coleccion === 'ingles' || item.coleccion === 'piano' || item.coleccion === 'ciencias' || item.coleccion === 'dibujo' || item.coleccion === 'geografia' || item.coleccion === 'letras';
@@ -482,7 +486,7 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                       <Link
                         to={ruta}
                         key={`${item.id}-${index}`}
-                        className={`tarjeta-contenido tipo-${item.tipo}`}
+                        className={`tarjeta-contenido tipo-${item.tipo} ${progreso?.completado ? 'completada' : ''}`}
                       >
                         <div className="tarjeta-icono">
                           {emojiTipo}
@@ -493,7 +497,6 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                           </span>
                           <h3 className="tarjeta-titulo">{item.titulo}</h3>
                           {item.descripcion && <p className="tarjeta-desc">{item.descripcion}</p>}
-                          {formatearFecha(item.id) && <span className="tarjeta-fecha">{formatearFecha(item.id)}</span>}
 
                           {/* Badges de clasificación */}
                           <div className="tarjeta-badges-clasificacion">
@@ -506,20 +509,20 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                           </div>
 
                           {/* Progreso Visual */}
-                          {progreso && item.tipo === 'simulacro' && progreso.porcentaje !== undefined && (
+                          {progreso?.mejor && (
                             <div className="tarjeta-progreso">
-                              <span className={`badge-status ${progreso.porcentaje >= 70 ? 'bien' : ''}`}>
-                                {progreso.porcentaje >= 70 ? '✅ Completado' : '🔄 En progreso'}
+                              <span className={`badge-status ${progreso.completado ? 'bien' : ''}`}>
+                                {progreso.completado ? '✅ Completado' : '🔄 En progreso'}
                               </span>
-                              <span className="score-badge">{progreso.porcentaje}%</span>
+                              <span className="score-badge">{progreso.mejor.porcentaje}%</span>
                             </div>
                           )}
 
-                          {progreso && item.tipo !== 'simulacro' && (
+                          {progreso && !progreso.mejor && (
                             <div className="tarjeta-progreso">
-                              <span className={`badge-status ${progreso.status === 'completado' ? 'bien' : ''}`}>
+                              <span className={`badge-status ${progreso.completado ? 'bien' : ''}`}>
                                 {/* Piano: el avance lo marca el alumno (ver PianoPrompter). */}
-                                {progreso.status === 'completado'
+                                {progreso.completado
                                   ? (item.tipo === 'piano-prompter' ? '✅ Dominada' : '✅ Completado')
                                   : progreso.status === 'casi'
                                     ? '🟡 Casi la tengo'
@@ -529,6 +532,12 @@ const ExplorarTab = ({ profile, perfilId, materia, initialFiltro, pistaPiano = n
                                 <span className="score-badge">{progreso.vecesCompletado}x</span>
                               ) : null}
                             </div>
+                          )}
+                          {progreso?.ultimaVez && (
+                            <span className="tarjeta-fecha">Última vez: {formatearFecha(progreso.ultimaVez).toLowerCase()}</span>
+                          )}
+                          {publicado && (
+                            <span className="tarjeta-fecha">Publicado: {formatearFecha(publicado).toLowerCase()}</span>
                           )}
                         </div>
                         <div className="tarjeta-accion">

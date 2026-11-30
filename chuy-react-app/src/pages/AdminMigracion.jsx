@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useAuth } from '../hooks/useAuth.jsx';
-import { doc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { db } from '../services/firebase';
-import { prepararDocumento } from '../utils/prepararContenido';
+import { prepararDocumento, conPublicado } from '../utils/prepararContenido';
 import PageWrapper from '../components/layout/PageWrapper';
 import Header from '../components/layout/Header';
 import './AdminMigracion.css';
@@ -18,7 +18,9 @@ const AdminMigracion = () => {
   // que también usa scripts/publicar-contenido.
   const migrarUno = async (item) => {
     try {
-      await setDoc(doc(db, coleccionDestino, item.id), prepararDocumento(coleccionDestino, item));
+      const ref = doc(db, coleccionDestino, item.id);
+      const anterior = await getDoc(ref);
+      await setDoc(ref, conPublicado(prepararDocumento(coleccionDestino, item), anterior.exists() ? anterior.data() : null));
       return { exito: true, id: item.id, titulo: item.titulo };
     } catch (error) {
       console.error(`Error al migrar ${coleccionDestino} ${item.id}:`, error);

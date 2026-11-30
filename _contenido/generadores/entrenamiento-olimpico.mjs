@@ -1,7 +1,7 @@
 // Genera las aventuras de "Entrenamiento Olímpico" (3.º): los temas del Filtro 3 que el
 // niño necesitó guiados o no supo (2026-11-28): «si todos fueran…» (P2, P7), combinaciones
 // (P5), área del triángulo (P8) y repaso de cajas, compras, perímetro y triángulos (P3, P4,
-// P10, P12). Cada problema se parte en pasos; al final se resuelve solo.
+// P10, P12) y ordenar pistas (antes del simulacro de Ordenamiento Lógico 3). Cada problema se parte en pasos; al final se resuelve solo.
 //
 // En aventura, la explicación de error sale ANTES de reintentar: es una pista del método,
 // nunca el número. Cada clave se recalcula aquí (assert).
@@ -13,7 +13,9 @@ import { contarTriangulos } from './contar-triangulos.mjs';
 import {
   triangulo, rectangulo, figuraL, casita, tresCuadrados, gusano, paquetes, figuraSegmentos,
   tabla, dataUri, cuadriculaRect, trianguloEnRectangulo, arbol, filasPosibles, saludos,
+  tiras, filaNinos, mesa,
 } from './dibujos.mjs';
+import { permutar, ordenes, unica } from './ordenes.mjs';
 
 const salida = process.argv[2] || fileURLToPath(new URL('../aventuras', import.meta.url));
 const assert = (cond, msg) => { if (!cond) throw new Error('CLAVE MAL: ' + msg); };
@@ -323,7 +325,113 @@ const EO4 = aventura(4, 'repaso-filtro3', 'intermedio', 'Entrenamiento: cajas, c
     ]),
   ]);
 
-for (const d of [EO1, EO2, EO3, EO4]) {
+// ======================================================================
+// EO-5 · Ordenar pistas (prepara el simulacro de Ordenamiento Lógico 3)
+// ======================================================================
+const es = (calculada, esperada, msg) => { assert(calculada === esperada, `EO5 ${msg}: sale ${calculada}`); return esperada; };
+const dosCasos = ordenes(['A', 'B', 'C', 'X'], o => o.A === o.B + 2 && o.C === 4);
+const tiraRosa = ordenes(['L', 'M', 'P', 'R'], o => o.R === o.P + 1 && o.L < o.P && o.M > o.R); assert(tiraRosa.length === 1, 'EO5 tira');
+const edificio = ordenes(['A', 'B', 'C', 'D'], o => o.A === o.B + 2 && o.C < o.D && o.D !== 4); assert(edificio.length === 1, 'EO5 edificio');
+const raulN = Array.from({ length: 40 }, (_, i) => i + 1).filter(n => { const r = n - 7; return r >= 1 && r < 7 && 7 - r - 1 === 2; });
+const deportes = permutar(['F', 'N', 'T', 'K']).filter(([a, b, c]) => a !== 'N' && a !== 'T' && b !== 'N' && b !== 'F' && c === 'T');
+assert(deportes.length === 1 && deportes[0].join('') === 'FKTN', 'EO5 deportes');
+const letreros = (caja) => [caja === 1, caja !== 2, caja !== 1].filter(Boolean).length;
+const falsa = ordenes(['A', 'B', 'C'], o => [o.A === 1, o.B < o.A, o.C === o.A + 1, o.B !== 3].filter(Boolean).length === 3); assert(falsa.length === 1, 'EO5 falsa');
+const mesa6 = ordenes(['A', 'B', 'C', 'D', 'E', 'F'], o => o.A === 2 && Math.abs(o.B - o.A) === 3 && [1, 5].includes(Math.abs(o.C - o.B)) && Math.abs(o.D - o.C) === 3 && o.E === 6);
+
+const pistasFalsas = 'Ana, Beto y Caro corrieron. De estas cuatro pistas, exactamente una es falsa:\n1) Ana llegó en primer lugar.\n2) Beto llegó antes que Ana.\n3) Caro llegó justo después de Ana.\n4) Beto no llegó al último.\n';
+const tesoro = 'Hay un tesoro en una de tres cajas. El letrero de la caja 1 dice: «Está aquí». El de la caja 2: «No está aquí». El de la caja 3: «No está en la caja 1». Solo UN letrero dice la verdad.\n';
+const edificio4 = 'En un edificio de 4 pisos viven Ana, Beto, Caro y Dani, uno en cada piso. Ana vive exactamente dos pisos arriba de Beto. Caro vive más abajo que Dani. Dani no vive en el piso 4.\n';
+const carrera4 = 'Luz, Memo, Paco y Rosa corrieron. Rosa llegó justo después de Paco. Luz llegó antes que Paco. Memo llegó después que Rosa.\n';
+
+const EO5 = aventura(5, 'ordenar-pistas', 'intermedio', 'Entrenamiento: ordenar pistas',
+  'Carreras, filas, edificios y mentiras: la tira de lugares, probar casos y tachar lo que no puede ser.', [
+    lectura('eo5-leccion', 'La tira de lugares', [
+      { texto: 'Leo, Ema y Toño corrieron. Pistas: «Toño llegó después que Ema» y «Leo llegó antes que Ema». No lo hagas todo de memoria: dibuja una tira con un cuadro por lugar y acomoda los nombres.',
+        imagenes: [{ url: dataUri(tiras([{ nombres: ['', '', ''] }])) }],
+        preguntas: [hueco('Quien llegó en primer lugar fue ___.', ['Leo', 'Ema', 'Toño', 'nadie'], 0)] },
+      { texto: 'Leo va antes que Ema, y Ema antes que Toño. La tira queda así. Ojo: el orden de las pistas NO es el orden de llegada.',
+        imagenes: [{ url: dataUri(tiras([{ nombres: ['Leo', 'Ema', 'Toño'] }])) }],
+        preguntas: [vf('Como la pista «Toño llegó después que Ema» empieza con Toño, él llegó primero.', false, '¡No! La pista dice que Toño llegó DESPUÉS. Lee con calma quién va antes.')] },
+      { texto: '«JUSTO después» quiere decir pegados, sin nadie en medio: Iván y Sara en el dibujo. En cambio, «después» solo quiere decir más atrás: puede haber otros en medio.',
+        imagenes: [{ url: dataUri(tiras([{ nombres: ['', 'Iván', 'Sara', ''], unidos: [1, 2] }])) }],
+        preguntas: [hueco('Si Sara llegó JUSTO después de Iván, entre los dos llegaron ___ niños.', ['0', '1', '2', '3'], 0),
+          vf('Si Beto llegó después que Ana, seguro llegaron pegados.', false, 'Solo dice que Beto llegó más atrás. Pegados sería «JUSTO después».')] },
+      { texto: 'Cuando una pista se puede cumplir de varias maneras, prueba CADA caso. Son 4 lugares. «Ana llegó exactamente dos lugares después que Beto» tiene dos casos, los del dibujo. Otra pista dice que Caro llegó en el lugar 4. ¿Cuál caso choca? El que choca se tacha.',
+        imagenes: [{ url: dataUri(tiras([{ letrero: 'Caso 1', nombres: ['Beto', '', 'Ana', ''] }, { letrero: 'Caso 2', nombres: ['', 'Beto', '', 'Ana'] }])) }],
+        preguntas: [hueco('Beto llegó en el lugar ___.', [String(es(unica(dosCasos, o => o.B), 1, 'casos')), '2', '3', '4'], 0)] },
+      { texto: 'A veces las pistas NO alcanzan. «Ana es más alta que Beto» y «Caro es más alta que Beto»: del más alto al más bajo puede ser Ana-Caro-Beto o Caro-Ana-Beto. Las dos valen. Entonces la pregunta puede ser: ¿cuántos órdenes son posibles?', emoji: '🤔',
+        preguntas: [hueco('Con esas dos pistas hay ___ órdenes posibles.', [String(es(ordenes(['A', 'B', 'C'], o => o.A < o.B && o.C < o.B).length, 2, 'altos')), '1', '3', '6'], 0),
+          vf('Con esas pistas ya sabemos quién es la persona más alta.', false, 'No alcanza: puede ser Ana o puede ser Caro. Solo sabemos que Beto es el más bajo.')] },
+    ]),
+    ops('eo5-tira', 'Paso a paso: la tira', 'Dibuja la tira en el bloc y ve acomodando.', [
+      paso(carrera4 + '¿Cuántos de los otros niños llegaron antes que Paco?', es(tiraRosa[0].P - 1, 1, 'antes de Paco'),
+        '¡Eso! Solo Luz. Rosa va pegada detrás de Paco, y Memo después.', 'Revisa a cada uno: ¿qué pista habla de Luz?, ¿y de Rosa?, ¿y de Memo?'),
+      paso(carrera4 + '¿En qué lugar llegó Rosa?', es(tiraRosa[0].R, 3, 'Rosa'),
+        '¡Bien! Luz, Paco y luego Rosa, pegada a Paco.', 'Acomoda a Luz y a Paco en la tira. Rosa va pegada detrás de Paco.'),
+      paso(edificio4 + 'Prueba un caso: si Beto viviera en el piso 1, ¿en qué piso viviría Ana?', 3,
+        '¡Eso! Dos pisos más arriba. Quedarían libres el 2 y el 4.', 'Sube dos pisos desde el de Beto.'),
+      paso(edificio4 + 'En ese caso quedan libres los pisos 2 y 4. Como Caro vive más abajo que Dani, ¿en qué piso viviría Dani?', 4,
+        '¡Exacto! Pero eso choca: Dani no vive en el piso 4. Ese caso se tacha.', 'De los dos pisos libres, Caro se queda el de abajo.'),
+      paso(edificio4 + 'Ya sabemos que Beto no vive en el piso 1. ¿En qué piso vive Dani?', es(edificio[0].D, 3, 'Dani'),
+        '¡Excelente! Beto 2, Ana 4, y en los libres: Caro 1 y Dani 3.', 'Ana tiene que quedar dos pisos arriba de Beto y el edificio tiene 4. Acomódalos y reparte los pisos libres.'),
+    ]),
+    ops('eo5-fila', 'Paso a paso: contar desde los dos lados', 'Cuidado: el niño al que cuentas desde los dos lados se cuenta dos veces.', [
+      paso('Sol es la 3.ª contando desde adelante y la 4.ª contando desde atrás. ¿Cuántos niños hay en la fila?', 6,
+        '¡Eso! 3 + 4 = 7, pero a Sol la contamos dos veces: 7 − 1 = 6.', 'Cuenta los círculos del dibujo. Luego mira: si sumas los dos lugares, ¿a quién contaste dos veces?', { imagen: filaNinos(6, 2, 'Sol') }),
+      paso('Ahora sin dibujo: Gil es el 8.º desde adelante y el 5.º desde atrás. ¿Cuántos niños hay en la fila?', 12,
+        '¡Bien! 8 + 5 − 1 = 12.', 'Suma los dos lugares y quita la vez que contaste de más a Gil.'),
+      paso('En una fila hay 15 niños. Ema es la 6.ª contando desde ATRÁS. ¿Qué lugar ocupa contando desde adelante?', 10,
+        '¡Exacto! Atrás de Ema hay 5: 15 − 5 = 10.', '¿Cuántos niños están detrás de Ema? Quítalos de los que hay en total.'),
+      paso('En esa misma fila, Leo es el 4.º desde adelante y Ema ocupa el lugar 10. ¿Cuántos niños hay ENTRE los dos, sin contarlos a ellos?', 5,
+        '¡Muy bien! Son los lugares 5, 6, 7, 8 y 9: 10 − 4 − 1 = 5.', 'Escribe los lugares que van después del de Leo y antes del de Ema, y cuéntalos.'),
+      paso('En otra fila, Pili es la 7.ª desde adelante. Raúl está más adelante que Pili y entre ellos hay 2 niños. ¿Qué lugar ocupa Raúl desde adelante?', es(unica(raulN, n => n - 7), 4, 'Raúl'),
+        '¡Eso! Los lugares 5 y 6 quedan en medio, así que Raúl está en el 4.', 'Camina hacia adelante desde Pili: primero pasas a los dos de en medio y luego llegas a Raúl.'),
+      paso('Raúl es además el 8.º contando desde atrás. ¿Cuántos niños hay en esa fila?', es(unica(raulN, n => n), 11, 'fila Raúl'),
+        '¡Excelente! 4 + 8 − 1 = 11.', 'Ya sabes el lugar de Raúl desde los dos lados. Cuidado con contarlo dos veces.'),
+      paso('En una carrera, Nico quedó justo a la mitad: llegaron 4 niños antes que él. ¿Cuántos corrieron en total?', 9,
+        '¡Muy bien! 4 antes + Nico + 4 después = 9.', 'Si quedó a la mitad, llegaron tantos antes como después. No olvides a Nico.'),
+    ]),
+    { id: 'eo5-tabla', tipo: 'tabla-doble-entrada', titulo: 'La tabla de sí y no',
+      instruccion: 'Cada quien practica un deporte diferente. Toca una vez para poner ✓ y dos veces para poner ✗. Cuando pongas una ✓, tacha lo demás de su renglón y de su columna.',
+      pistas: ['Ana no practica ni natación ni tenis.', 'Beto no practica ni natación ni futbol.', 'Caro practica tenis.'],
+      encabezados_fila: ['Ana', 'Beto', 'Caro', 'Dani'],
+      encabezados_columna: ['Futbol ⚽', 'Natación 🏊', 'Tenis 🎾', 'Karate 🥋'],
+      pregunta_final: '¿Qué deporte practica Beto?',
+      opciones_finales: ['Futbol ⚽', 'Natación 🏊', 'Tenis 🎾', 'Karate 🥋'],
+      respuesta_final: 'Karate 🥋',
+      explicacion_correcta: '¡Muy bien! El tenis ya es de Caro, y a Beto solo le queda el karate. Ana practica futbol y Dani natación.',
+      explicacion_incorrecta: 'Pon primero la ✓ de Caro y tacha el tenis en los demás renglones. ¿Qué le queda a Beto?' },
+    ops('eo5-casos', 'Paso a paso: probar y tachar', 'Cuando no sepas, supón algo y mira si choca.', [
+      paso('Ana, Beto y Caro corrieron y no hubo empates. Solo sabes que Beto llegó después que Ana. ¿Cuántos órdenes son posibles?', es(ordenes(['A', 'B', 'C'], o => o.B > o.A).length, 3, 'órdenes'),
+        '¡Eso! Ana-Beto-Caro, Ana-Caro-Beto y Caro-Ana-Beto.', 'Escribe primero a Ana y luego a Beto. ¿En qué lugares puede meterse Caro?'),
+      paso('Llega otra pista: Caro no llegó al último. ¿Cuántos órdenes quedan?', es(ordenes(['A', 'B', 'C'], o => o.B > o.A && o.C !== 3).length, 2, 'órdenes 2'),
+        '¡Bien! Se tacha Ana-Beto-Caro.', 'De tu lista, tacha los órdenes donde Caro va al final.'),
+      paso(tesoro + 'Supón que el tesoro está en la caja 3. ¿Cuántos letreros dirían la verdad?', es(letreros(3), 2, 'letreros 3'),
+        '¡Eso! El de la caja 2 y el de la caja 3. Son demasiados: ese caso se tacha.', 'Lee cada letrero y pregúntate: si el tesoro está en la caja 3, ¿esto es cierto?'),
+      paso(tesoro + 'Prueba las otras cajas. ¿En qué caja está el tesoro?', es([1, 2, 3].filter(c => letreros(c) === 1)[0], 2, 'tesoro'),
+        '¡Muy bien! Si está en la 2, solo dice la verdad el letrero de la caja 3. Si estuviera en la 1, dirían la verdad dos letreros.', 'Cuenta los letreros verdaderos en cada caso. Solo sirve el caso con UN letrero verdadero.'),
+      paso(pistasFalsas + 'Las pistas 1 y 2 no pueden ser ciertas las dos: una de ellas es la falsa. Supón que la falsa es la 2, y que 1 y 3 son ciertas. ¿En qué lugar quedaría Beto?', 3,
+        '¡Exacto! Ana 1, Caro 2 y Beto 3. Pero eso choca con la pista 4, y solo puede haber UNA falsa. Ese caso se tacha.', 'Acomoda a Ana según la pista 1 y a Caro según la pista 3. Beto se queda el lugar que sobra.'),
+      paso(pistasFalsas + 'Entonces la falsa es la pista 1. ¿En qué lugar llegó Ana?', es(falsa[0].A, 2, 'falsa'),
+        '¡Excelente! Beto, Ana y Caro: se cumplen las pistas 2, 3 y 4.', 'Ahora la 2, la 3 y la 4 son ciertas: Beto va antes que Ana y Caro pegada detrás de ella.'),
+    ]),
+    ops('eo5-solo', '¡Ahora tú solo!', 'Dibuja tu tira, prueba los casos y tacha.', [
+      paso('Beto, Gil, Luz, Omar y Tina corrieron y no hubo empates. Nadie llegó después que Omar. Entre Gil y Luz llegaron exactamente dos niños. Tina llegó justo después que Luz. ¿En qué lugar llegó Beto?',
+        es(unica(ordenes(['B', 'G', 'L', 'O', 'T'], o => o.O === 5 && Math.abs(o.G - o.L) === 3 && o.T === o.L + 1), o => o.B), 3, 'solo tira'),
+        '¡Excelente! Luz, Tina, Beto, Gil y Omar.', 'Pon primero a Omar. Luego prueba los casos de Gil y Luz: ¿en cuál cabe Tina pegada detrás de Luz?'),
+      paso('En una mesa de 6 sillas, Ana está en la silla 2 y Beto está exactamente frente a ella, al otro lado de la mesa. Caro está junto a Beto. Eva está en la silla 6. Dani está exactamente frente a Caro. Fer se sienta en la silla que sobra. ¿En qué silla está Fer?',
+        es(unica(mesa6, o => o.F), 3, 'mesa'),
+        '¡Excelente! Beto 5, Caro 4, Dani 1, y sobra la 3 para Fer.', 'Primero coloca a Beto. Caro tiene dos casos, pero una de esas sillas ya está ocupada.', { imagen: mesa(6) }),
+      paso('Lalo tiene el doble de años que Mía. Nina tiene 2 años más que Mía. Los tres juntos suman 26 años. ¿Cuántos años tiene Lalo?',
+        es(unica(Array.from({ length: 30 }, (_, i) => i + 1).filter(m => m + 2 * m + m + 2 === 26), m => 2 * m), 12, 'edades'),
+        '¡Excelente! Mía 6, Lalo 12 y Nina 8: suman 26.', 'Prueba con la edad de Mía: calcula las otras dos, súmalas y mira si te pasas o te falta.', { unidad: 'años' }),
+      paso('En una fila, Iris es la 9.ª contando desde adelante y la 6.ª contando desde atrás. ¿Cuántos niños hay en la fila?', 14,
+        '¡Excelente! 9 + 6 − 1 = 14.', 'Recuerda a quién cuentas dos veces.'),
+    ]),
+  ]);
+
+for (const d of [EO1, EO2, EO3, EO4, EO5]) {
   fs.writeFileSync(`${salida}/${d.id}.json`, JSON.stringify(d, null, 2).replace(/\n/g, '\r\n') + '\r\n');
   const pasos = d.misiones.reduce((n, m) => n + (m.ejercicios?.length ?? m.parrafos?.length ?? 1), 0);
   console.log('escrito', d.id, `· ${d.misiones.length} misiones · ${pasos} pasos`);

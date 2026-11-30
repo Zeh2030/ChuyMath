@@ -9,11 +9,10 @@ const DIFICULTAD = {
 };
 const SIN_NIVEL = 3;
 
-// Fecha con que empieza un id (`2026-08-04`, `2025-12-07_nb-…`), o null.
-// Se arma en hora local: `new Date('2026-08-04')` es medianoche UTC y en México
-// sale como 3 de agosto.
-export const fechaDeId = (id) => {
-  const partes = /^(\d{4})-(\d{2})-(\d{2})/.exec(id);
+// Fecha de un texto `2026-08-04`, o null. Se arma en hora local: `new Date('2026-08-04')`
+// es medianoche UTC y en México sale como 3 de agosto.
+export const fechaLocal = (texto) => {
+  const partes = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto);
   if (!partes) return null;
   const [, anio, mes, dia] = partes.map(Number);
   return new Date(anio, mes - 1, dia);

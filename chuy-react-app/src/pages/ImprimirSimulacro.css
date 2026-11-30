@@ -136,6 +136,20 @@ body:has(.impreso-fondo) #root {
 .pi-linea-corta { width: 4.5em; }
 
 /* ---------- Pregunta ---------- */
+/* Tablas dentro del enunciado (precios, camisetas) */
+.pregunta-impresa .pi-enunciado table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  white-space: normal;
+}
+
+.pregunta-impresa .pi-enunciado th,
+.pregunta-impresa .pi-enunciado td {
+  border: 1px solid #555;
+  padding: 3px 14px;
+  text-align: center;
+}
+
 .pregunta-impresa {
   display: flex;
   gap: 10px;

@@ -8,6 +8,17 @@ export const COLECCIONES_CONTENIDO = [
 // Campos opcionales del simulacro que se conservan al subirlo.
 const CAMPOS_SIMULACRO = ['grado', 'tiempo_minutos', 'puntos_por_acierto'];
 
+// Cuándo se subió por primera vez. Vive solo en Firestore (no en el JSON del repo): se pone
+// al crear el documento y se conserva al reemplazarlo. `anterior` es lo que hay en Firestore,
+// o null si es nuevo. Lo publicado antes del 2026-11-29 no lo tiene.
+export const conPublicado = (documento, anterior) => {
+  const ahora = new Date();
+  const hoy = [ahora.getFullYear(), ahora.getMonth() + 1, ahora.getDate()]
+    .map((n) => String(n).padStart(2, '0')).join('-');
+  const publicado = anterior ? anterior.publicado : hoy;
+  return publicado ? { ...documento, publicado } : documento;
+};
+
 // Los simulacros se aplanan a una lista de problemas.
 const prepararSimulacro = (datos) => {
   let problemas = datos.problemas || [];

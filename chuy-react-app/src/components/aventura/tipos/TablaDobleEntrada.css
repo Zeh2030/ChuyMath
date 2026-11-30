@@ -325,6 +325,13 @@
   }
 }
 
+/* Los temas oscuros aclaran todos los p y h4; estas cajas siempre son claras. */
+.tabla-doble-entrada-container .tabla-instruccion p { color: #2c3e50; }
+.tabla-doble-entrada-container .pista-item p { color: #333; }
+.tabla-doble-entrada-container .tabla-pistas h4 { color: #7a5c00; }
+.tabla-doble-entrada-container .tabla-feedback-texto.verde { color: #1b6b3a; }
+.tabla-doble-entrada-container .tabla-feedback-texto.rojo { color: #a93226; }
+
 /* Responsive */
 @media (max-width: 768px) {
   .tabla-grid {
@@ -339,6 +346,29 @@
     padding: 5px;
   }
 
+  /* 4 columnas o más no caben en un celular con 70 px cada una */
+  .tabla-grid {
+    max-width: 100%;
+  }
+
+  .tabla-corner {
+    min-width: 0;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tabla-header-col,
+  .tabla-header-row,
+  .tabla-celda {
+    min-width: 0;
+    height: 44px;
+    padding: 4px 3px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
   .tabla-doble-entrada-container {
     padding: 15px;
   }
